@@ -18,7 +18,9 @@ const schema = z.object({
   JWT_REFRESH_TTL: z.string().default("7d"),
 
   // Comma-separated allowlist. No wildcard — cookies require a real origin.
-  CORS_ORIGINS: z.string().default("http://localhost:5173"),
+  CORS_ORIGINS: z
+    .string()
+    .default("http://localhost:5173,https://timeglobaltech.com,https://www.timeglobaltech.com"),
 
   SEED_ADMIN_EMAIL: z.string().email().default("admin@timeglobaltech.com"),
   SEED_ADMIN_PASSWORD: z.string().min(8).optional(),
