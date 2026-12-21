@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState, useCallback } from "react";
 import { Switch, Route, Redirect, useLocation } from "wouter";
 import { MutationCache, QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -12,6 +12,7 @@ import { JsonLd, TIME_GLOBAL_ORG, TIME_GLOBAL_WEBSITE } from "@/components/JsonL
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { useAnalytics } from "@/hooks/use-analytics";
 import HomePage from "@/pages/HomePage";
+import { Preloader } from "@/components/Preloader";
 import { PageLoader } from "@/components/PageLoader";
 const WorkPage = lazy(() => import("@/pages/WorkPage"));
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
@@ -141,10 +142,13 @@ const AdminFallback = () => (
 );
 
 function App() {
-  // The admin is a separate surface: no preloader, marketing modal, or site
-  // chrome. Branch here rather than inside Router so none of it mounts.
+  const [introComplete, setIntroComplete] = useState(false);
+  const finishIntro = useCallback(() => setIntroComplete(true), []);
   const isAdmin = useLocation()[0].startsWith("/admin");
 
+  if (!introComplete) return <Preloader onComplete={finishIntro} />;
+
+  // The admin is a separate surface: no marketing modal or site chrome.
   if (isAdmin) {
     return (
       <ThemeProvider>

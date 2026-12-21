@@ -151,7 +151,7 @@ function parseServicePages() {
 
 function renderShellHtml({ h1, subtitle, bodyHtml, linksHtml = "" }) {
   return `
-<div style="font-family:Inter,system-ui,sans-serif;max-width:960px;margin:0 auto;padding:32px 20px;line-height:1.65;color:#111827">
+<div class="seo-prerender-shell" style="font-family:Inter,system-ui,sans-serif;max-width:960px;margin:0 auto;padding:32px 20px;line-height:1.65;color:#111827">
   <header style="border-bottom:1px solid #e5e7eb;padding-bottom:16px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <a href="/" style="font-weight:800;font-size:18px;text-decoration:none;color:#059669">Time Global Tech</a>
     <nav aria-label="Primary navigation" style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px">
@@ -242,7 +242,10 @@ function buildPageHtml(template, page) {
   );
 
   html = html.replace("</head>", `    ${schemaTags}\n  </head>`);
-  html = html.replace('<div id="root"></div>', `<div id="root">${page.bodyHtml}</div>`);
+  html = html.replace(
+    /<div id="root">[\s\S]*?<\/div>\s*<script type="module"/,
+    `<div id="root"><div class="startup-loader" role="status" aria-live="polite"><strong>TIME GLOBAL</strong><div class="startup-spinner" aria-hidden="true"></div><span>Loading website…</span></div>${page.bodyHtml}</div>\n    <script type="module"`
+  );
   return html;
 }
 
