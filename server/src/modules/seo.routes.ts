@@ -12,9 +12,16 @@ export const seoRouter = Router();
 const STATIC_PATHS = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
-  { path: "/blog", priority: "0.8", changefreq: "weekly" },
-  { path: "/work", priority: "0.9", changefreq: "weekly" },
   { path: "/services", priority: "0.9", changefreq: "monthly" },
+  { path: "/services/custom-software-development", priority: "0.85", changefreq: "monthly" },
+  { path: "/services/web-development", priority: "0.85", changefreq: "monthly" },
+  { path: "/services/mobile-app-development", priority: "0.85", changefreq: "monthly" },
+  { path: "/services/ai-solutions", priority: "0.85", changefreq: "monthly" },
+  { path: "/services/erp-and-enterprise-platforms", priority: "0.85", changefreq: "monthly" },
+  { path: "/services/it-consulting", priority: "0.85", changefreq: "monthly" },
+  { path: "/work", priority: "0.9", changefreq: "weekly" },
+  { path: "/blog", priority: "0.8", changefreq: "weekly" },
+  { path: "/contact", priority: "0.9", changefreq: "monthly" },
   { path: "/stories", priority: "0.7", changefreq: "monthly" },
   { path: "/awards", priority: "0.6", changefreq: "monthly" },
   { path: "/careers", priority: "0.6", changefreq: "weekly" },
@@ -29,7 +36,12 @@ const xmlEscape = (s: string) =>
 
 async function siteOrigin(): Promise<string> {
   const s = await Settings.findOne({ key: "site" }).select("siteUrl").lean();
-  return (s as { siteUrl?: string } | null)?.siteUrl || env.SITE_URL;
+  const configured = (s as { siteUrl?: string } | null)?.siteUrl || env.SITE_URL;
+  // Never emit localhost in sitemap.xml or robots.txt
+  if (!configured || /localhost|127\.0\.0\.1/i.test(configured)) {
+    return "https://timeglobaltech.com";
+  }
+  return configured;
 }
 
 seoRouter.get(

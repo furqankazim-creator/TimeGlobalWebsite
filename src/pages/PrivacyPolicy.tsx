@@ -74,12 +74,22 @@ const SECTIONS_DATA = [
   {
     id: "cookies",
     icon: Lock,
-    title: "3. Cookies and Tracking",
+    title: "3. Cookies, Analytics & Tracking (GA4, Meta Pixel & GTM)",
     content: (
       <div className="space-y-4">
-        <p>Our website may use cookies and similar technologies to improve functionality and analyze usage.</p>
+        <p>
+          Our website uses <strong>Google Tag Manager (GTM)</strong>, <strong>Google Analytics 4 (GA4)</strong>,
+          and the <strong>Meta Pixel</strong> to measure website traffic, page performance, and enquiry conversions
+          (such as contact form submissions and click-to-contact actions). Analytics and advertising storage remain
+          <strong> denied by default</strong> under Google Consent Mode v2 until you accept cookies via our consent banner.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          We never transmit personally identifiable information (such as your name, email address, or message text)
+          into GA4 or Meta Pixel event parameters. You can opt out or change your cookie preference at any time by
+          declining cookies in the banner, clearing your browser cookies, or using browser opt-out extensions.
+        </p>
         <div className="flex flex-wrap gap-3">
-          {["Remember preferences", "Understand behavior", "Improve performance", "Measure marketing"].map((tag, i) => (
+          {["Google Tag Manager (GTM)", "Google Analytics 4 (GA4)", "Meta Pixel", "Google Consent Mode v2", "Opt-out anytime"].map((tag, i) => (
             <span key={i} className="px-4 py-1.5 rounded-full bg-card border border-border text-sm text-muted-foreground">
               {tag}
             </span>

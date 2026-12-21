@@ -8,7 +8,11 @@ import { CtaButton } from "@/components/ui/cta-button";
 import { resolveRedirect } from "@/lib/cms";
 
 export default function NotFoundPage() {
-  usePageMeta({ title: "Page Not Found", description: "The page you're looking for doesn't exist or has moved." });
+  usePageMeta({
+    title: "Page Not Found",
+    description: "The page you're looking for doesn't exist or has moved.",
+    noIndex: true,
+  });
 
   const [location, navigate] = useLocation();
   const [checking, setChecking] = useState(true);
@@ -75,7 +79,9 @@ export default function NotFoundPage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <CtaButton size="lg" href="/">Go Home</CtaButton>
+            <CtaButton size="lg" variant="glass" href="/services">Our Services</CtaButton>
             <CtaButton size="lg" variant="glass" href="/work">View Our Work</CtaButton>
+            <CtaButton size="lg" variant="glass" href="/contact">Contact Us</CtaButton>
           </div>
         </motion.div>
       </main>

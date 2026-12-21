@@ -32,6 +32,7 @@ const MIN_FILL_MS = 3_000;
  * in-app notification and (if SMTP is configured) an email alert.
  */
 import { API_BASE } from "@/lib/api-base";
+import { trackGenerateLead, trackContactClick } from "@/lib/tracking";
 const LEADS_ENDPOINT = `${API_BASE}/api/v1/public/leads`;
 
 function readLastSubmit(): number {
@@ -301,6 +302,7 @@ export default function ContactModal() {
 
       if (response.ok) {
         markSubmitted();
+        trackGenerateLead("enquiry_modal");
         setIsSuccess(true);
         setTimeout(() => {
           setIsSuccess(false);
@@ -398,15 +400,17 @@ export default function ContactModal() {
         <div className="flex flex-wrap gap-2.5 text-xs">
           <a
             href="mailto:info@timeglobaltech.com"
+            onClick={() => trackContactClick("email", "enquiry_modal")}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:border-primary/50 hover:bg-primary/20 hover:text-primary"
           >
             <Mail size={13} /> info@timeglobaltech.com
           </a>
           <a
-            href="tel:+923148455430"
+            href="tel:+923148455431"
+            onClick={() => trackContactClick("phone", "enquiry_modal")}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:border-primary/50 hover:bg-primary/20 hover:text-primary"
           >
-            <Phone size={13} /> +92 314 8455430
+            <Phone size={13} /> +92 314 8455431
           </a>
         </div>
       </div>

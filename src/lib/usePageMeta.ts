@@ -3,13 +3,16 @@ import { useEffect } from "react";
 type Meta = {
   title: string;
   description?: string;
-  /** Absolute URL preferred; social scrapers ignore relative ones. */
+  /** Absolute URL preferred; relative paths are resolved against https://timeglobaltech.com. */
   ogImage?: string;
+  ogType?: "website" | "article";
   canonical?: string;
   noIndex?: boolean;
 };
 
-const SITE = "Time Global";
+const SITE = "Time Global Tech";
+const SITE_ORIGIN = "https://timeglobaltech.com";
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/tg-logo.png`;
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -31,34 +34,48 @@ function setCanonical(url: string) {
   el.setAttribute("href", url);
 }
 
+function normalizeCanonical(canonical?: string): string {
+  if (canonical) {
+    const clean = canonical.replace(/\/+$/, "");
+    return clean === SITE_ORIGIN ? `${SITE_ORIGIN}/` : clean;
+  }
+  const pathname = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+  return pathname === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${pathname}`;
+}
+
+function resolveOgImage(ogImage?: string): string {
+  if (!ogImage) return DEFAULT_OG_IMAGE;
+  if (/^https?:\/\//i.test(ogImage)) return ogImage;
+  return `${SITE_ORIGIN}${ogImage.startsWith("/") ? "" : "/"}${ogImage}`;
+}
+
 /**
- * Per-page titles and meta for an SPA. Without this every page shows the
- * static index.html title in tabs, search results and shares — and the SEO
- * fields editors fill in the admin are never rendered anywhere.
+ * Per-page titles, canonical URLs, Open Graph, and Twitter cards.
  */
-export function usePageMeta({ title, description, ogImage, canonical, noIndex }: Meta) {
+export function usePageMeta({ title, description, ogImage, ogType = "website", canonical, noIndex }: Meta) {
   useEffect(() => {
-    const full = title === SITE ? title : `${title} — ${SITE}`;
+    const full = title.includes(SITE) ? title : `${title} | ${SITE}`;
     document.title = full;
     setMeta("property", "og:title", full);
     setMeta("name", "twitter:title", full);
     setMeta("property", "og:site_name", SITE);
+    setMeta("property", "og:type", ogType);
 
     if (description) {
       setMeta("name", "description", description);
       setMeta("property", "og:description", description);
       setMeta("name", "twitter:description", description);
     }
-    if (ogImage) {
-      setMeta("property", "og:image", ogImage);
-      setMeta("name", "twitter:card", "summary_large_image");
-    }
 
-    const currentUrl = window.location.href.split("?")[0].split("#")[0];
-    const canonicalUrl = canonical || currentUrl;
-    setMeta("property", "og:url", currentUrl);
+    const absImage = resolveOgImage(ogImage);
+    setMeta("property", "og:image", absImage);
+    setMeta("name", "twitter:image", absImage);
+    setMeta("name", "twitter:card", "summary_large_image");
+
+    const canonicalUrl = normalizeCanonical(canonical);
+    setMeta("property", "og:url", canonicalUrl);
     setCanonical(canonicalUrl);
 
     setMeta("name", "robots", noIndex ? "noindex, nofollow" : "index, follow");
-  }, [title, description, ogImage, canonical, noIndex]);
+  }, [title, description, ogImage, ogType, canonical, noIndex]);
 }

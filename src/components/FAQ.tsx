@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
+import { JsonLd } from "@/components/JsonLd";
 
 const FAQS = [
   {
@@ -32,7 +34,13 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-32 px-6 bg-gradient-to-br from-secondary/20 via-secondary/10 to-secondary/20 relative overflow-hidden">
+    <section className="py-24 px-6 bg-gradient-to-br from-secondary/20 via-secondary/10 to-secondary/20 relative overflow-hidden">
+      <JsonLd
+        schema={{
+          type: "FAQPage",
+          items: FAQS.map((f) => ({ question: f.q, answer: f.a })),
+        }}
+      />
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
@@ -55,7 +63,7 @@ export default function FAQ() {
             Frequently asked <span className="text-primary italic">questions</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Can't find the answer you're looking for? <a href="/contact" className="text-primary hover:underline">Contact us</a>
+            Can't find the answer you're looking for? <Link href="/contact" className="text-primary hover:underline">Contact us</Link>
           </p>
         </motion.div>
 

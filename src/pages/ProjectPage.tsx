@@ -16,6 +16,8 @@ import { useProjects, getStaticProject, type CmsImage, type CmsProject } from "@
 import { useContactModal } from "@/hooks/use-contact-modal";
 import { toast } from "@/hooks/use-toast";
 import { ProjectInteractiveShowcase } from "@/components/ProjectInteractiveShowcase";
+import { JsonLd } from "@/components/JsonLd";
+import { trackViewCaseStudy } from "@/lib/tracking";
 
 type FullProject = {
   _id: string;
@@ -165,7 +167,10 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+    if (project?.title) {
+      trackViewCaseStudy(slug, project.title);
+    }
+  }, [slug, project?.title]);
 
   const copyUrl = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -176,6 +181,18 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground flex flex-col">
+      {project && (
+        <JsonLd
+          schema={{
+            type: "BreadcrumbList",
+            items: [
+              { name: "Home", url: "https://timeglobaltech.com/" },
+              { name: "Work", url: "https://timeglobaltech.com/work" },
+              { name: project.title, url: `https://timeglobaltech.com/work/${slug}` },
+            ],
+          }}
+        />
+      )}
       <Navbar />
       <div className="h-[72px] shrink-0" />
 

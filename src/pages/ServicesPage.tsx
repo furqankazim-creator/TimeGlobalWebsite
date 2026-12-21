@@ -78,7 +78,7 @@ const TECH_LIST: TechItem[] = [
 const FAQS = [
   {
     q: "How does Time Global save my time?",
-    a: "We implement automated CI/CD pipelines, reusable component libraries, and AI-driven workflows that reduce development time by up to 40%."
+    a: "We implement automated CI/CD pipelines, reusable component libraries, and AI-assisted workflows that cut repetitive development work and accelerate delivery.",
   },
   {
     q: "Do you offer post-launch support?",

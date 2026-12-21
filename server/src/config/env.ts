@@ -30,7 +30,7 @@ const schema = z.object({
   /** Absolute base the API is reachable at, used to build media URLs. */
   PUBLIC_API_URL: z.string().url().default("http://localhost:4000"),
   /** Origin of the public marketing site — used for sitemap/robots URLs. */
-  SITE_URL: z.string().url().default("http://localhost:5173"),
+  SITE_URL: z.string().url().default("https://timeglobaltech.com"),
   MAX_UPLOAD_MB: z.coerce.number().default(10),
 
   CLOUDINARY_CLOUD_NAME: z.string().optional(),

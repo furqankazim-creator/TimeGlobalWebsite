@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState, useCallback } from "react";
-import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { lazy, Suspense, useEffect } from "react";
+import { Switch, Route, Redirect, useLocation } from "wouter";
 import { MutationCache, QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { toast } from "@/hooks/use-toast";
@@ -8,13 +8,15 @@ import { ContactModalProvider } from "@/hooks/use-contact-modal";
 import { JobModalProvider } from "@/hooks/use-job-modal";
 import { ThemeProvider } from "@/hooks/use-theme";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { JsonLd, TIME_GLOBAL_ORG } from "@/components/JsonLd";
+import { JsonLd, TIME_GLOBAL_ORG, TIME_GLOBAL_WEBSITE } from "@/components/JsonLd";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { useAnalytics } from "@/hooks/use-analytics";
 import HomePage from "@/pages/HomePage";
-import { Preloader } from "@/components/Preloader";
 import { PageLoader } from "@/components/PageLoader";
 const WorkPage = lazy(() => import("@/pages/WorkPage"));
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
+const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage"));
+const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const StoriesPage = lazy(() => import("@/pages/StoriesPage"));
 const CareersPage = lazy(() => import("@/pages/CareersPage"));
 const AwardsPage = lazy(() => import("@/pages/AwardsPage"));
@@ -81,6 +83,8 @@ function Router() {
       <Route path="/case-studies/:slug">{(p) => <ProjectPage slug={p.slug} />}</Route>
       <Route path="/case-study/:slug">{(p) => <ProjectPage slug={p.slug} />}</Route>
       <Route path="/services" component={ServicesPage} />
+      <Route path="/services/:slug">{(p) => <ServiceDetailPage slug={p.slug} />}</Route>
+      <Route path="/contact" component={ContactPage} />
       <Route path="/stories" component={StoriesPage} />
       <Route path="/story" component={StoriesPage} />
       <Route path="/careers" component={CareersPage} />
@@ -89,7 +93,9 @@ function Router() {
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/:slug">{(p) => <BlogPostPage slug={p.slug} />}</Route>
       <Route path="/privacy-policy" component={PrivacyPolicy} />
-      <Route path="/privacy_and_policy" component={PrivacyPolicy} />
+      <Route path="/privacy_and_policy">{() => <Redirect to="/privacy-policy" replace />}</Route>
+      <Route path="/product">{() => <Redirect to="/work" replace />}</Route>
+      <Route path="/product/:rest*">{() => <Redirect to="/work" replace />}</Route>
       <Route path="/terms-and-conditions" component={TermsAndConditions} />
       <Route path="/cookie-policy" component={CookiePolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />
@@ -135,8 +141,6 @@ const AdminFallback = () => (
 );
 
 function App() {
-  const [introComplete, setIntroComplete] = useState(false);
-  const finishIntro = useCallback(() => setIntroComplete(true), []);
   // The admin is a separate surface: no preloader, marketing modal, or site
   // chrome. Branch here rather than inside Router so none of it mounts.
   const isAdmin = useLocation()[0].startsWith("/admin");
@@ -155,8 +159,6 @@ function App() {
       </ThemeProvider>
     );
   }
-
-  if (!introComplete) return <Preloader onComplete={finishIntro} />;
 
   return (
     <ThemeProvider>
@@ -186,8 +188,9 @@ function App() {
 
             <ScrollToTop />
 
-            {/* Organization JSON-LD — injected once, covers every public page */}
+            {/* Organization + LocalBusiness & WebSite JSON-LD */}
             <JsonLd schema={TIME_GLOBAL_ORG} />
+            <JsonLd schema={TIME_GLOBAL_WEBSITE} />
 
             {/* ErrorBoundary catches any unhandled JS error in the page tree */}
             <ErrorBoundary>
@@ -201,6 +204,7 @@ function App() {
             <ContactModal />
             <JobApplicationModal />
             <ChatWidget />
+            <CookieConsentBanner />
             <Toaster />
             </JobModalProvider>
           </ContactModalProvider>

@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
+import { trackContactClick } from "@/lib/tracking";
 import { 
   FaLinkedinIn, 
   FaGithub, 
@@ -19,15 +20,17 @@ const NAV_LINKS = [
   { label: "<blog>", href: "/blog" },
   { label: "<awards>", href: "/awards" },
   { label: "<careers>", href: "/careers" },
+  { label: "<contact>", href: "/contact" },
 ];
 
-// These were plain text; "#services" is not a section on most pages.
+// Dedicated service pages (Phase 5 / Section 10.3)
 const SERVICES_LINKS = [
-  "Web Application Development",
-  "Mobile App Development",
-  "AI & Cloud Solutions",
-  "Project Consulting",
-  "System Integrations",
+  { label: "Custom Software Development", href: "/services/custom-software-development" },
+  { label: "Web Development", href: "/services/web-development" },
+  { label: "Mobile App Development", href: "/services/mobile-app-development" },
+  { label: "AI Solutions & Automation", href: "/services/ai-solutions" },
+  { label: "ERP & Enterprise Platforms", href: "/services/erp-and-enterprise-platforms" },
+  { label: "IT Consulting", href: "/services/it-consulting" },
 ];
 
 const SOCIAL = [
@@ -49,18 +52,20 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand column */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 font-display font-bold text-xl tracking-tight mb-5">
-              <img 
-                src="/assets/tg-logo.png" 
-                alt="Time Global Logo" 
-                width="28"
-                height="28"
-                className="w-7 h-7 object-contain"
-              />
-              Time Global
-            </div>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-[220px]">
-              Delivering world-class software solutions globally. Precision, ambition, and expertise encoded in every project.
+            <Link href="/" className="inline-flex items-center gap-2.5 font-display font-bold text-xl tracking-tight mb-5 text-foreground">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-border/60 p-1.5 shadow-sm shrink-0">
+                <img 
+                  src="/assets/tg-logo.png" 
+                  alt="Time Global Tech Logo" 
+                  width="28"
+                  height="28"
+                  className="w-6 h-6 object-contain"
+                />
+              </span>
+              Time Global Tech
+            </Link>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-[240px]">
+              Delivering world-class custom software, web &amp; mobile apps, and AI solutions from Karachi, Pakistan to clients worldwide since 2013.
             </p>
           </div>
 
@@ -83,12 +88,12 @@ export default function Footer() {
             <h4 className="font-bold text-foreground text-sm uppercase tracking-widest mb-5">Services</h4>
             <ul className="flex flex-col gap-3">
               {SERVICES_LINKS.map((svc) => (
-                <li key={svc}>
+                <li key={svc.href}>
                   <Link
-                    href="/services"
+                    href={svc.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
                   >
-                    {svc}
+                    {svc.label}
                   </Link>
                 </li>
               ))}
@@ -102,6 +107,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@timeglobaltech.com"
+                  onClick={() => trackContactClick("email", "footer")}
                   className="flex items-start gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors group"
                 >
                   <Mail size={15} className="mt-0.5 shrink-0 text-primary" />
@@ -110,13 +116,14 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/923148455430?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect"
+                  href="https://wa.me/923148455431?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackContactClick("phone", "footer")}
                   className="flex items-start gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   <MessageCircle size={15} className="mt-0.5 shrink-0 text-primary" />
-                  +92 314 8455430
+                  +92 314 8455431
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-muted-foreground">

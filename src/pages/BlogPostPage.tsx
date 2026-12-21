@@ -336,12 +336,20 @@ export default function BlogPostPage({ slug }: { slug: string }) {
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                     Time Global builds resilient web platforms, cloud architectures, and machine learning infrastructure for high-growth enterprises worldwide.
                   </p>
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center gap-1 text-xs text-primary font-semibold mt-3 hover:underline"
-                  >
-                    Learn more about our team <ArrowRight size={12} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4 mt-3">
+                    <Link
+                      href="/work"
+                      className="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:underline"
+                    >
+                      Explore related case studies <ArrowRight size={12} />
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:underline"
+                    >
+                      Start a project with us <ArrowRight size={12} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

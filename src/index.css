@@ -290,3 +290,13 @@
 @media (min-width: 768px) and (max-width: 1279px) {
   .work-hero .hai-card { display: none; }
 }
+
+/* Fix italic accent span crowding adjacent words inside headings across all pages */
+h1 span.italic,
+h2 span.italic,
+h3 span.italic,
+h4 span.italic {
+  padding-right: 0.14em;
+  margin-right: 0.12em;
+}
+

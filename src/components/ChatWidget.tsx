@@ -17,6 +17,7 @@ import { useLocation } from "wouter";
 import { useContactModal } from "@/hooks/use-contact-modal";
 
 import { API_BASE } from "@/lib/api-base";
+import { trackChatStart } from "@/lib/tracking";
 type Message = {
   id: string;
   role: "user" | "assistant";
@@ -134,6 +135,9 @@ export function ChatWidget() {
     };
 
     const newMessages = [...messages, userMsg];
+    if (!messages.some((m) => m.role === "user")) {
+      trackChatStart();
+    }
     setMessages(newMessages);
     setInput("");
     setIsLoading(true);

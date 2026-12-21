@@ -6,7 +6,7 @@ export default function CollaborateCTA() {
   const { openModal } = useContactModal();
 
   return (
-    <section className="py-32 px-6 bg-gradient-to-r from-secondary via-secondary to-secondary/80 text-secondary-foreground text-center relative overflow-hidden">
+    <section className="py-20 px-6 bg-gradient-to-r from-secondary via-secondary to-secondary/80 text-secondary-foreground text-center relative overflow-hidden">
       {/* Animated background effects */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Main radial gradient */}
@@ -107,8 +107,8 @@ export default function CollaborateCTA() {
             Let's discuss your idea
           </CtaButton>
 
-          <CtaButton size="lg" variant="glass" href="/about">
-            Learn more
+          <CtaButton size="lg" variant="glass" href="/contact">
+            Contact Us
           </CtaButton>
         </motion.div>
 
@@ -118,10 +118,10 @@ export default function CollaborateCTA() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 pt-12 border-t border-white/10"
+          className="mt-10 pt-8 border-t border-white/10"
         >
-          <p className="text-sm text-secondary-foreground/60">
-            Limited availability this quarter • Average project timeline: 4-12 weeks
+          <p className="text-sm text-secondary-foreground/70">
+            Karachi, Pakistan & Worldwide • Average project timeline: 4–12 weeks
           </p>
         </motion.div>
       </div>
