@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { useEffect, useMemo, useRef } from "react";
 import { useStories } from "@/lib/cms";
+import { API_BASE } from "@/lib/api-base";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/Navbar";
@@ -112,6 +113,28 @@ const FAILURE_STORIES = [
   },
 ];
 
+function resolveStoryImage(story: any, fallback: string): string {
+  const raw =
+    (typeof story.image === "object" && story.image?.url ? story.image.url : "") ||
+    story.imageUrl ||
+    (typeof story.image === "string" ? story.image : "");
+  if (!raw || typeof raw !== "string") return fallback;
+
+  const isRunningLocally =
+    typeof window !== "undefined" &&
+    /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+
+  // Rewrite accidental localhost upload URLs saved in DB when viewed on live domain
+  const localMatch = raw.match(/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(\/.*)$/i);
+  if (localMatch && !isRunningLocally) {
+    return `${API_BASE}${localMatch[1]}`;
+  }
+  if (raw.startsWith("/uploads/")) {
+    return `${API_BASE}${raw}`;
+  }
+  return raw;
+}
+
 function getStoryIcon(story: any, index: number) {
   if (story.icon && typeof story.icon !== "string") return story.icon;
   if (story.type === "lesson") {
@@ -197,35 +220,21 @@ export default function StoriesPage() {
         { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.2 }
       );
 
-      // Story cards — fix: use data attribute instead of classList for direction
+      // Story cards — vertical reveal with clearProps so cards never get stuck off-screen
       const cards = gsap.utils.toArray(".story-anim-card");
       cards.forEach((card: any) => {
-        const image   = card.querySelector(".story-image-box");
-        const imgEl   = card.querySelector("img");
-        const content = card.querySelector(".story-content-box");
-        const dir     = card.dataset.dir === "reverse" ? 1 : -1;
-
-        if (imgEl) {
-          gsap.to(imgEl, {
-            yPercent: 15,
-            ease: "none",
-            scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
-          });
-        }
-        if (image) {
-          gsap.fromTo(image,
-            { x: 120 * -dir, opacity: 0 },
-            { x: 0, opacity: 1, duration: 1.5, ease: "power3.out",
-              scrollTrigger: { trigger: card, start: "top 85%", toggleActions: "play none none reverse" } }
-          );
-        }
-        if (content) {
-          gsap.fromTo(content,
-            { x: 120 * dir, opacity: 0 },
-            { x: 0, opacity: 1, duration: 1.2, ease: "power2.out",
-              scrollTrigger: { trigger: card, start: "top 85%", toggleActions: "play none none reverse" } }
-          );
-        }
+        gsap.from(card, {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 92%",
+            once: true,
+          },
+        });
       });
 
       // Section headers: badge, heading and intro cascade in together.
@@ -288,7 +297,7 @@ export default function StoriesPage() {
   }, [successStories, failureStories]);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col" ref={containerRef}>
+    <div className="min-h-screen bg-background flex flex-col overflow-x-hidden" ref={containerRef}>
       <Navbar />
       <div className="h-[72px] shrink-0" />
 
@@ -334,9 +343,9 @@ export default function StoriesPage() {
         </section>
 
         {/* ── Success Stories ──────────────────────────────────── */}
-        <section className="py-32 px-6 relative">
+        <section className="py-24 md:py-32 px-6 relative overflow-hidden">
           <div className="max-w-7xl mx-auto">
-            <div className="mb-32">
+            <div className="mb-16 md:mb-24">
               <div className="reveal-up inline-block px-4 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 font-mono text-sm font-bold mb-6 border border-emerald-500/20">
                 {"<Success Stories/>"}
               </div>
@@ -346,9 +355,10 @@ export default function StoriesPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-48">
+            <div className="grid grid-cols-1 gap-24 md:gap-36">
               {successStories.map((story: any, i: number) => {
-                const storyImg = story.imageUrl || story.image?.url || story.image || "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200";
+                const fallbackImg = "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200";
+                const storyImg = resolveStoryImage(story, fallbackImg);
                 const storyColor = story.color || (i % 2 === 0 ? "from-emerald-500/20 to-teal-500/20" : "from-blue-500/20 to-indigo-500/20");
                 const storyImpact = story.impact || story.lesson || "";
                 const storySolution = story.solution || story.fix || "";
@@ -356,26 +366,30 @@ export default function StoriesPage() {
                   <div
                     key={story._id || story.id || story.slug || i}
                     data-dir={i % 2 === 0 ? "normal" : "reverse"}
-                    className={`story-anim-card flex flex-col ${i % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-16 items-center`}
+                    className={`story-anim-card flex flex-col ${i % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-10 lg:gap-16 items-center`}
                   >
                     {/* Image */}
-                    <div className="story-image-box flex-1 w-full relative group">
-                      <div className="relative h-[500px] md:h-[620px] overflow-hidden border border-border/30 shadow-2xl bg-card dark:bg-secondary">
+                    <div className="story-image-box flex-1 min-w-0 w-full relative group">
+                      <div className="relative h-[340px] sm:h-[460px] md:h-[580px] rounded-2xl overflow-hidden border border-border/30 shadow-2xl bg-card dark:bg-secondary">
                         <div className={`absolute inset-0 bg-gradient-to-br ${storyColor} opacity-40 group-hover:opacity-10 transition-opacity duration-500 z-10`} />
                         <img
                           src={storyImg} alt={story.title}
                           width="1200" height="620"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = fallbackImg;
+                          }}
                           className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out will-change-transform"
                           loading="lazy"
                         />
-                        <div className="absolute top-8 left-8 px-5 py-2 rounded-full bg-background/90 backdrop-blur-xl border border-white/10 text-primary font-mono text-sm font-bold z-20">
+                        <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-background/90 backdrop-blur-xl border border-white/10 text-primary font-mono text-xs sm:text-sm font-bold z-20 max-w-[calc(100%-3rem)] truncate">
                           {story.tag}
                         </div>
                       </div>
                     </div>
 
                     {/* Content */}
-                    <div className="story-content-box flex-1 space-y-8">
+                    <div className="story-content-box flex-1 min-w-0 w-full space-y-6 md:space-y-8">
                       <div className="flex items-center gap-4">
                         <div className="w-14 h-14 rounded-2xl bg-card border border-border flex items-center justify-center shadow-lg">
                           {getStoryIcon(story, i)}
@@ -454,9 +468,9 @@ export default function StoriesPage() {
         </section>
 
         {/* ── Failure Stories ──────────────────────────────────── */}
-        <section className="py-32 px-6 failure-section bg-background">
+        <section className="py-24 md:py-32 px-6 failure-section bg-background overflow-hidden">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-32">
+            <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
               <div className="reveal-up inline-block px-4 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 font-mono text-sm font-bold mb-8 border border-rose-500/20">
                 {"<Hard Lessons/>"}
               </div>
@@ -466,9 +480,10 @@ export default function StoriesPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-48">
+            <div className="grid grid-cols-1 gap-24 md:gap-36">
               {failureStories.map((story: any, i: number) => {
-                const storyImg = story.imageUrl || story.image?.url || story.image || "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200";
+                const fallbackImg = "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200";
+                const storyImg = resolveStoryImage(story, fallbackImg);
                 const storyColor = story.color || (i % 2 === 0 ? "from-rose-500/20 to-orange-500/20" : "from-amber-500/20 to-yellow-500/20");
                 const storyFix = story.fix || story.solution || "";
                 const storyLesson = story.lesson || story.impact || "";
@@ -476,26 +491,30 @@ export default function StoriesPage() {
                   <div
                     key={story._id || story.id || story.slug || i}
                     data-dir={i % 2 !== 0 ? "normal" : "reverse"}
-                    className={`story-anim-card flex flex-col ${i % 2 !== 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-16 items-center`}
+                    className={`story-anim-card flex flex-col ${i % 2 !== 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-10 lg:gap-16 items-center`}
                   >
                     {/* Image */}
-                    <div className="story-image-box flex-1 w-full group">
-                      <div className="relative h-[500px] md:h-[620px] overflow-hidden border border-border/30 shadow-2xl bg-card dark:bg-secondary">
+                    <div className="story-image-box flex-1 min-w-0 w-full group">
+                      <div className="relative h-[340px] sm:h-[460px] md:h-[580px] rounded-2xl overflow-hidden border border-border/30 shadow-2xl bg-card dark:bg-secondary">
                         <div className={`absolute inset-0 bg-gradient-to-br ${storyColor} opacity-60 group-hover:opacity-20 transition-opacity duration-500 z-10`} />
                         <img
                           src={storyImg} alt={story.title}
                           width="1200" height="620"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = fallbackImg;
+                          }}
                           className="w-full h-full object-cover scale-105 group-hover:scale-110 grayscale-[80%] group-hover:grayscale-0 transition-all duration-[1.5s] ease-out will-change-transform"
                           loading="lazy"
                         />
-                        <div className="absolute top-8 left-8 px-5 py-2 rounded-full bg-background/90 backdrop-blur-xl border border-white/10 text-rose-400 font-mono text-sm font-bold z-20">
+                        <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-background/90 backdrop-blur-xl border border-white/10 text-rose-400 font-mono text-xs sm:text-sm font-bold z-20 max-w-[calc(100%-3rem)] truncate">
                           {story.tag}
                         </div>
                       </div>
                     </div>
 
                     {/* Content */}
-                    <div className="story-content-box flex-1 space-y-8">
+                    <div className="story-content-box flex-1 min-w-0 w-full space-y-6 md:space-y-8">
                       <div className="w-14 h-14 rounded-2xl bg-card border border-border flex items-center justify-center shadow-lg">
                         {getStoryIcon(story, i)}
                       </div>
