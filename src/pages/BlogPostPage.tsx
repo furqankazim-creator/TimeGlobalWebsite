@@ -272,22 +272,26 @@ export default function BlogPostPage({ slug }: { slug: string }) {
             </header>
 
             {/* Featured Image */}
-            {post.featuredImage?.url && (
-              <div className="max-w-4xl mx-auto px-6 -mt-8 relative z-20">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.15 }}
-                  className="rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-card"
-                >
-                  <img
-                    src={post.featuredImage.url}
-                    alt={post.featuredImage.alt || post.title}
-                    className="w-full aspect-[16/9] object-cover"
-                  />
-                </motion.div>
-              </div>
-            )}
+            <div className="max-w-4xl mx-auto px-6 -mt-8 relative z-20">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15 }}
+                className="rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-card"
+              >
+                <img
+                  src={post.featuredImage?.url || (post as any).externalImageUrl || "/assets/blog/ai-models-evolution-2026.jpg"}
+                  alt={post.featuredImage?.alt || post.title}
+                  className="w-full aspect-[16/9] object-cover"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.dataset.fallbackApplied) return;
+                    img.dataset.fallbackApplied = "1";
+                    img.src = "/assets/blog/ai-models-evolution-2026.jpg";
+                  }}
+                />
+              </motion.div>
+            </div>
 
             {/* Article Content Body */}
             <div className="max-w-3xl mx-auto px-6 py-14 sm:py-20">
