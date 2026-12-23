@@ -472,8 +472,8 @@ function GlobalMockup() {
         <div className="flex items-center gap-3 sm:gap-5">
           {[
             { val: "$361K", label: "Pipeline",   col: "text-white/65" },
-            { val: "60+",   label: "Projects",   col: "text-white/65" },
-            { val: "94%",   label: "Satisfaction", col: "text-emerald-400" },
+            { val: "200+",  label: "Projects",   col: "text-white/65" },
+            { val: "98%",   label: "Retention",  col: "text-emerald-400" },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className={`font-bold text-xs sm:text-sm font-mono ${s.col}`}>{s.val}</div>

@@ -77,6 +77,7 @@ export default function ContactPage() {
   });
 
   const [formData, setFormData] = useState({ ...EMPTY_FORM });
+  const [showOptional, setShowOptional] = useState(false);
   const [consent, setConsent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -287,61 +288,8 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Phone / WhatsApp (Optional)
-                        </label>
-                        <input
-                          id="contact-phone"
-                          name="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          placeholder="+92 300 0000000"
-                          className={FIELD_CLS}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="contact-company" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Company
-                        </label>
-                        <input
-                          id="contact-company"
-                          name="company"
-                          type="text"
-                          value={formData.company}
-                          onChange={handleChange}
-                          placeholder="Company name"
-                          className={FIELD_CLS}
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="contact-industry" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Industry
-                        </label>
-                        <select
-                          id="contact-industry"
-                          name="industry"
-                          value={formData.industry}
-                          onChange={handleChange}
-                          className={FIELD_CLS}
-                        >
-                          <option value="">Select industry</option>
-                          {INDUSTRY_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
                         <label htmlFor="contact-topic" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Project Focus
+                          What Are You Building?
                         </label>
                         <select
                           id="contact-topic"
@@ -350,7 +298,7 @@ export default function ContactPage() {
                           onChange={handleChange}
                           className={FIELD_CLS}
                         >
-                          <option value="">Select focus</option>
+                          <option value="">Select project focus</option>
                           {TOPIC_OPTIONS.map((opt) => (
                             <option key={opt} value={opt}>
                               {opt}
@@ -358,26 +306,95 @@ export default function ContactPage() {
                           ))}
                         </select>
                       </div>
-                      <div>
-                        <label htmlFor="contact-budget" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Estimated Budget
-                        </label>
-                        <select
-                          id="contact-budget"
-                          name="budgetRange"
-                          value={formData.budgetRange}
-                          onChange={handleChange}
-                          className={FIELD_CLS}
-                        >
-                          <option value="">Select budget range</option>
-                          {BUDGET_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
                     </div>
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setShowOptional((v) => !v)}
+                        className="text-xs font-mono text-primary hover:underline cursor-pointer"
+                      >
+                        {showOptional
+                          ? "− Hide optional company, phone & budget fields"
+                          : "+ Add phone, company, industry & budget (optional)"}
+                      </button>
+                    </div>
+
+                    {showOptional && (
+                      <div className="space-y-4 p-4 rounded-xl bg-secondary/40 border border-border/60">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                              Phone / WhatsApp
+                            </label>
+                            <input
+                              id="contact-phone"
+                              name="phone"
+                              type="tel"
+                              value={formData.phone}
+                              onChange={handleChange}
+                              placeholder="+92 300 0000000"
+                              className={FIELD_CLS}
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="contact-company" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                              Company
+                            </label>
+                            <input
+                              id="contact-company"
+                              name="company"
+                              type="text"
+                              value={formData.company}
+                              onChange={handleChange}
+                              placeholder="Company name"
+                              className={FIELD_CLS}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label htmlFor="contact-industry" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                              Industry
+                            </label>
+                            <select
+                              id="contact-industry"
+                              name="industry"
+                              value={formData.industry}
+                              onChange={handleChange}
+                              className={FIELD_CLS}
+                            >
+                              <option value="">Select industry</option>
+                              {INDUSTRY_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label htmlFor="contact-budget" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                              Estimated Budget
+                            </label>
+                            <select
+                              id="contact-budget"
+                              name="budgetRange"
+                              value={formData.budgetRange}
+                              onChange={handleChange}
+                              className={FIELD_CLS}
+                            >
+                              <option value="">Select budget range</option>
+                              {BUDGET_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     <div>
                       <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
@@ -432,7 +449,7 @@ export default function ContactPage() {
                         </>
                       ) : (
                         <>
-                          <Send size={16} /> Send Project Enquiry
+                          <Send size={16} /> Get Free Proposal &amp; Estimate
                         </>
                       )}
                     </button>
@@ -520,6 +537,25 @@ export default function ContactPage() {
                     <ShieldCheck size={14} className="text-primary" /> NDA available on request
                   </span>
                 </div>
+              </div>
+
+              {/* What happens next — 3-step trust clarity */}
+              <div className="rounded-2xl bg-card border border-border p-6 space-y-4 shadow-lg">
+                <h3 className="text-base font-bold">What Happens Next?</h3>
+                <ol className="space-y-3 text-xs text-muted-foreground">
+                  <li className="flex gap-3">
+                    <span className="w-6 h-6 rounded-full bg-primary/15 text-primary font-mono font-bold flex items-center justify-center shrink-0">1</span>
+                    <span><strong className="text-foreground">Discovery Call (Within 24h):</strong> A principal engineer reviews your brief and aligns on goals.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="w-6 h-6 rounded-full bg-primary/15 text-primary font-mono font-bold flex items-center justify-center shrink-0">2</span>
+                    <span><strong className="text-foreground">Scope &amp; Estimate (48h):</strong> You receive a clear architecture plan, timeline, and transparent quote.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="w-6 h-6 rounded-full bg-primary/15 text-primary font-mono font-bold flex items-center justify-center shrink-0">3</span>
+                    <span><strong className="text-foreground">Weekly Sprint Delivery:</strong> NDA signed, live staging link from Week 1, zero surprises.</span>
+                  </li>
+                </ol>
               </div>
 
               {/* Embedded Google Map */}

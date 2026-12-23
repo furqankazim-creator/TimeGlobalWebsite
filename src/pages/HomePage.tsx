@@ -8,15 +8,17 @@ import Testimonials from "@/components/Testimonials";
 import BlogPreview from "@/components/BlogPreview";
 import CollaborateCTA from "@/components/CollaborateCTA";
 import Awards from "@/components/Awards";
+import EngagementModels from "@/components/EngagementModels";
 import Footer from "@/components/Footer";
 import { CaseStudySlider } from "@/components/CaseStudySlider";
 import { SectionDivider } from "@/components/SectionDivider";
 
 export default function HomePage() {
   usePageMeta({
-    title: "Time Global",
+    title: "Custom Software Development Company in Pakistan",
     description:
-      "AI-powered software development — web, mobile, cloud and automation for businesses worldwide.",
+      "Time Global Tech builds custom software, web and mobile apps, enterprise ERP platforms, and AI solutions for businesses worldwide. See our work and start your project today.",
+    canonical: "https://timeglobaltech.com/",
   });
 
   return (
@@ -70,6 +72,9 @@ export default function HomePage() {
 
         {/* 8. Awards — bg-background */}
         <Awards />
+
+        {/* 8.5 Engagement Models & Trust Strip */}
+        <EngagementModels />
 
         {/* fade: background → secondary (CollaborateCTA uses bg-secondary base) */}
         <SectionDivider variant="bg-to-secondary" height="h-16" />

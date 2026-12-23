@@ -152,8 +152,8 @@ function getStoryIcon(story: any, index: number) {
 }
 
 const GLOBAL_STATS = [
-  { label: "Projects Delivered",   value: 60, suffix: "+", icon: <Rocket size={24} /> },
-  { label: "Client Retention Rate", value: 94, suffix: "%", icon: <Users size={24} /> },
+  { label: "Projects Delivered",   value: 200, suffix: "+", icon: <Rocket size={24} /> },
+  { label: "Client Retention Rate", value: 98, suffix: "%", icon: <Users size={24} /> },
   { label: "Countries Served",      value: 16,  suffix: "+", icon: <Globe size={24} /> },
   { label: "Years in Business",     value: 13,  suffix: "+", icon: <CalendarCheck size={24} /> },
 ];

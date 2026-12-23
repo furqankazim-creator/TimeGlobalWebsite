@@ -35,9 +35,9 @@ const WHY_US = [
 
 const STATS = [
   { value: "13+", label: "Years Active" },
-  { value: "60+", label: "Projects Delivered" },
+  { value: "200+", label: "Projects Delivered" },
   { value: "16+", label: "Countries Served" },
-  { value: "12", label: "Industries" },
+  { value: "98%", label: "Client Retention" },
 ];
 
 type QuoteCard = Pick<CmsTestimonial, "clientName" | "company" | "position" | "quote"> &

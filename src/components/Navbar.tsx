@@ -32,6 +32,7 @@ export default function Navbar() {
     { label: "<services>", href: "/services" },
     { label: "<stories>", href: "/stories" },
     { label: "<careers>", href: "/careers" },
+    { label: "<contact>", href: "/contact" },
   ];
 
   const isLinkActive = (href: string) => {
@@ -109,7 +110,7 @@ export default function Navbar() {
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <CtaButton onClick={openModal} data-testid="button-lets-talk-nav" size="md">
-            let's talk
+            Get Free Proposal
           </CtaButton>
         </div> 
 
@@ -186,7 +187,7 @@ export default function Navbar() {
                 onClick={() => { setIsOpen(false); openModal(); }}
                 className="mt-2 w-full"
               >
-                let's talk
+                Get Free Proposal
               </CtaButton> 
             </div>
           </motion.div>

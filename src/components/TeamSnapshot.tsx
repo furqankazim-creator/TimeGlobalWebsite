@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { useTeam, type CmsTeamMember } from "@/lib/cms";
 
 const TEAM_STATS = [
-  { value: "50+", label: "Engineers & Designers" },
-  { value: "15", label: "Countries Represented" },
-  { value: "4.9/5", label: "Avg Team Rating" },
+  { value: "15+", label: "Engineers & Designers" },
+  { value: "16+", label: "Countries Served" },
+  { value: "98%", label: "Client Retention" },
 ];
 
 const TEAM_MEMBERS = [

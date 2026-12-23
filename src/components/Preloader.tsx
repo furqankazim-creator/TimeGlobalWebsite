@@ -13,8 +13,8 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = reducedMotion ? 300 : 4000;
-    const exitDuration = reducedMotion ? 0 : 550;
+    const duration = reducedMotion ? 250 : 1200;
+    const exitDuration = reducedMotion ? 0 : 350;
     const startedAt = performance.now();
     let frame = 0;
     let exitTimer: ReturnType<typeof setTimeout>;
