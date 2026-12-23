@@ -51,7 +51,7 @@ export function toPost(p: CmsPost): BlogCard {
       : "",
     readTime: p.readingTime ? `${p.readingTime} min read` : readingTime(p),
     excerpt: p.excerpt ?? "",
-    image: p.featuredImage?.url ?? "",
+    image: p.featuredImage?.url || (p as any).externalImageUrl || "/assets/blog/ai-models-evolution-2026.jpg",
   };
 }
 
@@ -75,6 +75,15 @@ export function PostCard({ post, index = 0 }: { post: BlogCard; index?: number }
             alt={post.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             loading="lazy"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.dataset.fallbackApplied) {
+                img.style.display = "none";
+                return;
+              }
+              img.dataset.fallbackApplied = "1";
+              img.src = "/assets/blog/ai-models-evolution-2026.jpg";
+            }}
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-primary/15 to-secondary" />

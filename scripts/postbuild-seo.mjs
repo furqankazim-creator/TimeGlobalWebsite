@@ -303,14 +303,14 @@ function main() {
       priority: "1.0",
       changefreq: "weekly",
       lastmod: TODAY,
-      title: "Custom Software Development Company in Pakistan",
+      title: "AI & Custom Software Engineering",
       description:
         "Time Global Tech builds custom software, web and mobile apps, enterprise ERP platforms, and AI solutions for businesses worldwide. See our work and start your project today.",
       schemas: [
         { "@context": "https://schema.org", "@type": "WebSite", name: "Time Global Tech", url: SITE_ORIGIN },
       ],
       bodyHtml: renderShellHtml({
-        h1: "Custom Software Development Company in Pakistan",
+        h1: "AI & Custom Software Engineering",
         subtitle:
           "Time Global Tech builds custom software, web and mobile applications, enterprise ERP platforms, and AI automation systems from Karachi, Pakistan for businesses worldwide since 2013.",
         bodyHtml: `<p>Over 120+ projects delivered for 40+ global clients across fintech, automotive, healthcare, real estate, logistics, and public transit.</p>${serviceLinksHtml}${projectLinksHtml}`,

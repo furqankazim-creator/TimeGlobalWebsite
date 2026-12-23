@@ -4,6 +4,8 @@ import { env } from "./config/env.js";
 import { logger } from "./lib/logger.js";
 import { seedInitialStories } from "./models/Story.js";
 import { seedInitialProjects } from "./models/Project.js";
+import { Product } from "./models/Product.js";
+import { seedAllFlagshipProducts } from "./scripts/seed-all-lib.js";
 import { runDatabaseBackup } from "./lib/backup.js";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -49,6 +51,9 @@ async function main() {
   await connectDb();
   await seedInitialStories().catch((err) => logger.warn({ err }, "failed to auto-seed initial stories"));
   await seedInitialProjects().catch((err) => logger.warn({ err }, "failed to auto-seed initial projects"));
+  await Product.countDocuments({ deletedAt: null })
+    .then((c) => (c === 0 ? seedAllFlagshipProducts() : 0))
+    .catch((err) => logger.warn({ err }, "failed to auto-seed initial products"));
   await runDatabaseBackup()
     .then((res) => logger.info({ counts: res.counts }, "Database backup saved"))
     .catch((err) => logger.warn({ err }, "initial database backup skipped"));

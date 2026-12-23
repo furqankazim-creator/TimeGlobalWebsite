@@ -16,7 +16,7 @@ import { SectionDivider } from "@/components/SectionDivider";
 
 export default function HomePage() {
   usePageMeta({
-    title: "Custom Software Development Company in Pakistan",
+    title: "AI & Custom Software Engineering",
     description:
       "Time Global Tech builds custom software, web and mobile apps, enterprise ERP platforms, and AI solutions for businesses worldwide. See our work and start your project today.",
     canonical: "https://timeglobaltech.com/",
