@@ -67,7 +67,7 @@ const DIFFERENTIATORS = [
 ];
 
 const STATS = [
-  { value: "200+", label: "Projects Delivered", icon: <Code2 size={20} /> },
+  { value: "120+", label: "Projects Delivered", icon: <Code2 size={20} /> },
   { value: "98%",  label: "Client Retention",   icon: <Star size={20} /> },
   { value: "16+",  label: "Countries Served",   icon: <Globe size={20} /> },
   { value: "13+",  label: "Years in Business",  icon: <Award size={20} /> },
@@ -106,7 +106,7 @@ export default function WhyUsPage() {
   usePageMeta({
     title: "Why Us",
     description:
-      "13 years, 200+ projects, 16 countries — what makes Time Global the right engineering partner for your next product.",
+      "13 years, 120+ projects, 16 countries — what makes Time Global the right engineering partner for your next product.",
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -227,7 +227,7 @@ export default function WhyUsPage() {
                   Six Reasons Clients <span className="text-primary italic">Stay</span>
                 </h2>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                  Not promises — patterns we've proved across 200+ projects and 13 years of engineering.
+                  Not promises — patterns we've proved across 120+ projects and 13 years of engineering.
                 </p>
               </div>
 

@@ -4,6 +4,7 @@ import HeroSection from "@/components/HeroSection";
 import IndustryShowcase from "@/components/IndustryShowcase";
 import TechStack from "@/components/TechStack";
 import ServiceMarquee from "@/components/ServiceMarquee";
+import ProductShowcase from "@/components/ProductShowcase";
 import Testimonials from "@/components/Testimonials";
 import BlogPreview from "@/components/BlogPreview";
 import CollaborateCTA from "@/components/CollaborateCTA";
@@ -60,6 +61,12 @@ export default function HomePage() {
 
         {/* 6. ServiceMarquee — bg-background border-y */}
         <ServiceMarquee />
+
+        {/* fade: background → background */}
+        <SectionDivider variant="neutral" height="h-12" />
+
+        {/* 6.5 ProductShowcase — Interactive flagship products before Testimonials */}
+        <ProductShowcase />
 
         {/* fade: background → secondary */}
         <SectionDivider variant="bg-to-secondary" height="h-16" />

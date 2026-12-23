@@ -5,6 +5,7 @@ import { getHomePage } from "../models/HomePage.js";
 import { Job } from "../models/Job.js";
 import { Post } from "../models/Post.js";
 import { Project } from "../models/Project.js";
+import { Product } from "../models/Product.js";
 import { TeamMember } from "../models/TeamMember.js";
 import { Testimonial } from "../models/Testimonial.js";
 import { Story } from "../models/Story.js";
@@ -65,7 +66,7 @@ publicContentRouter.get(
     const data = await Post.find(postsLive())
       .select(HIDE + " -content") // list view never needs full bodies
       .sort({ publishedAt: -1 })
-      .limit(Math.min(Number(req.query.limit) || 20, 50))
+      .limit(Math.min(Number(req.query.limit) || 50, 100))
       .populate("featuredImage", "url alt width height")
       .populate("category tags", "name slug")
       .populate("author", "name")
@@ -99,7 +100,7 @@ publicContentRouter.get(
     const data = await Testimonial.find(filter)
       .select(HIDE)
       .sort({ order: 1, createdAt: -1 })
-      .limit(Math.min(Number(req.query.limit) || 20, 50))
+      .limit(Math.min(Number(req.query.limit) || 50, 100))
       .populate("photo companyLogo", "url alt width height")
       .populate("project", "title slug")
       .lean();
@@ -179,5 +180,28 @@ publicContentRouter.get(
       .populate("image", "url alt width height")
       .lean();
     res.json({ data });
+  })
+);
+
+/* ------------------------------ Products ------------------------------ */
+publicContentRouter.get(
+  "/products",
+  asyncHandler(async (_req, res) => {
+    const data = await Product.find(PUB)
+      .select(HIDE)
+      .sort({ order: 1, createdAt: 1 })
+      .lean();
+    res.json({ data });
+  })
+);
+
+publicContentRouter.get(
+  "/products/:slug",
+  asyncHandler(async (req, res) => {
+    const doc = await Product.findOne({ ...PUB, slug: req.params.slug })
+      .select(HIDE)
+      .lean();
+    if (!doc) throw ApiError.notFound("Product not found");
+    res.json({ data: doc });
   })
 );

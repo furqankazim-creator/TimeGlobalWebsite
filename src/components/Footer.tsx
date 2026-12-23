@@ -15,6 +15,7 @@ import {
 const NAV_LINKS = [
   { label: "<about>", href: "/about" },
   { label: "<our work>", href: "/work" },
+  { label: "<products>", href: "/products" },
   { label: "<services>", href: "/services" },
   { label: "<stories>", href: "/stories" },
   { label: "<blog>", href: "/blog" },
@@ -65,7 +66,7 @@ export default function Footer() {
               Time Global Tech
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-[240px]">
-              Delivering world-class custom software, web &amp; mobile apps, and AI solutions from Karachi, Pakistan to clients worldwide since 2013.
+              Delivering world-class custom software, web &amp; mobile apps, and AI solutions to startups and enterprises worldwide since 2013.
             </p>
           </div>
 

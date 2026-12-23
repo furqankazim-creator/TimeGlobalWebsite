@@ -96,7 +96,7 @@ const EMPTY_FORM = {
 };
 
 const STATS = [
-  { stat: "200+", label: "Projects Shipped", sub: "Global enterprise scale" },
+  { stat: "120+", label: "Projects Shipped", sub: "Global enterprise scale" },
   { stat: "16+", label: "Countries Served", sub: "Across 4 continents" },
   { stat: "98%", label: "Client Retention", sub: "Long-term engineering" },
   { stat: "13+", label: "Years in Market", sub: "Founded in 2013" },

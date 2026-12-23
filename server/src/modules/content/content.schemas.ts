@@ -17,6 +17,7 @@ const seo = z
   .object({
     metaTitle: z.string().trim().max(70).optional(),
     metaDescription: z.string().trim().max(170).optional(),
+    keywords: z.string().trim().max(300).optional(),
     ogImage: objectId.nullable().optional(),
     canonicalUrl: z.string().url().or(z.literal("")).optional(),
     noIndex: z.boolean().optional(),
@@ -62,9 +63,15 @@ export const createPostSchema = z.object({
   excerpt: z.string().trim().max(400).optional(),
   content: z.string().transform(htmlField).optional(),
   featuredImage: objectId.nullable().optional(),
+  externalImageUrl: z.string().trim().max(500).optional(),
   category: objectId.nullable().optional(),
   tags: z.array(objectId).max(20).optional(),
+  keywords: z.array(z.string().trim().max(80)).max(20).optional(),
+  keyTakeaways: z.array(z.string().trim().max(300)).max(10).optional(),
   author: objectId.nullable().optional(),
+  authorName: z.string().trim().max(120).optional(),
+  featured: z.boolean().optional(),
+  readingTime: z.number().int().min(0).max(120).optional(),
   status: status.optional(),
   publishedAt: z.coerce.date().nullable().optional(),
   seo,
@@ -198,5 +205,30 @@ export const createStorySchema = z.object({
   publishedAt: z.string().datetime().nullable().optional(),
 });
 export const updateStorySchema = createStorySchema
+  .partial()
+  .refine((v) => Object.keys(v).length > 0, { message: "No fields to update" });
+
+/* ------------------------------- Product ------------------------------ */
+export const createProductSchema = z.object({
+  name: z.string().trim().min(2, "Name is required").max(160),
+  slug: z.string().trim().max(160).optional(),
+  tagline: z.string().trim().max(300).optional(),
+  category: z.string().trim().max(80).optional(),
+  badge: z.string().trim().max(60).optional(),
+  heroImage: z.string().trim().max(500).optional(),
+  summary: z.string().trim().max(500).optional(),
+  description: z.string().optional(),
+  deployment: z.string().trim().max(200).optional(),
+  techStack: z.array(z.string().trim().max(40)).max(20).optional(),
+  highlights: z.array(z.string().trim().max(300)).max(12).optional(),
+  metrics: z.array(z.object({ value: z.string().trim().max(30), label: z.string().trim().max(60) })).max(6).optional(),
+  modules: z.array(z.object({ title: z.string().trim().max(120), desc: z.string().trim().max(400) })).max(12).optional(),
+  relatedCaseStudySlug: z.string().trim().max(160).optional(),
+  featured: z.boolean().optional(),
+  order: z.number().int().min(0).optional(),
+  status: status.optional(),
+  seo,
+});
+export const updateProductSchema = createProductSchema
   .partial()
   .refine((v) => Object.keys(v).length > 0, { message: "No fields to update" });

@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowLeft, ArrowRight, CheckCircle2, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Layers, HelpCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CollaborateCTA from "@/components/CollaborateCTA";
@@ -16,6 +16,7 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
   usePageMeta({
     title: service ? service.seoTitle : "Service Not Found",
     description: service?.seoDescription,
+    ogImage: service?.heroImage,
     canonical: service ? `https://timeglobaltech.com/services/${service.slug}` : undefined,
     noIndex: !service,
   });
@@ -49,43 +50,78 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
           ],
         }}
       />
+      {service.faqs.length > 0 && (
+        <JsonLd
+          schema={{
+            type: "FAQPage",
+            items: service.faqs.map((f) => ({ question: f.question, answer: f.answer })),
+          }}
+        />
+      )}
+
       <Navbar />
       <div className="h-[72px] shrink-0" />
 
       <main id="main-content" className="flex-1">
-        {/* Hero */}
-        <section className="pt-16 pb-14 px-6 border-b border-border/50 relative overflow-hidden">
+        {/* Hero with high-resolution service visual */}
+        <section className="pt-14 pb-16 px-6 border-b border-border/50 relative overflow-hidden bg-secondary/40">
           <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="max-w-5xl mx-auto relative z-10">
+          <div className="max-w-7xl mx-auto relative z-10">
             <Link
               href="/services"
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-primary mb-6 transition"
             >
               <ArrowLeft size={14} /> All Services
             </Link>
-            <p className="font-mono text-xs text-primary uppercase tracking-[0.22em] mb-3">
-              {service.eyebrow}
-            </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] mb-5">
-              {service.h1}
-            </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mb-8">
-              {service.intro}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <CtaButton size="lg" arrow href="/contact">
-                Start a Project
-              </CtaButton>
-              <CtaButton size="lg" variant="glass" href="/work">
-                View Case Studies
-              </CtaButton>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-xs text-primary uppercase tracking-[0.22em] mb-3">
+                  {service.eyebrow}
+                </p>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] mb-5">
+                  {service.h1}
+                </h1>
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mb-8">
+                  {service.intro}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <CtaButton size="lg" arrow href="/contact">
+                    Get Free Proposal
+                  </CtaButton>
+                  <CtaButton size="lg" variant="glass" href="/work">
+                    View Case Studies
+                  </CtaButton>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden border border-border/60 shadow-2xl bg-card aspect-[16/10] relative">
+                  <img
+                    src={service.heroImage}
+                    alt={service.heroImageAlt}
+                    width="1400"
+                    height="875"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono text-white/90">
+                    <span className="px-2.5 py-1 rounded bg-background/80 border border-border text-primary font-bold">
+                      {service.name}
+                    </span>
+                    <span className="px-2.5 py-1 rounded bg-background/80 border border-border text-foreground">
+                      120+ Projects
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Detailed Overview & Capabilities */}
         <section className="py-16 px-6">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7 space-y-5">
               <h2 className="text-2xl sm:text-3xl font-bold">How We Deliver {service.name}</h2>
               {service.paragraphs.map((p, idx) => (
@@ -93,6 +129,23 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
                   {p}
                 </p>
               ))}
+
+              {/* SEO Keyword & Domain Focus Tags */}
+              <div className="pt-4">
+                <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2.5">
+                  Core Search &amp; Domain Specializations
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {service.keywords.map((kw) => (
+                    <span
+                      key={kw}
+                      className="px-3 py-1 rounded-full text-xs font-mono bg-primary/10 border border-primary/20 text-primary"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-5 space-y-6">
@@ -129,10 +182,34 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
           </div>
         </section>
 
+        {/* 4-Step Delivery Process */}
+        <section className="py-16 px-6 border-t border-border/50 bg-secondary/15">
+          <div className="max-w-7xl mx-auto">
+            <p className="font-mono text-xs text-primary uppercase tracking-[0.2em] mb-2">
+              Delivery Process
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-8">
+              From Discovery to Production Launch
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {service.process.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl bg-card border border-border p-6 space-y-3"
+                >
+                  <span className="font-mono text-xs font-bold text-primary">STEP {item.step}</span>
+                  <h3 className="text-lg font-bold">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Related Case Studies */}
         {relatedProjects.length > 0 && (
           <section className="py-16 px-6 border-t border-border/50 bg-secondary/20">
-            <div className="max-w-5xl mx-auto">
+            <div className="max-w-7xl mx-auto">
               <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                 <div>
                   <p className="font-mono text-xs text-primary uppercase tracking-[0.2em] mb-2">
@@ -182,9 +259,31 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
           </section>
         )}
 
+        {/* Service FAQs */}
+        {service.faqs.length > 0 && (
+          <section className="py-14 px-6 border-t border-border/50">
+            <div className="max-w-5xl mx-auto">
+              <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+                <HelpCircle size={20} className="text-primary" /> Frequently Asked Questions
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {service.faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="rounded-2xl bg-card border border-border p-6 space-y-2"
+                  >
+                    <h3 className="font-bold text-base">{faq.question}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Explore Other Services */}
         <section className="py-14 px-6 border-t border-border/50">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <h2 className="text-xl font-bold mb-5">Explore Other Services</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {otherServices.map((s) => (

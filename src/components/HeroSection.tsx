@@ -145,7 +145,7 @@ export default function HeroSection() {
               );
             })}
           </h1>
-          <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 md:mb-10 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
             {hero.subheadline || FALLBACK.hero.subheadline}
           </p>
           <div className="flex justify-center lg:justify-start gap-4 mb-12 md:mb-16 flex-wrap items-center">

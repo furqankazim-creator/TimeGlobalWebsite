@@ -42,8 +42,8 @@ const MODELS = [
 
 const TRUST_ITEMS = [
   "PSEB Registered Agency",
-  "Established 2013 in Karachi",
-  "200+ Projects Delivered",
+  "Serving 16+ Countries Since 2013",
+  "120+ Projects Delivered",
   "98% Client Retention",
   "NDA & IP Protection Guaranteed",
   "24-Hour Proposal Response",

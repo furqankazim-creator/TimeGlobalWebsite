@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { JsonLd, TIME_GLOBAL_LOCAL_BUSINESS } from "@/components/JsonLd";
 import { API_BASE } from "@/lib/api-base";
@@ -164,22 +165,36 @@ export default function ContactPage() {
       <div className="h-[72px] shrink-0" />
 
       <main id="main-content" className="flex-1">
-        {/* Hero */}
-        <section className="pt-20 pb-12 px-6 border-b border-border/50 relative overflow-hidden">
-          <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="max-w-7xl mx-auto relative z-10">
-            <p className="font-mono text-xs text-primary uppercase tracking-[0.25em] mb-4">
-              Contact Time Global Tech · Karachi, Pakistan
-            </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight max-w-3xl leading-[1.08] mb-5">
-              Start Your Custom Software or AI Project
-            </h1>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl leading-relaxed">
-              Time Global Tech is a Karachi-based software development company building custom web
-              applications, mobile apps, enterprise ERP platforms, and AI automation systems for
-              businesses in Pakistan and worldwide. Tell us about your project and our engineering
-              team will respond within 24 hours.
-            </p>
+        {/* Hero (Matches Work, Services, Stories, Awards & About pages) */}
+        <section className="pt-24 pb-20 px-6 relative bg-secondary overflow-hidden border-b border-border/50">
+          <HeroBackdrop />
+          <div className="max-w-7xl mx-auto text-center relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-8 border border-primary/20"
+            >
+              {"<Contact Us/>"}
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-5xl md:text-8xl font-bold mb-8 leading-[1.05] tracking-tight"
+            >
+              Start Your Software <br />
+              <span className="text-primary italic">Or AI Project.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light"
+            >
+              Time Global Tech is a global software engineering company building custom web applications, mobile apps, enterprise ERP platforms, and AI automation systems. Tell us about your project and our team will respond within 24 hours.
+            </motion.p>
           </div>
         </section>
 

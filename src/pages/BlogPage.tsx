@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { PostCard, toPost, type BlogCard } from "@/components/BlogPreview";
 import { usePosts } from "@/lib/cms";
 
@@ -150,65 +151,68 @@ export default function BlogPage() {
       <div className="h-[72px] shrink-0" />
 
       <main id="main-content" className="flex-1">
-        {/* Hero Section */}
-        <section className="relative bg-secondary/80 border-b border-border/50 py-20 sm:py-28 overflow-hidden">
-          {/* Subtle Ambient Lighting */}
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[160px]" />
-            <div className="absolute -bottom-20 right-10 w-[450px] h-[450px] bg-primary/8 rounded-full blur-[140px]" />
-            <div
-              className="absolute inset-0 opacity-[0.04]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-                backgroundSize: "40px 40px",
-              }}
-            />
-          </div>
-
-          <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
+        {/* Hero Section (Matches Work, Services, Stories, Awards & About pages) */}
+        <section className="pt-24 pb-20 px-6 relative bg-secondary overflow-hidden border-b border-border/50">
+          <HeroBackdrop />
+          <div className="max-w-7xl mx-auto text-center relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-8 border border-primary/20"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary font-mono text-xs font-bold mb-6 border border-primary/20 backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                <span>// ENGINEERING & PRODUCT INSIGHTS</span>
-              </div>
+              {"<Insights & Blog/>"}
+            </motion.div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-5 max-w-4xl mx-auto">
-                Real code, real scale,{" "}
-                <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">
-                  battle-tested
-                </span>{" "}
-                lessons.
-              </h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-5xl md:text-8xl font-bold mb-8 leading-[1.05] tracking-tight"
+            >
+              Real Code, Real Scale, <br />
+              <span className="text-primary italic">Battle-Tested.</span>
+            </motion.h1>
 
-              <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light mb-10">
-                Architectural post-mortems, scalable patterns, and pragmatic product insights written directly by the engineers building mission-critical software.
-              </p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light mb-10"
+            >
+              AI tools guides, open-source developer playbooks, and pragmatic business strategies written by engineers and product leaders.
+            </motion.p>
 
-              {/* Search & Topic Filters Bar */}
-              <div className="max-w-2xl mx-auto relative">
-                <div className="relative flex items-center">
-                  <Search size={18} className="absolute left-4 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search articles by title, topic, or keyword..."
-                    className="w-full h-12 pl-11 pr-4 rounded-xl bg-card/90 border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm shadow-lg backdrop-blur-md transition-all outline-none"
-                  />
-                  {searchQuery && (
-                    <button
-                      onClick={() => setSearchQuery("")}
-                      className="absolute right-3 text-xs text-muted-foreground hover:text-foreground px-2 py-1 bg-muted rounded"
-                    >
-                      Clear
-                    </button>
-                  )}
-                </div>
+            {/* Search Bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="max-w-2xl mx-auto relative"
+            >
+              <div className="relative flex items-center group">
+                <Search
+                  size={18}
+                  className="absolute left-4 z-10 pointer-events-none text-primary/80 group-focus-within:text-primary transition-colors"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search articles by title, AI tool, or keyword..."
+                  className="w-full h-13 pl-12 pr-20 rounded-2xl bg-card/95 border border-border/80 hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm text-foreground placeholder:text-muted-foreground shadow-xl shadow-black/20 backdrop-blur-md transition-all outline-none"
+                />
+                {searchQuery ? (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3 z-10 text-xs font-medium text-muted-foreground hover:text-foreground px-2.5 py-1.5 bg-muted hover:bg-muted/80 rounded-lg transition-colors"
+                  >
+                    Clear
+                  </button>
+                ) : (
+                  <span className="absolute right-4 z-10 pointer-events-none hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-muted/70 text-[11px] font-mono text-muted-foreground border border-border/50">
+                    {allPosts.length} guides
+                  </span>
+                )}
               </div>
             </motion.div>
           </div>
@@ -216,30 +220,36 @@ export default function BlogPage() {
 
         {/* Content Section */}
         <section className="max-w-7xl mx-auto px-6 py-12 sm:py-16">
-          {/* Category Filter Pills */}
-          <div className="flex items-center justify-between gap-4 pb-8 mb-10 border-b border-border/50 overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-2 shrink-0">
-              <Filter size={15} className="text-muted-foreground mr-1" />
+          {/* Category Filter Bar */}
+          <div className="mb-10 rounded-2xl bg-card/60 border border-border/70 p-4 sm:p-5 backdrop-blur-md shadow-sm">
+            <div className="flex items-center justify-between gap-4 mb-3.5 pb-3 border-b border-border/50">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                <Filter size={14} className="text-primary" />
+                <span>Browse by Topic</span>
+              </div>
+              <div className="text-xs text-muted-foreground font-mono">
+                Showing <span className="text-foreground font-semibold">{filteredPosts.length}</span>{" "}
+                {filteredPosts.length === 1 ? "article" : "articles"}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
               {categories.map((cat) => {
                 const isActive = selectedCategory.toLowerCase() === cat.toLowerCase();
                 return (
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                       isActive
-                        ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105"
-                        : "bg-card border border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted"
+                        ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
+                        : "bg-background/70 border border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/40 hover:bg-muted/60"
                     }`}
                   >
                     {cat}
                   </button>
                 );
               })}
-            </div>
-
-            <div className="text-xs text-muted-foreground font-mono shrink-0 hidden sm:block">
-              Showing {filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}
             </div>
           </div>
 

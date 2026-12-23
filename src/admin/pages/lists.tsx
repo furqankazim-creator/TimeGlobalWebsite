@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Star } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Star, RefreshCw } from "lucide-react";
 import { ResourceList, StatusPill } from "../components/ResourceList";
 import type { Column } from "../components/DataTable";
+import { api } from "../lib/api";
 
 const Title = ({ href, main, sub }: { href: string; main: string; sub?: string }) => (
   <div className="min-w-0">
@@ -24,6 +26,16 @@ type Project = {
 
 export function ProjectsListPage() {
   const [category, setCategory] = useState("");
+  const qc = useQueryClient();
+
+  const syncProjects = useMutation({
+    mutationFn: () => api<{ data: { upserted: number } }>("/api/v1/admin/projects/seed-defaults", { method: "POST" }),
+    meta: { success: "All 20 case studies synced to database" },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "projects"] });
+      qc.invalidateQueries({ queryKey: ["cms", "projects"] });
+    },
+  });
 
   const columns: Column<Project>[] = [
     { key: "title", header: "Case Study", sortable: true, render: (r) => <Title href={`/admin/projects/${r._id}`} main={r.title} sub={`/${r.slug}`} /> },
@@ -44,13 +56,24 @@ export function ProjectsListPage() {
       emptyMessage="No projects yet."
       extraParams={{ category }}
       filters={
-        <select value={category} onChange={(e) => setCategory(e.target.value)} className={filterCls}>
-          <option value="">All categories</option>
-          <option value="web">Web</option>
-          <option value="mobile">Mobile</option>
-          <option value="custom-software">Custom software</option>
-          <option value="ecommerce">E-commerce</option>
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className={filterCls}>
+            <option value="">All categories</option>
+            <option value="web">Web</option>
+            <option value="mobile">Mobile</option>
+            <option value="custom-software">Custom software</option>
+            <option value="ecommerce">E-commerce</option>
+          </select>
+          <button
+            type="button"
+            onClick={() => syncProjects.mutate()}
+            disabled={syncProjects.isPending}
+            className="h-9 px-3 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-primary/20 disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            <RefreshCw size={13} className={syncProjects.isPending ? "animate-spin" : ""} />
+            {syncProjects.isPending ? "Syncing…" : "Sync 20 Case Studies"}
+          </button>
+        </div>
       }
     />
   );
@@ -64,6 +87,16 @@ type Post = {
 
 export function PostsListPage() {
   const [status, setStatus] = useState("");
+  const qc = useQueryClient();
+
+  const syncBlogs = useMutation({
+    mutationFn: () => api<{ data: { upserted: number } }>("/api/v1/admin/posts/seed-defaults", { method: "POST" }),
+    meta: { success: "All 31 default SEO blogs synced to database" },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "posts"] });
+      qc.invalidateQueries({ queryKey: ["cms", "posts"] });
+    },
+  });
 
   const columns: Column<Post>[] = [
     { key: "title", header: "Post", sortable: true, render: (r) => <Title href={`/admin/posts/${r._id}`} main={r.title} sub={`/${r.slug}`} /> },
@@ -93,13 +126,24 @@ export function PostsListPage() {
       emptyMessage="No posts yet."
       extraParams={{ status }}
       filters={
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className={filterCls}>
-          <option value="">All statuses</option>
-          <option value="published">Published</option>
-          <option value="draft">Draft</option>
-          <option value="scheduled">Scheduled</option>
-          <option value="archived">Archived</option>
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <select value={status} onChange={(e) => setStatus(e.target.value)} className={filterCls}>
+            <option value="">All statuses</option>
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="archived">Archived</option>
+          </select>
+          <button
+            type="button"
+            onClick={() => syncBlogs.mutate()}
+            disabled={syncBlogs.isPending}
+            className="h-9 px-3 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-primary/20 disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            <RefreshCw size={13} className={syncBlogs.isPending ? "animate-spin" : ""} />
+            {syncBlogs.isPending ? "Syncing…" : "Sync 31 SEO Blogs"}
+          </button>
+        </div>
       }
     />
   );
@@ -284,6 +328,65 @@ export function StoriesListPage() {
           <option value="success">Success Stories (Wins)</option>
           <option value="lesson">Hard Lessons (Failures)</option>
         </select>
+      }
+    />
+  );
+}
+
+/* ------------------------------ Products ------------------------------ */
+type AdminProduct = {
+  _id: string; name: string; slug: string; category: string; badge: string; status: string;
+};
+
+export function ProductsListPage() {
+  const [category, setCategory] = useState("");
+  const qc = useQueryClient();
+
+  const syncProducts = useMutation({
+    mutationFn: () => api<{ data: { upserted: number } }>("/api/v1/admin/products/seed-defaults", { method: "POST" }),
+    meta: { success: "All 4 flagship products synced to database" },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "products"] });
+      qc.invalidateQueries({ queryKey: ["cms", "products"] });
+    },
+  });
+
+  const columns: Column<AdminProduct>[] = [
+    { key: "name", header: "Product", sortable: true, render: (r) => <Title href={`/admin/products/${r._id}`} main={r.name} sub={`/${r.slug}`} /> },
+    { key: "category", header: "Category", sortable: true, render: (r) => <span className="text-xs">{r.category}</span> },
+    { key: "badge", header: "Badge", render: (r) => <span className="text-xs font-mono text-primary">{r.badge || "—"}</span> },
+    { key: "status", header: "Status", sortable: true, render: (r) => <StatusPill status={r.status} /> },
+  ];
+
+  return (
+    <ResourceList<AdminProduct>
+      title="Products"
+      resource="products"
+      newLabel="New Product"
+      defaultSort="order"
+      columns={columns}
+      labelOf={(r) => r.name}
+      emptyMessage="No products yet."
+      extraParams={{ category }}
+      filters={
+        <div className="flex flex-wrap items-center gap-2">
+          <select value={category} onChange={(e) => setCategory(e.target.value)} className={filterCls}>
+            <option value="">All categories</option>
+            <option value="Enterprise ERP">Enterprise ERP</option>
+            <option value="AI & Governance">AI &amp; Governance</option>
+            <option value="Logistics & Mobile">Logistics &amp; Mobile</option>
+            <option value="FinTech & Billing">FinTech &amp; Billing</option>
+          </select>
+          <button
+            type="button"
+            onClick={() => syncProducts.mutate()}
+            disabled={syncProducts.isPending}
+            className="h-9 px-3 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-primary/20 disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            <RefreshCw size={13} className={syncProducts.isPending ? "animate-spin" : ""} />
+            {syncProducts.isPending ? "Syncing…" : "Sync 4 Flagship Products"}
+          </button>
+        </div>
       }
     />
   );

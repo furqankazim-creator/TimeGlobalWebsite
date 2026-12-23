@@ -35,7 +35,7 @@ const WHY_US = [
 
 const STATS = [
   { value: "13+", label: "Years Active" },
-  { value: "200+", label: "Projects Delivered" },
+  { value: "120+", label: "Projects Delivered" },
   { value: "16+", label: "Countries Served" },
   { value: "98%", label: "Client Retention" },
 ];
@@ -44,9 +44,9 @@ type QuoteCard = Pick<CmsTestimonial, "clientName" | "company" | "position" | "q
   Partial<Pick<CmsTestimonial, "_id" | "rating" | "photo">>;
 
 const FALLBACK_QUOTES: QuoteCard[] = [
-  { clientName: "Patrick Reich", company: "Bonnet", position: "Co-Founder & CEO", quote: "The expectations for quality were very high and the developers delivered the vision. Communication stayed transparent throughout." },
-  { clientName: "Dimitri Popolov", company: "CANet", position: "Research Data Manager", quote: "We had a tight deadline and they found another developer overnight. When the partner is good, things just get done." },
-  { clientName: "Tim Rosenberger", company: "SpecTec", position: "Director, Global R&D", quote: "Impressed by the skillset and the flexibility to ramp up quickly, scaling the team on short notice without losing quality." },
+  { clientName: "Salman Alim Khan", company: "Orgpyur Technologies Inc.", position: "Founder", quote: "Time Global Tech brought full structure to our MVP sprint tracking, board reporting, and CIPO trademark dossier." },
+  { clientName: "Operations & Digital Team", company: "Toyota Indus Motors (ToyotaSure)", position: "Certified Pre-Owned Division", quote: "Digitizing our 203-point inspection workflow unified certified inventory across dealerships nationwide." },
+  { clientName: "Program & Club Operations", company: "Ontario Tennis Association", position: "Provincial Operations", quote: "Bringing 250+ affiliated clubs and 15,000+ players onto one portal cut manual processing by 75%." },
 ];
 
 /* ------------------------------ Helpers -------------------------------- */
@@ -144,7 +144,7 @@ export default function AboutPage() {
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto font-light leading-relaxed">
                 Since 2013, Time Global has turned ambitious ideas into software that
-                businesses around the world run on — from Karachi to everywhere.
+                businesses around the world run on — built for ambitious teams worldwide.
               </p>
             </motion.div>
           </div>
@@ -156,13 +156,13 @@ export default function AboutPage() {
             <motion.div {...rise}>
               <Eyebrow>{"<Our Story/>"}</Eyebrow>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-                Built in Karachi.<br />
+                Built for Scale.<br />
                 <span className="text-primary">Trusted worldwide.</span>
               </h2>
               <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
                 <p>
-                  Time Global started in 2013 as a small team of engineers in Karachi,
-                  Pakistan with a simple conviction: businesses shouldn't have to bend
+                  Time Global started in 2013 as a small, focused team of engineers
+                  with a simple conviction: businesses shouldn't have to bend
                   around their software.
                 </p>
                 <p>

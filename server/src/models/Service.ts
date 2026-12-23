@@ -8,6 +8,7 @@ export const seoSchema = new Schema(
   {
     metaTitle: { type: String, default: "", trim: true, maxlength: 70 },
     metaDescription: { type: String, default: "", trim: true, maxlength: 170 },
+    keywords: { type: String, default: "", trim: true, maxlength: 300 },
     ogImage: { type: Schema.Types.ObjectId, ref: "Media", default: null },
     canonicalUrl: { type: String, default: "", trim: true },
     noIndex: { type: Boolean, default: false },

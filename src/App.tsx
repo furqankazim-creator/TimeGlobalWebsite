@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useCallback } from "react";
+import { lazy, Suspense, useEffect, useState, useCallback, type ComponentType } from "react";
 import { Switch, Route, Redirect, useLocation } from "wouter";
 import { MutationCache, QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -14,22 +14,51 @@ import { useAnalytics } from "@/hooks/use-analytics";
 import HomePage from "@/pages/HomePage";
 import { Preloader } from "@/components/Preloader";
 import { PageLoader } from "@/components/PageLoader";
-const WorkPage = lazy(() => import("@/pages/WorkPage"));
-const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
-const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage"));
-const ContactPage = lazy(() => import("@/pages/ContactPage"));
-const StoriesPage = lazy(() => import("@/pages/StoriesPage"));
-const CareersPage = lazy(() => import("@/pages/CareersPage"));
-const AwardsPage = lazy(() => import("@/pages/AwardsPage"));
-const AboutPage = lazy(() => import("@/pages/AboutPage"));
-const BlogPage = lazy(() => import("@/pages/BlogPage"));
-const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
-const ProjectPage = lazy(() => import("@/pages/ProjectPage"));
-const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
-const TermsAndConditions = lazy(() => import("@/pages/TermsAndConditions"));
-const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
-const RefundPolicy = lazy(() => import("@/pages/RefundPolicy"));
-const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+
+/**
+ * Wraps React.lazy with a one-time page reload if a dynamically imported
+ * chunk fails to load (e.g. after a new deployment or dev server restart).
+ */
+function lazyWithRetry<T extends ComponentType<any>>(
+  importer: () => Promise<{ default: T }>,
+) {
+  return lazy(async () => {
+    const storageKey = "tg_chunk_retry";
+    try {
+      const mod = await importer();
+      sessionStorage.removeItem(storageKey);
+      return mod;
+    } catch (err) {
+      const hasRetried = sessionStorage.getItem(storageKey) === "1";
+      if (!hasRetried && typeof window !== "undefined") {
+        sessionStorage.setItem(storageKey, "1");
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      sessionStorage.removeItem(storageKey);
+      throw err;
+    }
+  });
+}
+
+const WorkPage = lazyWithRetry(() => import("@/pages/WorkPage"));
+const ProductsPage = lazyWithRetry(() => import("@/pages/ProductsPage"));
+const ProductDetailPage = lazyWithRetry(() => import("@/pages/ProductDetailPage"));
+const ServicesPage = lazyWithRetry(() => import("@/pages/ServicesPage"));
+const ServiceDetailPage = lazyWithRetry(() => import("@/pages/ServiceDetailPage"));
+const ContactPage = lazyWithRetry(() => import("@/pages/ContactPage"));
+const StoriesPage = lazyWithRetry(() => import("@/pages/StoriesPage"));
+const CareersPage = lazyWithRetry(() => import("@/pages/CareersPage"));
+const AwardsPage = lazyWithRetry(() => import("@/pages/AwardsPage"));
+const AboutPage = lazyWithRetry(() => import("@/pages/AboutPage"));
+const BlogPage = lazyWithRetry(() => import("@/pages/BlogPage"));
+const BlogPostPage = lazyWithRetry(() => import("@/pages/BlogPostPage"));
+const ProjectPage = lazyWithRetry(() => import("@/pages/ProjectPage"));
+const PrivacyPolicy = lazyWithRetry(() => import("@/pages/PrivacyPolicy"));
+const TermsAndConditions = lazyWithRetry(() => import("@/pages/TermsAndConditions"));
+const CookiePolicy = lazyWithRetry(() => import("@/pages/CookiePolicy"));
+const RefundPolicy = lazyWithRetry(() => import("@/pages/RefundPolicy"));
+const NotFoundPage = lazyWithRetry(() => import("@/pages/NotFoundPage"));
 import ContactModal from "@/components/ContactModal";
 import { JobApplicationModal } from "@/components/JobApplicationModal";
 import ChatWidget from "@/components/ChatWidget";
@@ -79,6 +108,8 @@ function Router() {
       <Route path="/" component={HomePage} />
       <Route path="/work" component={WorkPage} />
       <Route path="/work/:slug">{(p) => <ProjectPage slug={p.slug} />}</Route>
+      <Route path="/products" component={ProductsPage} />
+      <Route path="/products/:slug">{(p) => <ProductDetailPage slug={p.slug} />}</Route>
       <Route path="/case-studies" component={WorkPage} />
       <Route path="/case-study" component={WorkPage} />
       <Route path="/case-studies/:slug">{(p) => <ProjectPage slug={p.slug} />}</Route>
@@ -95,8 +126,8 @@ function Router() {
       <Route path="/blog/:slug">{(p) => <BlogPostPage slug={p.slug} />}</Route>
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/privacy_and_policy">{() => <Redirect to="/privacy-policy" replace />}</Route>
-      <Route path="/product">{() => <Redirect to="/work" replace />}</Route>
-      <Route path="/product/:rest*">{() => <Redirect to="/work" replace />}</Route>
+      <Route path="/product">{() => <Redirect to="/products" replace />}</Route>
+      <Route path="/product/:slug">{(p) => <Redirect to={`/products/${p.slug}`} replace />}</Route>
       <Route path="/terms-and-conditions" component={TermsAndConditions} />
       <Route path="/cookie-policy" component={CookiePolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />

@@ -37,6 +37,15 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   handleReset = () => {
+    const msg = this.state.errorMessage ?? "";
+    if (
+      msg.includes("Failed to fetch dynamically imported module") ||
+      msg.includes("Loading chunk") ||
+      msg.includes("Importing a module script failed")
+    ) {
+      window.location.reload();
+      return;
+    }
     this.setState({ hasError: false, errorMessage: null });
   };
 

@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { useContactModal } from "@/hooks/use-contact-modal";
 import { useServices } from "@/lib/cms";
+import { SERVICE_PAGES } from "@/data/servicePages";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import Services from "@/components/Services";
+import BlogPreview from "@/components/BlogPreview";
 import CollaborateCTA from "@/components/CollaborateCTA";
 import {
   Code2, Smartphone, Cpu, Cloud, Rocket, Clock, ShieldCheck, Zap,
@@ -92,6 +95,7 @@ const FAQS = [
 
 const DETAILED_SERVICES = [
   {
+    slug: "custom-software-development",
     title: "Custom Software Development",
     desc: "We transform complex business requirements into high-performance digital solutions. Our motive is to eliminate technical friction and save your team valuable time through intelligent automation.",
     icon: <Code2 className="w-7 h-7 text-blue-400" />,
@@ -101,6 +105,7 @@ const DETAILED_SERVICES = [
     metric: { value: "4–8 wks", label: "To First Release" },
   },
   {
+    slug: "mobile-app-development",
     title: "Mobile App Innovation",
     desc: "Creating seamless mobile experiences that keep your users engaged. We focus on performance and intuitive UX, ensuring your product stands out in a crowded market.",
     icon: <Smartphone className="w-7 h-7 text-purple-400" />,
@@ -110,6 +115,7 @@ const DETAILED_SERVICES = [
     metric: { value: "1 Codebase", label: "iOS + Android" },
   },
   {
+    slug: "ai-solutions",
     title: "AI & Machine Learning",
     desc: "Harnessing the power of AI to drive smarter decision-making. We build models that automate repetitive tasks, allowing you to focus on high-level strategic goals.",
     icon: <Cpu className="w-7 h-7 text-emerald-400" />,
@@ -119,6 +125,7 @@ const DETAILED_SERVICES = [
     metric: { value: "40%", label: "Avg. Workload Reduction" },
   },
   {
+    slug: "erp-and-enterprise-platforms",
     title: "Cloud & DevOps Excellence",
     desc: "Optimizing your infrastructure for maximum uptime and scalability. Our cloud solutions are engineered to save costs and time through automated deployment pipelines.",
     icon: <Cloud className="w-7 h-7 text-amber-400" />,
@@ -128,6 +135,7 @@ const DETAILED_SERVICES = [
     metric: { value: "99.9%", label: "Uptime SLA" },
   },
   {
+    slug: "web-development",
     title: "Data Engineering & Analytics",
     desc: "Turning scattered, siloed data into a single source of truth. We design pipelines and warehouses that make reporting fast and decisions evidence-based.",
     icon: <Database className="w-7 h-7 text-cyan-400" />,
@@ -137,6 +145,7 @@ const DETAILED_SERVICES = [
     metric: { value: "Real-time", label: "Reporting Latency" },
   },
   {
+    slug: "it-consulting",
     title: "Quality Assurance & Testing",
     desc: "Shipping fast only pays off if it's also stable. Our QA practice embeds automated and manual testing into every sprint so regressions never reach production.",
     icon: <FlaskConical className="w-7 h-7 text-rose-400" />,
@@ -146,6 +155,18 @@ const DETAILED_SERVICES = [
     metric: { value: "0", label: "Critical Bugs Shipped" },
   },
 ];
+
+function resolveServiceDetailSlug(title: string, cmsSlug?: string, fallbackSlug = "custom-software-development"): string {
+  if (cmsSlug && SERVICE_PAGES.some((s) => s.slug === cmsSlug)) return cmsSlug;
+  const t = title.toLowerCase();
+  if (t.includes("mobile") || t.includes("app")) return "mobile-app-development";
+  if (t.includes("web") || t.includes("data")) return "web-development";
+  if (t.includes("ai") || t.includes("machine") || t.includes("automation")) return "ai-solutions";
+  if (t.includes("erp") || t.includes("enterprise") || t.includes("cloud") || t.includes("devops")) return "erp-and-enterprise-platforms";
+  if (t.includes("consult") || t.includes("qa") || t.includes("testing") || t.includes("audit")) return "it-consulting";
+  if (t.includes("custom") || t.includes("software")) return "custom-software-development";
+  return fallbackSlug;
+}
 
 const DELIVERY_STEPS = [
   {
@@ -208,6 +229,7 @@ export default function ServicesPage() {
         ) || DETAILED_SERVICES[idx % DETAILED_SERVICES.length];
 
         return {
+          slug: resolveServiceDetailSlug(cs.title, cs.slug, match.slug),
           title: cs.title,
           desc: cs.shortDescription || cs.fullDescription || match.desc,
           icon: match.icon,
@@ -321,53 +343,51 @@ export default function ServicesPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {activeServices.map((srv, idx) => (
-                <motion.div
-                  key={srv.title}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: (idx % 3) * 0.12, ease: "easeOut" }}
-                  className={`rounded-2xl p-8 bg-card border transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between ${srv.gradient}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-14 h-14 rounded-xl bg-background border border-border flex items-center justify-center shadow-sm">
-                        {srv.icon}
-                      </div>
-                      <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                        {srv.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-2xl font-bold mb-4">{srv.title}</h3>
-                    <p className="text-muted-foreground text-base leading-relaxed mb-6">
-                      {srv.desc}
-                    </p>
-
-                    <div className="space-y-2.5 mb-8">
-                      {srv.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-center gap-2.5 text-sm font-medium">
-                          <Check className="w-4 h-4 text-primary shrink-0" />
-                          <span>{feat}</span>
+                <Link key={srv.title} href={`/services/${srv.slug}`} className="block h-full group">
+                  <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.6, delay: (idx % 3) * 0.12, ease: "easeOut" }}
+                    className={`h-full rounded-2xl p-8 bg-card border transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1 flex flex-col justify-between cursor-pointer ${srv.gradient}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="w-14 h-14 rounded-xl bg-background border border-border flex items-center justify-center shadow-sm">
+                          {srv.icon}
                         </div>
-                      ))}
-                    </div>
-                  </div>
+                        <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                          {srv.badge}
+                        </span>
+                      </div>
 
-                  <div className="pt-6 border-t border-border/60 flex items-center justify-between gap-3">
-                    <button
-                      onClick={() => openModal()}
-                      className="text-sm font-semibold text-primary hover:underline flex items-center gap-1.5 group shrink-0"
-                    >
-                      Inquire
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </button>
-                    <div className="text-right">
-                      <div className="text-sm font-bold text-foreground leading-none">{srv.metric.value}</div>
-                      <div className="text-[11px] text-muted-foreground mt-1">{srv.metric.label}</div>
+                      <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">{srv.title}</h3>
+                      <p className="text-muted-foreground text-base leading-relaxed mb-6">
+                        {srv.desc}
+                      </p>
+
+                      <div className="space-y-2.5 mb-8">
+                        {srv.features.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex items-center gap-2.5 text-sm font-medium">
+                            <Check className="w-4 h-4 text-primary shrink-0" />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
+
+                    <div className="pt-6 border-t border-border/60 flex items-center justify-between gap-3">
+                      <span className="text-sm font-semibold text-primary group-hover:underline flex items-center gap-1.5 shrink-0">
+                        Explore Service
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-foreground leading-none">{srv.metric.value}</div>
+                        <div className="text-[11px] text-muted-foreground mt-1">{srv.metric.label}</div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </Link>
               ))}
             </div>
           </div>
@@ -528,6 +548,8 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        <BlogPreview />
 
         <CollaborateCTA />
       </main>

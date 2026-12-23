@@ -142,8 +142,9 @@ function parseServicePages() {
     const seoDescription = chunk.match(/seoDescription:\s*\n?\s*"([^"]+)"/)?.[1] ?? "";
     const h1 = chunk.match(/h1:\s*"([^"]+)"/)?.[1] ?? name;
     const intro = chunk.match(/intro:\s*\n?\s*"([^"]+)"/)?.[1] ?? "";
+    const heroImage = chunk.match(/heroImage:\s*\n?\s*"([^"]+)"/)?.[1] ?? "";
     if (slug && name) {
-      services.push({ slug, name, seoTitle, seoDescription, h1, intro });
+      services.push({ slug, name, seoTitle, seoDescription, h1, intro, heroImage });
     }
   }
   return services;
@@ -312,7 +313,7 @@ function main() {
         h1: "Custom Software Development Company in Pakistan",
         subtitle:
           "Time Global Tech builds custom software, web and mobile applications, enterprise ERP platforms, and AI automation systems from Karachi, Pakistan for businesses worldwide since 2013.",
-        bodyHtml: `<p>Over 200+ projects delivered for 40+ global clients across fintech, automotive, healthcare, real estate, logistics, and public transit.</p>${serviceLinksHtml}${projectLinksHtml}`,
+        bodyHtml: `<p>Over 120+ projects delivered for 40+ global clients across fintech, automotive, healthcare, real estate, logistics, and public transit.</p>${serviceLinksHtml}${projectLinksHtml}`,
       }),
     },
     {
@@ -508,6 +509,7 @@ function main() {
       lastmod: TODAY,
       title: svc.seoTitle,
       description: svc.seoDescription,
+      ogImage: svc.heroImage || DEFAULT_OG_IMAGE,
       schemas: [
         {
           "@context": "https://schema.org",

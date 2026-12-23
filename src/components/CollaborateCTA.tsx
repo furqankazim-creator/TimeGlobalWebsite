@@ -121,7 +121,7 @@ export default function CollaborateCTA() {
           className="mt-10 pt-8 border-t border-white/10"
         >
           <p className="text-sm text-secondary-foreground/70">
-            Karachi, Pakistan & Worldwide • Average project timeline: 4–12 weeks
+            Global Delivery Worldwide • Average project timeline: 4–12 weeks
           </p>
         </motion.div>
       </div>

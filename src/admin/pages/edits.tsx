@@ -326,10 +326,16 @@ export function ProjectEditPage({ id }: { id?: string }) {
 type PostForm = {
   title: string; slug: string; excerpt: string; content: string;
   category: string | null; status: string; publishedAt: string | null;
+  authorName: string; readingTime: number; featured: boolean;
+  externalImageUrl: string; keywords: string[];
+  seo: { metaTitle?: string; metaDescription?: string; keywords?: string };
   featuredImage: string | { _id: string; url: string; alt: string } | null;
 };
 const EMPTY_POST: PostForm = {
   title: "", slug: "", excerpt: "", content: "", category: null, status: "published", publishedAt: null,
+  authorName: "Time Global Engineering", readingTime: 6, featured: false,
+  externalImageUrl: "", keywords: [],
+  seo: { metaTitle: "", metaDescription: "", keywords: "" },
   featuredImage: null,
 };
 
@@ -384,6 +390,9 @@ export function PostEditPage({ id }: { id?: string }) {
           folder="blog"
           hint="Used on the blog grid and as the social preview."
         />
+        <Field label="External Image URL (Optional)" hint="Used if no Media upload is selected">
+          <Text value={f.form.externalImageUrl ?? ""} onChange={(v) => f.set("externalImageUrl", v)} placeholder="https://..." />
+        </Field>
       </Card>
 
       <Card>
@@ -406,6 +415,51 @@ export function PostEditPage({ id }: { id?: string }) {
               value={f.form.publishedAt ? new Date(f.form.publishedAt).toISOString().slice(0, 16) : ""}
               onChange={(e) => f.set("publishedAt", e.target.value ? new Date(e.target.value).toISOString() : null)}
               className="w-full h-10 px-3 rounded-lg bg-background border border-border text-sm focus:outline-none focus:border-primary"
+            />
+          </Field>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-4 pt-2">
+          <Field label="Author Name">
+            <Text value={f.form.authorName ?? ""} onChange={(v) => f.set("authorName", v)} placeholder="Time Global AI Lab" />
+          </Field>
+          <Field label="Reading Time (mins)">
+            <Num value={f.form.readingTime ?? 6} onChange={(v) => f.set("readingTime", v)} min={1} />
+          </Field>
+          <div className="sm:pt-7">
+            <Check checked={Boolean(f.form.featured)} onChange={(v) => f.set("featured", v)} label="Featured blog article" />
+          </div>
+        </div>
+      </Card>
+
+      <Card>
+        <h3 className="text-sm font-semibold text-foreground">Google SEO &amp; Search Keywords</h3>
+        <Field label="Search Keywords (comma-separated)" hint="Google Trends & target search phrases">
+          <Text
+            value={Array.isArray(f.form.keywords) ? f.form.keywords.join(", ") : ""}
+            onChange={(v) =>
+              f.set(
+                "keywords",
+                v
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+              )
+            }
+            placeholder="AI Agents 2026, Enterprise Automation, Claude vs ChatGPT"
+          />
+        </Field>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="SEO Meta Title (max 70 chars)">
+            <Text
+              value={f.form.seo?.metaTitle ?? ""}
+              onChange={(v) => f.set("seo", { ...(f.form.seo ?? {}), metaTitle: v })}
+            />
+          </Field>
+          <Field label="SEO Meta Description (max 170 chars)">
+            <Text
+              value={f.form.seo?.metaDescription ?? ""}
+              onChange={(v) => f.set("seo", { ...(f.form.seo ?? {}), metaDescription: v })}
             />
           </Field>
         </div>
@@ -1018,6 +1072,142 @@ export function StoryEditPage({ id }: { id?: string }) {
           <Field label="Display Order" hint="Lower numbers appear first">
             <Num value={f.form.order} onChange={(v) => f.set("order", v)} min={0} />
           </Field>
+        </div>
+      </Card>
+    </EditShell>
+  );
+}
+
+/* ------------------------------ Product ------------------------------- */
+type ProductForm = {
+  name: string; slug: string; tagline: string; category: string; badge: string;
+  heroImage: string; summary: string; description: string; deployment: string;
+  techStack: string[]; highlights: string[]; relatedCaseStudySlug: string;
+  metrics: { value: string; label: string }[];
+  modules: { title: string; desc: string }[];
+  order: number; featured: boolean; status: string;
+};
+
+const EMPTY_PRODUCT: ProductForm = {
+  name: "", slug: "", tagline: "", category: "Enterprise ERP", badge: "",
+  heroImage: "", summary: "", description: "", deployment: "",
+  techStack: [], highlights: [], relatedCaseStudySlug: "",
+  metrics: [], modules: [],
+  order: 0, featured: true, status: "published",
+};
+
+export function ProductEditPage({ id }: { id?: string }) {
+  const { canEdit } = useAuth();
+  const f = useResourceForm<ProductForm>("products", id, EMPTY_PRODUCT);
+
+  if (!f.isNew && f.isLoading) return <AdminLayout title="Product"><p className="text-muted-foreground">Loading…</p></AdminLayout>;
+
+  return (
+    <EditShell
+      title={f.isNew ? "New product" : f.form.name || "Edit product"}
+      resource="products"
+      saving={f.save.isPending}
+      canEdit={canEdit}
+      error={f.error}
+      onSubmit={(e) => f.submit(e, (v) => ({ ...v, slug: v.slug || undefined }))}
+    >
+      <Card>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="Product Name" required error={f.fields.name}>
+            <Text value={f.form.name} onChange={(v) => f.set("name", v)} required />
+          </Field>
+          <Field label="Slug" hint={f.isNew ? "Auto-generated from name" : undefined}>
+            <Text value={f.form.slug} onChange={(v) => f.set("slug", v)} />
+          </Field>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="Category">
+            <Select
+              value={f.form.category}
+              onChange={(v) => f.set("category", v)}
+              options={[
+                { value: "Enterprise ERP", label: "Enterprise ERP" },
+                { value: "AI & Governance", label: "AI & Governance" },
+                { value: "Logistics & Mobile", label: "Logistics & Mobile" },
+                { value: "FinTech & Billing", label: "FinTech & Billing" },
+              ]}
+            />
+          </Field>
+          <Field label="Badge">
+            <Text value={f.form.badge} onChange={(v) => f.set("badge", v)} placeholder="Flagship ERP" />
+          </Field>
+        </div>
+        <Field label="Tagline"><Text value={f.form.tagline} onChange={(v) => f.set("tagline", v)} /></Field>
+        <Field label="Summary"><Area value={f.form.summary} onChange={(v) => f.set("summary", v)} rows={2} /></Field>
+        <Field label="Full Description"><Area value={f.form.description} onChange={(v) => f.set("description", v)} rows={4} /></Field>
+        <Field label="Hero Image URL"><Text value={f.form.heroImage} onChange={(v) => f.set("heroImage", v)} placeholder="/assets/products/timeflow-erp.jpg" /></Field>
+      </Card>
+
+      <Card>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="Deployment"><Text value={f.form.deployment} onChange={(v) => f.set("deployment", v)} placeholder="AWS / Private VPC" /></Field>
+          <Field label="Related Case Study Slug"><Text value={f.form.relatedCaseStudySlug} onChange={(v) => f.set("relatedCaseStudySlug", v)} /></Field>
+        </div>
+        <Field label="Tech Stack (comma-separated)">
+          <Text
+            value={Array.isArray(f.form.techStack) ? f.form.techStack.join(", ") : ""}
+            onChange={(v) => f.set("techStack", v.split(",").map((s) => s.trim()).filter(Boolean))}
+          />
+        </Field>
+        <Field label="Key Highlights (one per line)">
+          <Area
+            value={Array.isArray(f.form.highlights) ? f.form.highlights.join("\n") : ""}
+            onChange={(v) => f.set("highlights", v.split("\n").map((s) => s.trim()).filter(Boolean))}
+            rows={4}
+          />
+        </Field>
+        <Field label="Key Metrics (format: Value | Label, one per line)" hint="e.g. 42% | Faster Close Cycles">
+          <Area
+            value={
+              Array.isArray(f.form.metrics)
+                ? f.form.metrics.map((m) => `${m.value} | ${m.label}`).join("\n")
+                : ""
+            }
+            onChange={(v) =>
+              f.set(
+                "metrics",
+                v
+                  .split("\n")
+                  .map((line) => line.split("|").map((s) => s.trim()))
+                  .filter(([val, lbl]) => val && lbl)
+                  .slice(0, 3)
+                  .map(([value, label]) => ({ value, label }))
+              )
+            }
+            rows={3}
+          />
+        </Field>
+        <Field label="Core Modules (format: Module Title | Description, one per line)">
+          <Area
+            value={
+              Array.isArray(f.form.modules)
+                ? f.form.modules.map((m) => `${m.title} | ${m.desc}`).join("\n")
+                : ""
+            }
+            onChange={(v) =>
+              f.set(
+                "modules",
+                v
+                  .split("\n")
+                  .map((line) => line.split("|").map((s) => s.trim()))
+                  .filter(([title]) => Boolean(title))
+                  .map(([title, desc]) => ({ title, desc: desc ?? "" }))
+              )
+            }
+            rows={4}
+          />
+        </Field>
+        <div className="grid sm:grid-cols-3 gap-4">
+          <Field label="Status"><Select value={f.form.status} onChange={(v) => f.set("status", v)} options={STATUS_OPTS} /></Field>
+          <Field label="Order"><Num value={f.form.order} onChange={(v) => f.set("order", v)} min={0} /></Field>
+          <div className="sm:pt-7">
+            <Check checked={Boolean(f.form.featured)} onChange={(v) => f.set("featured", v)} label="Featured product" />
+          </div>
         </div>
       </Card>
     </EditShell>

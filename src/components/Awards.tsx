@@ -8,49 +8,79 @@ import { CtaButton } from "@/components/ui/cta-button";
  * falling back to a plain navy box.
  */
 const AWARD_BADGES = [
-  { name: "Clutch 1000", year: "2025", color: "#EF4A45" },
-  { name: "TechBehemoths", year: "2025", color: "#7C6CE7" },
-  { name: "TopDevelopers.co", year: "2024", color: "#3B9AE8" },
-  { name: "DesignRush", year: "2024", color: "#EC5F9B" },
-  { name: "GoodFirms", year: "2024", color: "#33BC90" },
-  { name: "Techreviewer", year: "2025", color: "#F0985B" },
+  { name: "Clutch", sub: "Top Software Dev", year: "2025", color: "#FF3D2E" },
+  { name: "TechBehemoths", sub: "Custom Software", year: "2025", color: "#7C6CE7" },
+  { name: "GoodFirms", sub: "Top App Dev", year: "2025", color: "#00B894" },
+  { name: "DesignRush", sub: "Top Web Dev", year: "2025", color: "#EC5F9B" },
+  { name: "TopDevelopers", sub: "Enterprise ERP", year: "2024", color: "#3B9AE8" },
+  { name: "Techreviewer", sub: "Top AI Solutions", year: "2025", color: "#F0985B" },
 ];
 
-/** Laurel-wreath award medallion: brand colour, star row, year plaque. */
-function Medallion({ color, year }: { color: string; year: string }) {
+/** Official-style hexagonal/shield award seal with platform wordmark, 5 stars & year. */
+function Medallion({ name, sub, color, year }: { name: string; sub: string; color: string; year: string }) {
+  const gradId = `home-seal-${name.replace(/[^a-z0-9]/gi, "")}`;
   return (
-    <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
-      {/* laurels */}
-      <g fill="none" stroke={color} strokeWidth="3" strokeLinecap="round">
-        {[0, 1].map((side) => (
-          <g key={side} transform={side ? "translate(120,0) scale(-1,1)" : undefined}>
-            <path d="M28 96 C 14 84, 10 62, 16 40" />
-            {[
-              [17, 44], [14.5, 55], [15, 66], [18, 77], [23, 87],
-            ].map(([x, y], i) => (
-              <path key={i} d={`M${x} ${y} q -10 2 -13 -7 q 10 -4 13 7`} fill={color} stroke="none" opacity="0.9" />
-            ))}
-          </g>
-        ))}
-      </g>
-      {/* medal */}
-      <circle cx="60" cy="52" r="30" fill={color} opacity="0.16" />
-      <circle cx="60" cy="52" r="30" fill="none" stroke={color} strokeWidth="3" />
-      <circle cx="60" cy="52" r="23" fill="none" stroke={color} strokeWidth="1.2" opacity="0.55" />
-      {/* central star */}
+    <svg viewBox="0 0 140 156" className="w-full h-full drop-shadow-md" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#161b26" />
+          <stop offset="100%" stopColor="#0b0f17" />
+        </linearGradient>
+      </defs>
       <path
-        d="M60 38 l4.4 9 9.9 1.4 -7.1 7 1.7 9.8 -8.9 -4.6 -8.9 4.6 1.7 -9.8 -7.1 -7 9.9 -1.4 z"
-        fill={color}
+        d="M70 6 L130 28 V82 C130 116 102 138 70 150 C38 138 10 116 10 82 V28 Z"
+        fill={`url(#${gradId})`}
+        stroke={color}
+        strokeWidth="3.5"
       />
-      {/* star row */}
-      <g fill={color}>
-        {[38, 49, 60, 71, 82].map((x) => (
-          <path key={x} d={`M${x} 96 l1.8 3.6 4 .6 -2.9 2.8 .7 4 -3.6 -1.9 -3.6 1.9 .7 -4 -2.9 -2.8 4 -.6 z`} />
+      <path
+        d="M70 13 L123 32.5 V81 C123 110 98 130 70 141 C42 130 17 110 17 81 V32.5 Z"
+        fill="none"
+        stroke={color}
+        strokeWidth="1"
+        strokeOpacity="0.45"
+      />
+      <text
+        x="70"
+        y="42"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="800"
+        letterSpacing="1.2"
+        fill={color}
+        fontFamily="ui-monospace, monospace"
+      >
+        {name.toUpperCase()}
+      </text>
+      <g fill="#fbbf24">
+        {[42, 56, 70, 84, 98].map((x) => (
+          <path
+            key={x}
+            d={`M${x} 52 l1.6 3.2 3.5.5 -2.5 2.5 .6 3.5 -3.2-1.7 -3.2 1.7 .6-3.5 -2.5-2.5 3.5-.5 z`}
+          />
         ))}
       </g>
-      {/* year plaque */}
-      <rect x="41" y="108" width="38" height="12" rx="6" fill={color} />
-      <text x="60" y="117" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#fff" fontFamily="monospace">
+      <text
+        x="70"
+        y="83"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="#e5e7eb"
+        fontFamily="system-ui, sans-serif"
+      >
+        {sub}
+      </text>
+      <rect x="44" y="102" width="52" height="18" rx="9" fill={color} />
+      <text
+        x="70"
+        y="114.5"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="800"
+        fill="#ffffff"
+        fontFamily="ui-monospace, monospace"
+      >
         {year}
       </text>
     </svg>
@@ -127,7 +157,7 @@ export default function Awards() {
                   style={{ backgroundColor: badge.color }}
                 />
                 <div className="w-full aspect-square relative z-10">
-                  <Medallion color={badge.color} year={badge.year} />
+                  <Medallion name={badge.name} sub={badge.sub} color={badge.color} year={badge.year} />
                 </div>
                 <p className="relative z-10 font-bold text-sm text-foreground mt-3 text-center leading-tight">
                   {badge.name}

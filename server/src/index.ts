@@ -4,6 +4,7 @@ import { env } from "./config/env.js";
 import { logger } from "./lib/logger.js";
 import { seedInitialStories } from "./models/Story.js";
 import { seedInitialProjects } from "./models/Project.js";
+import { runDatabaseBackup } from "./lib/backup.js";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,6 +49,15 @@ async function main() {
   await connectDb();
   await seedInitialStories().catch((err) => logger.warn({ err }, "failed to auto-seed initial stories"));
   await seedInitialProjects().catch((err) => logger.warn({ err }, "failed to auto-seed initial projects"));
+  await runDatabaseBackup()
+    .then((res) => logger.info({ counts: res.counts }, "Database backup saved"))
+    .catch((err) => logger.warn({ err }, "initial database backup skipped"));
+
+  // Automatic 6-hour database snapshot backup into server/backups/
+  const backupInterval = setInterval(() => {
+    runDatabaseBackup().catch((err) => logger.warn({ err }, "scheduled database backup failed"));
+  }, 6 * 60 * 60 * 1000);
+  backupInterval.unref();
 
   const server = await listen(createApp());
 

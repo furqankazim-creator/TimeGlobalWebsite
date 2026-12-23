@@ -4,7 +4,7 @@ import {
   LayoutDashboard, FolderOpen, Wrench, Briefcase, FileText, Quote,
   Users, BriefcaseBusiness, Inbox, Settings, Bell, Menu, X, LogOut,
   ChevronDown, Image, Shield, RefreshCw, History, Search, Sun, Moon,
-  Sparkles, FileCheck
+  Sparkles, FileCheck, Package
 } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { useTheme } from "../../hooks/use-theme";
@@ -24,6 +24,7 @@ const NAV: NavEntry[] = [
     items: [
       { label: "Services", href: "/admin/services", icon: Wrench },
       { label: "Our Work", href: "/admin/projects", icon: Briefcase },
+      { label: "Products", href: "/admin/products", icon: Package },
       { label: "Stories", href: "/admin/stories", icon: Sparkles },
       { label: "Blog", href: "/admin/posts", icon: FileText },
       { label: "Testimonials", href: "/admin/testimonials", icon: Quote },

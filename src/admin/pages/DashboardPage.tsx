@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
 import {
   Plus, Wrench, Image, FileText, Quote, Briefcase, Inbox,
@@ -129,11 +129,32 @@ export default function DashboardPage() {
     { name: "Closed", count: data?.leadsByStatus?.closed ?? 0, color: "#6b7280" },
   ];
 
+  const qc = useQueryClient();
+  const syncAll = useMutation({
+    mutationFn: () => api<{ data: Record<string, number> }>("/api/v1/admin/home/seed-all", { method: "POST" }),
+    meta: { success: "All website blogs, case studies, services & reviews synced to database" },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin"] });
+      qc.invalidateQueries({ queryKey: ["cms"] });
+    },
+  });
+
   return (
     <AdminLayout
       title="Dashboard"
       actions={
         <div className="flex items-center gap-2">
+          {user?.role !== "viewer" && (
+            <button
+              type="button"
+              onClick={() => syncAll.mutate()}
+              disabled={syncAll.isPending}
+              className="h-8 px-3 rounded-lg border border-primary/40 bg-primary/10 text-primary text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-primary/20 disabled:opacity-50 transition-colors cursor-pointer"
+            >
+              <RefreshCw size={12} className={syncAll.isPending ? "animate-spin" : ""} />
+              {syncAll.isPending ? "Syncing All…" : "Sync All Website Data"}
+            </button>
+          )}
           <span className="text-xs text-muted-foreground hidden sm:inline">
             Logged in as <strong className="text-foreground">{user?.email}</strong>
           </span>

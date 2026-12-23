@@ -30,3 +30,6 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Automatic database snapshots (kept local/VPS only)
+server/backups/

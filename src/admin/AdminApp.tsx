@@ -12,10 +12,10 @@ import UsersPage from "./pages/UsersPage";
 import RedirectsPage from "./pages/RedirectsPage";
 import AuditLogPage from "./pages/AuditLogPage";
 import {
-  ProjectsListPage, PostsListPage, TestimonialsListPage, TeamListPage, StoriesListPage,
+  ProjectsListPage, ProductsListPage, PostsListPage, TestimonialsListPage, TeamListPage, StoriesListPage,
 } from "./pages/lists";
 import {
-  ProjectEditPage, PostEditPage, TestimonialEditPage, TeamEditPage, JobEditPage, StoryEditPage,
+  ProjectEditPage, ProductEditPage, PostEditPage, TestimonialEditPage, TeamEditPage, JobEditPage, StoryEditPage,
 } from "./pages/edits";
 import { JobsListPage, NotificationsPage } from "./pages/careers";
 import ApplicationsPage from "./pages/ApplicationsPage";
@@ -59,6 +59,10 @@ function Guarded() {
       <Route path="/admin/projects" component={ProjectsListPage} />
       <Route path="/admin/projects/new">{() => <ProjectEditPage />}</Route>
       <Route path="/admin/projects/:id">{(p) => <ProjectEditPage id={p.id} />}</Route>
+
+      <Route path="/admin/products" component={ProductsListPage} />
+      <Route path="/admin/products/new">{() => <ProductEditPage />}</Route>
+      <Route path="/admin/products/:id">{(p) => <ProductEditPage id={p.id} />}</Route>
 
       <Route path="/admin/stories" component={StoriesListPage} />
       <Route path="/admin/stories/new">{() => <StoryEditPage />}</Route>

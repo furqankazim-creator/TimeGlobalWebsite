@@ -165,16 +165,16 @@ publicRouter.post(
     // the visitor's submission, which is already safely stored.
     void (async () => {
       const s = await Settings.findOne({ key: "site" }).lean();
-      // DB Settings win; otherwise fall back to LEAD_NOTIFY_TO from env so a
-      // fresh deploy still emails someone. An explicit notifyOnLead:false in
-      // Settings is respected as an opt-out.
-      const to = s?.smtp?.notifyTo || s?.contact?.email || env.LEAD_NOTIFY_TO;
-      const enabled = s?.smtp?.notifyOnLead ?? Boolean(env.LEAD_NOTIFY_TO);
+      const to = s?.smtp?.notifyTo || env.LEAD_NOTIFY_TO || "info@timeglobaltech.com";
+      const enabled = s?.smtp?.notifyOnLead ?? Boolean(to);
       if (!enabled || !to) return;
       await sendMail({
         to,
-        subject: `New inquiry: ${lead.name}${lead.company ? ` (${lead.company})` : ""}`,
+        replyTo: lead.email,
+        subject: `New Contact Inquiry: ${lead.name}${lead.company ? ` (${lead.company})` : ""}`,
         text: [
+          `New Contact Inquiry Received on Time Global Tech:`,
+          `--------------------------------------------------`,
           `Name:      ${lead.name}`,
           `Email:     ${lead.email}`,
           `Phone:     ${lead.phone || "—"}`,
@@ -186,21 +186,71 @@ publicRouter.post(
           ``,
           lead.message || "(no message)",
         ].join("\n"),
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
+            <h2 style="color: #10b981; border-bottom: 2px solid #10b981; padding-bottom: 8px;">New Contact Inquiry</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+              <tr><td style="padding: 6px 0; color: #666;">Name:</td><td style="font-weight: bold;">${lead.name}</td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Email:</td><td><a href="mailto:${lead.email}">${lead.email}</a></td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Phone:</td><td>${lead.phone || "—"}</td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Company:</td><td>${lead.company || "—"}</td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Industry / Focus:</td><td>${lead.industry || "—"}</td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Budget Range:</td><td>${lead.budgetRange || "—"}</td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Preferred Contact:</td><td>${lead.preferredContact || "—"}</td></tr>
+              <tr><td style="padding: 6px 0; color: #666;">Source Page:</td><td>${lead.sourcePage || "—"}</td></tr>
+            </table>
+            <div style="margin-top: 18px; padding: 14px; background: #f8fafc; border-radius: 6px; border-left: 3px solid #10b981;">
+              <h4 style="margin: 0 0 6px 0; color: #333;">Project Message:</h4>
+              <p style="margin: 0; white-space: pre-wrap; font-size: 14px; color: #444;">${lead.message || "(no message)"}</p>
+            </div>
+          </div>
+        `,
       });
     })().catch((err) => logger.error({ err }, "failed to send lead notification"));
 
-    // Confirm receipt to the visitor independently of admin notification preferences.
+    // Confirm receipt to the visitor with contact-inquiry-specific next steps.
     void sendMail({
       to: lead.email,
-      subject: "Thank you for contacting Time Global",
+      subject: "Thank you for contacting Time Global Tech — We received your inquiry",
       text: [
         `Hi ${lead.name},`,
         "",
-        "Thank you for contacting Time Global. We have received your inquiry and our team will get back to you soon.",
+        `Thank you for reaching out to Time Global Tech${lead.company ? ` on behalf of ${lead.company}` : ""}.`,
+        "",
+        "We have received your project inquiry and our solution architects are reviewing your requirements.",
+        "",
+        "What happens next:",
+        "1. Initial Review (Within 24 Hours): A senior architect reviews your scope and goals.",
+        "2. 30-Min Discovery Call: We align on timeline, tech stack, and engagement model.",
+        "3. Proposal & Estimate (Within 48 Hours): You receive a clear roadmap and cost breakdown under NDA.",
+        "",
+        "Explore our work & platforms while you wait: https://timeglobaltech.com/work",
         "",
         "Best regards,",
-        "The Time Global Team",
+        "Time Global Tech Team",
+        "proposal.tgi@gmail.com | https://timeglobaltech.com",
       ].join("\n"),
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 10px;">
+          <h2 style="color: #10b981; margin-top: 0;">Thank You for Contacting Time Global Tech</h2>
+          <p style="color: #334155; font-size: 15px; line-height: 1.6;">Hi <strong>${lead.name}</strong>,</p>
+          <p style="color: #334155; font-size: 15px; line-height: 1.6;">
+            Thank you for reaching out${lead.company ? ` on behalf of <strong>${lead.company}</strong>` : ""}. We have received your inquiry and our engineering team is reviewing your details.
+          </p>
+          <div style="background: #f8fafc; border-radius: 8px; padding: 16px; margin: 18px 0; border-left: 4px solid #10b981;">
+            <p style="margin: 0 0 8px 0; font-weight: bold; color: #0f172a;">What happens next:</p>
+            <ol style="margin: 0; padding-left: 18px; color: #334155; font-size: 14px; line-height: 1.7;">
+              <li><strong>Technical Review (Within 24h):</strong> A senior architect reviews your requirements.</li>
+              <li><strong>30-Minute Discovery Call:</strong> We align on scope, timeline, and stack.</li>
+              <li><strong>Roadmap &amp; Estimate (Within 48h):</strong> Clear deliverables and pricing under NDA.</li>
+            </ol>
+          </div>
+          <p style="color: #475569; font-size: 14px;">
+            Explore our <a href="https://timeglobaltech.com/work" style="color: #10b981; font-weight: bold;">case studies</a> or <a href="https://timeglobaltech.com/products" style="color: #10b981; font-weight: bold;">flagship products</a> in the meantime.
+          </p>
+          <p style="color: #64748b; font-size: 13px; margin-top: 24px;">Best regards,<br/><strong>The Time Global Tech Team</strong></p>
+        </div>
+      `,
     });
 
     res.status(201).json({ data: { received: true } });
@@ -277,7 +327,7 @@ publicRouter.post(
     void (async () => {
       try {
         const s = await Settings.findOne({ key: "site" }).lean();
-        const to = s?.smtp?.notifyTo || s?.contact?.email || env.LEAD_NOTIFY_TO || "careers@timeglobaltech.com";
+        const to = s?.smtp?.notifyTo || env.LEAD_NOTIFY_TO || "info@timeglobaltech.com";
         
         let attachments: any[] = [];
         if (req.body.resume?.dataUrl && req.body.resume.dataUrl.includes(";base64,")) {
@@ -293,6 +343,7 @@ publicRouter.post(
 
         await sendMail({
           to,
+          replyTo: application.email,
           subject: `New Job Application: ${application.name} (${application.jobTitle})`,
           text: [
             `New Job Application Received on Time Global Careers:`,
@@ -357,7 +408,7 @@ publicRouter.post(
             ``,
             `We have successfully received your application details and resume. Our talent acquisition squad is currently reviewing candidate submissions. If your qualifications match the role requirements, we will reach out to you directly for the next interview stage.`,
             ``,
-            `In the meantime, feel free to explore our work and engineering stories at https://timeglobal.com/work.`,
+            `In the meantime, feel free to explore our work and engineering stories at https://timeglobaltech.com/work.`,
             ``,
             `Best regards,`,
             `Talent Acquisition Team`,

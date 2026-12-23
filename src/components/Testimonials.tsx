@@ -1,100 +1,65 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
+import { Link } from "wouter";
 import gsap from "gsap";
 import { useTestimonials, type CmsTestimonial } from "@/lib/cms";
 
 const TESTIMONIALS = [
   {
-    name: "James Mitchell",
-    title: "CTO, NovaCorp Health",
-    tag: "<HealthTech/>",
-    quote: "Time Global rebuilt our patient scheduling platform from the ground up. Appointment no-shows dropped by 40% and our staff saves 15 hours a week thanks to the intelligent automation they engineered.",
-    color: "bg-emerald-100 text-emerald-700",
-    location: "New York, USA",
-    avatar: "/assets/avatars/neutral.svg"
+    name: "Salman Alim Khan",
+    title: "Founder, Orgpyur Technologies Inc.",
+    project: "MVP Governance & Operational Audit",
+    caseStudyUrl: "/work/orgpyur-technologies-mvp-governance-audit",
+    tag: "<Orgpyur Technologies Inc./>",
+    quote: "Time Global Tech brought full structure to our MVP sprint tracking, board reporting, and CIPO trademark dossier. Engineering vendors and executive governance finally moved in lockstep.",
+    location: "Canada",
   },
   {
-    name: "Sarah Chen",
-    title: "VP Engineering, TechBridge",
-    tag: "<FinTech/>",
-    quote: "Their team integrated open banking APIs into our product in half the time we expected. The code quality was exceptional and the documentation made our internal team self-sufficient from day one.",
-    color: "bg-blue-100 text-blue-700",
-    location: "London, UK",
-    avatar: "/assets/avatars/neutral.svg"
+    name: "Operations & Digital Team",
+    title: "Toyota Indus Motors — ToyotaSure",
+    project: "ToyotaSure Certified Used Car Portal",
+    caseStudyUrl: "/work/toyotasure-used-car-portal",
+    tag: "<Toyota Indus Motors/>",
+    quote: "Digitizing our 203-point vehicle inspection and certification workflow unified certified inventory across authorized dealerships nationwide with tamper-evident digital scorecards.",
+    location: "Karachi, Pakistan",
   },
   {
-    name: "Khalid Al-Rashidi",
-    title: "CEO, AlphaStream Digital",
-    tag: "<E-commerce/>",
-    quote: "We scaled from 5,000 to 200,000 daily transactions without a single downtime incident. Their cloud architecture is bulletproof — and so is their communication throughout every phase.",
-    color: "bg-amber-100 text-amber-700",
+    name: "Program & Club Operations",
+    title: "Ontario Tennis Association",
+    project: "Unified Member & Tournament Portal",
+    caseStudyUrl: "/work/ontario-tennis-association",
+    tag: "<Ontario Tennis Association/>",
+    quote: "Bringing 250+ affiliated clubs and 15,000+ players onto one unified tournament and ranking portal cut our manual administrative processing by 75%.",
+    location: "Ontario, Canada",
+  },
+  {
+    name: "Fleet Dispatch Management",
+    title: "Quick Time Taxi (QTT Canada)",
+    project: "Fleet Dispatch & Ride Booking Platform",
+    caseStudyUrl: "/work/qtt-canada-fleet-dispatch",
+    tag: "<Quick Time Taxi/>",
+    quote: "Replacing legacy radio dispatch with automated proximity routing dropped dispatch latency under 120ms and improved route efficiency by 34.8% even through peak winter demand.",
+    location: "Canada",
+  },
+  {
+    name: "Executive Advisory Team",
+    title: "AMZ Properties Dubai",
+    project: "Luxury Real Estate Branding & Investor Acquisition",
+    caseStudyUrl: "/work/amz-properties-dubai",
+    tag: "<AMZ Properties Dubai/>",
+    quote: "Their investor collateral, bilingual digital campaigns, and Golden Visa education assets drove a 185% surge in qualified HNWI property inquiries.",
     location: "Dubai, UAE",
-    avatar: "/assets/avatars/neutral.svg"
   },
   {
-    name: "Emma Thompson",
-    title: "Head of Product, DataSync",
-    tag: "<EdTech/>",
-    quote: "Time Global turned a complex LMS vision into a polished product in just 4 months. Learner engagement went up 55% and educators love how intuitive the interface feels.",
-    color: "bg-purple-100 text-purple-700",
-    location: "Toronto, Canada",
-    avatar: "/assets/avatars/neutral.svg"
+    name: "Mr. Farhan",
+    title: "Founder, Dairy Farm Operations",
+    project: "Scalable Dairy Automation Blueprint",
+    caseStudyUrl: "/work/dairy-farm-automation",
+    tag: "<Dairy Farm Operations/>",
+    quote: "Replacing barn clipboards with an RFID lifecycle schema and 3-year financial ROI model improved milk yield tracking precision by 28%.",
+    location: "Pakistan",
   },
-  {
-    name: "Liam O'Brien",
-    title: "COO, CloudPeak Systems",
-    tag: "<AgriTech/>",
-    quote: "They built a real-time crop monitoring dashboard that farmers can actually use. Data from 3,000+ IoT sensors is now visualized beautifully — and it works offline in remote areas.",
-    color: "bg-lime-100 text-lime-700",
-    location: "Sydney, Australia",
-    avatar: "/assets/avatars/neutral.svg"
-  },
-  {
-    name: "Priya Sharma",
-    title: "Innovation Director, NextWave",
-    tag: "<GigEconomy/>",
-    quote: "Our freelancer marketplace went live on schedule with zero post-launch bugs. The escrow and dispute resolution features they built cut payment conflicts by 65% in the first quarter.",
-    color: "bg-cyan-100 text-cyan-700",
-    location: "Singapore",
-    avatar: "/assets/avatars/neutral.svg"
-  },
-  {
-    name: "Marco Rossi",
-    title: "Founder, DigitalForge",
-    tag: "<EnergyTech/>",
-    quote: "They delivered a smart grid management portal integrating 7 different hardware vendors. The custom firmware layer was a breakthrough our own engineers had struggled with for months.",
-    color: "bg-orange-100 text-orange-700",
-    location: "Milan, Italy",
-    avatar: "/assets/avatars/neutral.svg"
-  },
-  {
-    name: "Aisha Williams",
-    title: "Program Director, SafeRoute Inc",
-    tag: "<CivicTech/>",
-    quote: "The incident reporting app they built handles 10,000+ submissions a month for our city partnership. Response time by local services improved by 30% in the first quarter alone.",
-    color: "bg-rose-100 text-rose-700",
-    location: "Houston, USA",
-    avatar: "/assets/avatars/neutral.svg"
-  },
-  {
-    name: "David Park",
-    title: "CEO, Studio Prime",
-    tag: "<CreativeTech/>",
-    quote: "Our creative teams now collaborate in real time across three time zones thanks to the platform Time Global engineered. Asset delivery time went from 3 days to same-day.",
-    color: "bg-indigo-100 text-indigo-700",
-    location: "Los Angeles, USA",
-    avatar: "/assets/avatars/neutral.svg"
-  },
-  {
-    name: "Dr. Lisa Mueller",
-    title: "Lead AI Researcher, Nexus Labs",
-    tag: "<AI/ML/>",
-    quote: "They fine-tuned a domain-specific LLM for our clinical research pipeline. Accuracy improved to 91% and inference latency dropped by 60% — production-ready in just 6 weeks.",
-    color: "bg-fuchsia-100 text-fuchsia-700",
-    location: "Berlin, Germany",
-    avatar: "/assets/avatars/neutral.svg"
-  }
 ];
 
 function StarRating({ rating = 5 }: { rating?: number }) {
@@ -128,12 +93,12 @@ function toCard(t: CmsTestimonial): Card {
   return {
     name: t.clientName,
     title: [t.position, t.company].filter(Boolean).join(", "),
+    project: t.company ? `${t.company} Case Study` : "Client Engagement",
+    caseStudyUrl: t.caseStudyUrl || "/work",
     tag: t.company ? `<${t.company}/>` : "",
     quote: t.quote,
     rating: t.rating,
-    color: "bg-emerald-100 text-emerald-700",
     location: "",
-    avatar: t.photo?.url?.trim() || `/assets/avatars/${t.gender === "male" || t.gender === "female" ? t.gender : "neutral"}.svg`,
   };
 }
 
@@ -179,35 +144,38 @@ function TestimonialCard({ test }: { test: Card }) {
           {/* Divider */}
           <div className="h-px bg-gradient-to-r from-primary/20 via-primary/40 to-primary/20" />
 
-          {/* Author Info */}
-          <div className="flex items-center gap-4">
-          <motion.img
-            src={test.avatar}
-            alt={test.name}
-            width="48"
-            height="48"
-            className="w-12 h-12 rounded-xl object-cover border border-primary/30 group-hover:border-primary/60 group-hover:scale-110 transition-all duration-500"
-            loading="lazy"
-          />
-          <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
-              {test.name}
-            </h4>
-            <p className="text-xs text-muted-foreground font-medium truncate">
-              {test.title}
-            </p>
+          {/* Author Info (text-only, no avatar images) */}
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs flex items-center justify-center shrink-0">
+              {test.name
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((w) => w[0]?.toUpperCase() || "")
+                .join("")}
+            </div>
+            <div className="flex-1 min-w-0">
+              <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                {test.name}
+              </h4>
+              <p className="text-xs text-muted-foreground font-medium truncate">
+                {test.title}
+              </p>
               {test.location && (
                 <p className="text-xs text-muted-foreground/60 mt-0.5">{test.location}</p>
               )}
             </div>
           </div>
 
-          {/* Category Tag */}
+          {/* Project / Company Case Study Link */}
           {test.tag && (
-            <div>
-              <span className="inline-block px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full border border-primary/20">
-                {test.tag}
-              </span>
+            <div className="flex items-center justify-between gap-2">
+              <Link
+                href={test.caseStudyUrl || "/work"}
+                className="inline-block px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full border border-primary/20 hover:bg-primary/20 transition truncate max-w-full"
+              >
+                {test.project || test.tag} ↗
+              </Link>
             </div>
           )}
         </div>
@@ -216,13 +184,26 @@ function TestimonialCard({ test }: { test: Card }) {
   );
 }
 
+const LEGACY_COMPANIES = new Set([
+  "bonnet",
+  "canet",
+  "helvar",
+  "spectec",
+  "spexai",
+  "lawpilots",
+]);
+
 export default function Testimonials() {
   const marqueeRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  // Approved CMS testimonials replace the bundled ones; if the CMS is empty
-  // or unreachable we keep shipping the originals rather than an empty rail.
+  // Always show our 6 real /work client reviews unless 6+ real (non-legacy/non-placeholder)
+  // testimonials are published in the CMS.
   const { data: cms, isFallback } = useTestimonials();
-  const items: Card[] = (!isFallback || cms.length > 0) ? cms.map(toCard) : TESTIMONIALS;
+  const realCms = (cms || []).filter((t) => {
+    const comp = (t.company || "").trim().toLowerCase();
+    return comp && !LEGACY_COMPANIES.has(comp) && !comp.includes("apex global logistics");
+  });
+  const items: Card[] = !isFallback && realCms.length >= 6 ? realCms.map(toCard) : TESTIMONIALS;
 
   useEffect(() => {
     const marquee = marqueeRef.current;
@@ -231,8 +212,8 @@ export default function Testimonials() {
 
     let width = 0;
     let x = 0;
-    let speed = 0;
-    let targetSpeed = 0;
+    const baseSpeed = -55; // continuous smooth px/s loop (never stops)
+    let speed = baseSpeed;
     let dragging = false;
     let pointerId: number | null = null;
     let previousX = 0;
@@ -246,8 +227,7 @@ export default function Testimonials() {
       const nextCopy = marquee.children[items.length] as HTMLElement;
       const previousWidth = width;
       width = nextCopy.offsetLeft - first.offsetLeft;
-      x = previousWidth ? x * width / previousWidth : -width;
-      targetSpeed = -width / 80;
+      x = previousWidth ? (x * width) / previousWidth : -width;
       wrap();
     };
     measure();
@@ -258,18 +238,12 @@ export default function Testimonials() {
     const tick = (_time: number, deltaMs: number) => {
       if (dragging) return;
       const dt = Math.min(deltaMs, 64) / 1000;
-      speed += (targetSpeed - speed) * (1 - Math.exp(-10 * dt));
+      speed += (baseSpeed - speed) * (1 - Math.exp(-8 * dt));
       x += speed * dt;
       wrap();
     };
     gsap.ticker.add(tick);
 
-    const steer = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const bounds = viewport.getBoundingClientRect();
-      const position = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-      targetSpeed = Math.abs(position) < 0.15 ? 0 : position * 240;
-    };
     const down = (event: PointerEvent) => {
       if (!event.isPrimary || event.button !== 0) return;
       dragging = true;
@@ -280,19 +254,16 @@ export default function Testimonials() {
       viewport.style.cursor = "grabbing";
     };
     const move = (event: PointerEvent) => {
-      if (dragging && event.pointerId === pointerId) {
-        x += event.clientX - previousX;
-        previousX = event.clientX;
-        wrap();
-      } else if (!dragging) steer(event);
+      if (!dragging || event.pointerId !== pointerId) return;
+      x += event.clientX - previousX;
+      previousX = event.clientX;
+      wrap();
     };
-    const resume = () => { targetSpeed = -width / 80; };
     const release = (event: PointerEvent) => {
       if (event.pointerId !== pointerId) return;
       dragging = false;
       pointerId = null;
       viewport.style.cursor = "";
-      resume();
     };
     const keydown = (event: KeyboardEvent) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -301,13 +272,11 @@ export default function Testimonials() {
       wrap();
     };
     const preventImageDrag = (event: DragEvent) => event.preventDefault();
-    viewport.addEventListener("pointerenter", steer);
     viewport.addEventListener("pointermove", move);
     viewport.addEventListener("pointerdown", down);
     viewport.addEventListener("pointerup", release);
     viewport.addEventListener("pointercancel", release);
     viewport.addEventListener("lostpointercapture", release);
-    viewport.addEventListener("pointerleave", resume);
     viewport.addEventListener("keydown", keydown);
     viewport.addEventListener("dragstart", preventImageDrag);
 
@@ -316,13 +285,11 @@ export default function Testimonials() {
       resizeObserver.disconnect();
       marquee.style.willChange = "auto";
       viewport.style.cursor = "";
-      viewport.removeEventListener("pointerenter", steer);
       viewport.removeEventListener("pointermove", move);
       viewport.removeEventListener("pointerdown", down);
       viewport.removeEventListener("pointerup", release);
       viewport.removeEventListener("pointercancel", release);
       viewport.removeEventListener("lostpointercapture", release);
-      viewport.removeEventListener("pointerleave", resume);
       viewport.removeEventListener("keydown", keydown);
       viewport.removeEventListener("dragstart", preventImageDrag);
     };

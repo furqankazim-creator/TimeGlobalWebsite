@@ -36,9 +36,14 @@ export interface IPost {
   excerpt: string;
   content: string;
   featuredImage: Types.ObjectId | null;
+  externalImageUrl: string;
   category: Types.ObjectId | null;
   tags: Types.ObjectId[];
+  keywords: string[];
+  keyTakeaways: string[];
   author: Types.ObjectId | null;
+  authorName: string;
+  featured: boolean;
   status: Status;
   publishedAt: Date | null;
   readingTime: number;
@@ -57,9 +62,14 @@ const postSchema = new Schema<IPost, Model<IPost>>(
     excerpt: { type: String, default: "", trim: true, maxlength: 400 },
     content: { type: String, default: "" }, // sanitized HTML
     featuredImage: { type: Schema.Types.ObjectId, ref: "Media", default: null },
+    externalImageUrl: { type: String, default: "", trim: true },
     category: { type: Schema.Types.ObjectId, ref: "Category", default: null, index: true },
     tags: [{ type: Schema.Types.ObjectId, ref: "Tag" }],
+    keywords: { type: [String], default: [] },
+    keyTakeaways: { type: [String], default: [] },
     author: { type: Schema.Types.ObjectId, ref: "User", default: null, index: true },
+    authorName: { type: String, default: "Time Global Engineering", trim: true, maxlength: 120 },
+    featured: { type: Boolean, default: false, index: true },
 
     status: { type: String, enum: STATUSES, default: "published", index: true },
     /** For status=scheduled this is a future date; the public API filters on it. */

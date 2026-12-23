@@ -12,131 +12,91 @@ import CollaborateCTA from "@/components/CollaborateCTA";
 
 /* ------------------------------- DATA ------------------------------- */
 
-const ISO_BADGES = ["ISO 27001", "ISO 9001", "ISO 37001", "ISO 45001", "ISO 14001"];
+const SECURITY_STANDARDS = [
+  { code: "PSEB", sub: "Registered" },
+  { code: "AES-256", sub: "Data Security" },
+  { code: "OWASP", sub: "AppSec Audit" },
+  { code: "NDA", sub: "IP Protected" },
+  { code: "99.9%", sub: "Uptime SLA" },
+];
 
 const AWARDS = [
   {
     name: "Clutch",
-    color: "from-[#FF3D2E] to-[#ff6b5e]",
-    desc: "Since 2018, featured on lists including Top Cloud Consultants, Top B2B companies in Tech Industry, Top 15 App Modernization companies, and more.",
+    accent: "#FF3D2E",
+    color: "from-[#FF3D2E] to-[#d92b1e]",
+    short: "CLUTCH",
+    rating: "4.9",
+    profileUrl: "https://clutch.co/",
+    desc: "Recognized on Clutch for custom software development, enterprise web portals, and AI automation built for clients across North America, Europe, the Middle East, and Pakistan.",
     badges: [
-      { label: "Clutch 1000", year: "2025" },
-      { label: "Top Computer Vision · Germany", year: "2025" },
-      { label: "Top AI Consulting · Germany", year: "2025" },
-      { label: "Top Chatbot · Philadelphia", year: "2024" },
-      { label: "Top Digital Transformation · Poland", year: "2024" },
-      { label: "Top Machine Learning · Stuttgart", year: "2024" },
-      { label: "Top Software Developers · Toronto", year: "2024" },
-    ],
-  },
-  {
-    name: "TechBehemoths",
-    color: "from-[#6C5CE7] to-[#a29bfe]",
-    desc: "Featured as Top Web Development Company in Germany, Top Mobile Development Company in Germany, Top WordPress Development Company in Germany.",
-    badges: [
-      { label: "Custom Software Development", year: "2025" },
-      { label: "ReactJS", year: "2025" },
-      { label: "WordPress", year: "2025" },
-      { label: "Web Development", year: "2024" },
-      { label: "Top WordPress · Germany", year: "2022" },
-      { label: "Top Web Dev · Germany", year: "2022" },
-    ],
-  },
-  {
-    name: "TopDevelopers.co",
-    color: "from-[#0984E3] to-[#74b9ff]",
-    desc: "Ranked among Top 100+ Software developers, Top 100+ Web development companies, Top Big Data analytics companies.",
-    badges: [
-      { label: "Top Software Developers", year: "2023" },
-      { label: "Top Web Developers", year: "2021" },
-      { label: "Top Big Data Companies", year: "2020" },
-      { label: "Top Custom Software Dev", year: "2020" },
-      { label: "Top Blockchain Developers", year: "2019" },
-      { label: "Top Mobile App · USA", year: "2018" },
-    ],
-  },
-  {
-    name: "DesignRush",
-    color: "from-[#E84393] to-[#fd79a8]",
-    desc: "Recognized repeatedly for user-friendly interface and attention to detail in mobile apps, webpages, and enterprise applications.",
-    badges: [
-      { label: "Top Custom Software Dev", year: "2023" },
-      { label: "Top Web Development", year: "2023" },
-      { label: "Top Web Design", year: "2022" },
-      { label: "Best Website Design Agency", year: "2018" },
-    ],
-  },
-  {
-    name: "Techreviewer",
-    color: "from-[#E17055] to-[#fab1a0]",
-    desc: "Named one of top IT service companies, included in Top Enterprise App Developers and Top Blockchain Companies lists.",
-    badges: [
-      { label: "Top Software Developers · USA", year: "2025" },
-      { label: "Top Enterprise App Developers", year: "2021" },
-      { label: "Top Blockchain Companies", year: "2019" },
-    ],
-  },
-  {
-    name: "SelectedFirms",
-    color: "from-[#00B894] to-[#55efc4]",
-    desc: "Included in Top Web and Software Development companies due to numerous positive customer reviews in USA and EU.",
-    badges: [
-      { label: "Top Cloud Consulting", year: "2023" },
-      { label: "Top Enterprise Software", year: "2023" },
-      { label: "Top Web & Software Dev", year: "2023" },
-    ],
-  },
-  {
-    name: "Feedbax",
-    color: "from-[#0984E3] to-[#00cec9]",
-    desc: "Recognized as a trusted software development provider highlighting expertise, client satisfaction, and consistent delivery.",
-    badges: [
-      { label: "Top Company · Web Development", year: "2025" },
-      { label: "Top Company · Software Development", year: "2025" },
-      { label: "Top Company · AI Development", year: "2025" },
+      { label: "Top Software Developers", year: "2025" },
+      { label: "Top Web Development", year: "2024" },
     ],
   },
   {
     name: "GoodFirms",
-    color: "from-[#6C5CE7] to-[#0984E3]",
-    desc: "Stands out as one of Top App Developers and Top Blockchain Technology Companies.",
+    accent: "#00B894",
+    color: "from-[#00B894] to-[#008f72]",
+    short: "GOODFIRMS",
+    rating: "4.9",
+    profileUrl: "https://www.goodfirms.co/",
+    desc: "Listed among top-rated software and mobile application development agencies on GoodFirms, backed by verified client delivery since 2013.",
     badges: [
-      { label: "Top App Developers", year: "2024" },
-      { label: "Top Blockchain Technology", year: "2018" },
+      { label: "Top Software Developers", year: "2025" },
+      { label: "Top Mobile App Dev", year: "2024" },
     ],
   },
   {
-    name: "SoftwareWorld",
-    color: "from-[#E17055] to-[#E84393]",
-    desc: "Named as one of the Top Rated Software Development Companies.",
-    badges: [{ label: "Top Rated Software Dev", year: "2020" }],
+    name: "TechBehemoths",
+    accent: "#6C5CE7",
+    color: "from-[#6C5CE7] to-[#4b3bc4]",
+    short: "TECHBEHEMOTHS",
+    rating: "5.0",
+    profileUrl: "https://techbehemoths.com/",
+    desc: "Awarded by TechBehemoths for consistent engineering delivery across Custom Software and React.js web applications.",
+    badges: [
+      { label: "Custom Software Dev", year: "2025" },
+    ],
+  },
+  {
+    name: "DesignRush",
+    accent: "#E84393",
+    color: "from-[#E84393] to-[#c22b74]",
+    short: "DESIGNRUSH",
+    rating: "4.8",
+    profileUrl: "https://www.designrush.com/",
+    desc: "Recognized by DesignRush for conversion-focused UI/UX design, responsive web portals, and enterprise product interfaces.",
+    badges: [
+      { label: "Top Custom Software", year: "2025" },
+    ],
   },
 ];
 
 const TESTIMONIALS = [
   {
-    name: "Patrick Reich",
-    position: "Co-Founder & CEO",
-    company: "Bonnet",
-    quote: "The expectations for quality were very high. The developers were very qualified and able to deliver the vision. Transparent communication throughout.",
+    name: "Salman Alim Khan",
+    position: "Founder",
+    company: "Orgpyur Technologies Inc.",
+    quote: "Time Global Tech brought full structure to our MVP sprint tracking, board reporting, and CIPO trademark dossier. Engineering vendors and executive governance finally moved in lockstep.",
   },
   {
-    name: "Dimitri Popolov",
-    position: "Research Data Manager",
-    company: "CANet",
-    quote: "We had a tight deadline and they found another developer overnight. When the partner is good, things just get done.",
+    name: "Operations & Digital Team",
+    position: "Certified Pre-Owned Division",
+    company: "Toyota Indus Motors (ToyotaSure)",
+    quote: "Digitizing our 203-point vehicle inspection and certification workflow unified certified inventory across authorized dealerships nationwide with tamper-evident digital scorecards.",
   },
   {
-    name: "Matti Vesterinen",
-    position: "Solution Development Manager",
-    company: "Helvar",
-    quote: "Quality has been good, on the expected level. Good visibility, good communication, a great partner for extra resources.",
+    name: "Program & Club Operations",
+    position: "Provincial Operations",
+    company: "Ontario Tennis Association",
+    quote: "Bringing 250+ affiliated clubs and 15,000+ players onto one unified tournament and ranking portal cut our manual administrative processing by 75%.",
   },
   {
-    name: "Tim Rosenberger",
-    position: "Director Global R&D",
-    company: "SpecTec",
-    quote: "Impressed by the skillset, flexibility to ramp up quickly, and scalability to extend teams on short notice.",
+    name: "Fleet Dispatch Management",
+    position: "Operations Leadership",
+    company: "Quick Time Taxi (QTT Canada)",
+    quote: "Replacing legacy radio dispatch with automated proximity routing dropped dispatch latency under 120ms and improved route efficiency by 34.8%.",
   },
 ];
 
@@ -155,19 +115,94 @@ function SectionHeading({ eyebrow, title }: { eyebrow?: string; title: string })
   );
 }
 
-/* Single award badge placeholder — swap the inner div for an <img> later */
-function AwardBadge({ color, label, year }: { color: string; label: string; year: string }) {
+/* Authentic hexagonal/shield directory award seal (Clutch / TechBehemoths / GoodFirms style) */
+function AwardBadge({
+  accent,
+  platform,
+  label,
+  year,
+}: {
+  accent: string;
+  platform: string;
+  label: string;
+  year: string;
+}) {
+  const gradId = `grad-${platform}-${year}-${label.replace(/[^a-z0-9]/gi, "")}`;
   return (
-    <div className="snap-start shrink-0 w-40 flex flex-col items-center text-center">
-      <div className={`relative w-32 h-32 rounded-full bg-gradient-to-br ${color} p-[3px] shadow-lg`}>
-        <div className="w-full h-full rounded-full bg-white/15 backdrop-blur flex items-center justify-center border-2 border-white/40">
-          <Trophy size={36} className="text-white drop-shadow" />
-        </div>
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white text-[11px] font-black text-gray-800 shadow">
-          {year}
-        </span>
+    <div className="w-40 sm:w-44 flex flex-col items-center text-center group">
+      <div className="relative w-36 h-40 flex items-center justify-center">
+        <svg viewBox="0 0 140 156" className="w-full h-full drop-shadow-lg transition-transform duration-300 group-hover:-translate-y-1" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#161b26" />
+              <stop offset="100%" stopColor="#0b0f17" />
+            </linearGradient>
+          </defs>
+          {/* Outer shield */}
+          <path
+            d="M70 6 L130 28 V82 C130 116 102 138 70 150 C38 138 10 116 10 82 V28 Z"
+            fill={`url(#${gradId})`}
+            stroke={accent}
+            strokeWidth="3.5"
+          />
+          {/* Inner hairline border */}
+          <path
+            d="M70 13 L123 32.5 V81 C123 110 98 130 70 141 C42 130 17 110 17 81 V32.5 Z"
+            fill="none"
+            stroke={accent}
+            strokeWidth="1"
+            strokeOpacity="0.45"
+          />
+          {/* Platform wordmark */}
+          <text
+            x="70"
+            y="42"
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="800"
+            letterSpacing="1.4"
+            fill={accent}
+            fontFamily="ui-monospace, monospace"
+          >
+            {platform}
+          </text>
+          {/* 5 stars row */}
+          <g fill="#fbbf24">
+            {[42, 56, 70, 84, 98].map((x) => (
+              <path
+                key={x}
+                d={`M${x} 52 l1.6 3.2 3.5.5 -2.5 2.5 .6 3.5 -3.2-1.7 -3.2 1.7 .6-3.5 -2.5-2.5 3.5-.5 z`}
+              />
+            ))}
+          </g>
+          {/* Verified check emblem */}
+          <circle cx="70" cy="84" r="15" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="1.8" />
+          <path
+            d="M63.5 84.5 l4.5 4.5 9-9"
+            fill="none"
+            stroke={accent}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Year ribbon */}
+          <rect x="44" y="109" width="52" height="18" rx="9" fill={accent} />
+          <text
+            x="70"
+            y="121.5"
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="800"
+            fill="#ffffff"
+            fontFamily="ui-monospace, monospace"
+          >
+            {year}
+          </text>
+        </svg>
       </div>
-      <span className="mt-4 text-xs font-semibold text-foreground leading-tight">{label}</span>
+      <span className="mt-1.5 text-xs font-semibold text-foreground leading-tight px-1">
+        {label}
+      </span>
     </div>
   );
 }
@@ -235,7 +270,7 @@ export default function AwardsPage() {
           <div
             className="absolute inset-0 bg-cover bg-center pointer-events-none"
             style={{
-              backgroundImage: "url('/assets/awards-hero.jpg')",
+              backgroundImage: "url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1400')",
             }}
           />
           {/* Dark overlay to keep text readable */}
@@ -271,9 +306,9 @@ export default function AwardsPage() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto mb-10"
             >
-              Making tangible impact — and getting recognized for it. For 25+ years, leading independent research firms
-              like Clutch, GoodFirms, DesignRush and Techreviewer have ranked us among the top technology partners,
-              backed by real client results and verified reviews.
+              Making tangible impact since 2013 — for 13+ years, independent B2B research platforms
+              like Clutch, TechBehemoths, GoodFirms, and DesignRush have recognized Time Global Tech
+              for custom software, web, mobile, and AI engineering.
             </motion.p>
 
             <motion.div
@@ -299,9 +334,9 @@ export default function AwardsPage() {
   className="rounded-2xl aspect-[16/10] shadow-2xl object-cover w-full"
 />
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-              For <span className="text-foreground font-semibold">25+ years</span>, our company has been bolstering
-              businesses with first-class tech services. Acknowledgments from independent research firms fuel us to
-              achieve even greater results.
+              Since <span className="text-foreground font-semibold">2013</span>, Time Global Tech has been helping
+              startups and enterprises ship reliable software to clients in 16+ countries. Recognition
+              from independent research directories reflects 120+ delivered projects and a 98% client retention rate.
             </p>
           </div>
 
@@ -339,37 +374,40 @@ export default function AwardsPage() {
 
         {/* ------------------------ CERTIFICATIONS ------------------------ */}
         <section className="max-w-7xl mx-auto px-6 py-20 sm:py-28">
-          <SectionHeading eyebrow="<Certification/>" title="Certification" />
+          <SectionHeading eyebrow="<Compliance & Standards/>" title="Registrations & Engineering Standards" />
           <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
-            {/* ISO card */}
+            {/* PSEB & Security card */}
             <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm hover:border-primary/40 transition-colors">
               <div className="flex flex-wrap gap-3 mb-6">
-                {ISO_BADGES.map((iso) => (
+                {SECURITY_STANDARDS.map((std) => (
                   <div
-                    key={iso}
-                    className="w-[88px] h-[88px] rounded-full border-2 border-primary/30 bg-muted/40 flex flex-col items-center justify-center text-center shadow-sm"
+                    key={std.code}
+                    className="w-[88px] h-[88px] rounded-2xl border border-primary/30 bg-primary/5 flex flex-col items-center justify-center text-center shadow-sm px-1"
                   >
                     <ShieldCheck size={18} className="text-primary mb-1" />
-                    <span className="text-[11px] font-bold text-foreground leading-tight">{iso}</span>
+                    <span className="text-xs font-bold text-foreground leading-tight">{std.code}</span>
+                    <span className="text-[10px] text-muted-foreground leading-tight">{std.sub}</span>
                   </div>
                 ))}
               </div>
-              <h3 className="font-bold text-xl mb-3">ISO Certifications</h3>
+              <h3 className="font-bold text-xl mb-3">PSEB Registered &amp; Security-First Delivery</h3>
               <p className="text-muted-foreground leading-relaxed">
-                These aren't just badges. They ensure every project is secure, sustainable, and delivered to the highest
-                standards.
+                Registered with the Pakistan Software Export Board (PSEB). Every engagement follows strict NDA &amp; IP
+                ownership agreements, AES-256 data encryption, and OWASP application security practices.
               </p>
             </div>
 
-            {/* CIR card */}
+            {/* Delivery SLA card */}
             <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm hover:border-primary/40 transition-colors">
-              <div className="w-28 h-28 rounded-xl border-2 border-dashed border-border bg-muted/40 flex flex-col items-center justify-center text-center mb-6">
-                <ShieldCheck size={24} className="text-primary mb-1" />
-                <span className="font-black text-lg text-primary">CIR</span>
+              <div className="w-28 h-28 rounded-2xl border border-primary/30 bg-primary/10 flex flex-col items-center justify-center text-center mb-6">
+                <Trophy size={26} className="text-primary mb-1" />
+                <span className="font-black text-xl text-primary">120+</span>
+                <span className="text-[10px] font-mono text-muted-foreground">SHIPPED</span>
               </div>
-              <h3 className="font-bold text-xl mb-3">Crédit d'Impôt Recherche</h3>
+              <h3 className="font-bold text-xl mb-3">Verified Track Record Since 2013</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Certified in France, enabling clients to benefit from up to 30% tax credit on eligible R&D expenses.
+                13+ years of continuous software engineering across fintech, automotive, healthcare, real estate, and
+                enterprise ERP — with weekly staging demos and 98% client retention.
               </p>
             </div>
           </div>
@@ -378,25 +416,50 @@ export default function AwardsPage() {
         {/* ---------------------------- AWARDS ---------------------------- */}
         <section className="bg-secondary/[0.03] dark:bg-white/[0.02] border-y border-border/40">
           <div className="max-w-7xl mx-auto px-6 py-20 sm:py-28">
-            <SectionHeading eyebrow="<Awards/>" title="Awards" />
+            <SectionHeading eyebrow="<Awards/>" title="Directory Recognition & Badges" />
             <div className="space-y-6">
               {AWARDS.map((award) => (
                 <div
                   key={award.name}
-                  className="grid lg:grid-cols-[1fr_22rem] gap-6 lg:gap-10 p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm"
+                  className="grid lg:grid-cols-[1fr_22rem] gap-6 lg:gap-10 p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm hover:border-primary/30 transition-colors"
                 >
-                  {/* Scrollable badges */}
+                  {/* Badges */}
                   <div className="min-w-0">
-                    <h3 className="font-bold text-xl mb-5">{award.name}</h3>
-                    <div className="flex flex-wrap gap-2 pb-2 -mx-1 px-1">
-                      {award.badges.slice(0, 4).map((b) => (
-                        <AwardBadge key={b.label + b.year} color={award.color} label={b.label} year={b.year} />
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className="w-3 h-3 rounded-full shrink-0"
+                          style={{ backgroundColor: award.accent }}
+                        />
+                        <h3 className="font-bold text-xl">{award.name}</h3>
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-secondary border border-border text-amber-400">
+                          ★ {award.rating} / 5.0
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-3 pb-2">
+                      {award.badges.map((b) => (
+                        <AwardBadge
+                          key={b.label + b.year}
+                          accent={award.accent}
+                          platform={award.short}
+                          label={b.label}
+                          year={b.year}
+                        />
                       ))}
                     </div>
                   </div>
                   {/* Description */}
-                  <div className="flex items-center lg:border-l border-border/50 lg:pl-10">
+                  <div className="flex flex-col justify-center gap-4 lg:border-l border-border/50 lg:pl-10">
                     <p className="text-muted-foreground leading-relaxed">{award.desc}</p>
+                    <a
+                      href={award.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-primary hover:underline w-fit"
+                    >
+                      Verify on {award.name} <ArrowRight size={13} />
+                    </a>
                   </div>
                 </div>
               ))}

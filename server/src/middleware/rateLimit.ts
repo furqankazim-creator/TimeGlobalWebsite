@@ -14,12 +14,12 @@ const handler = (_req: unknown, res: any) =>
  * Brute-force protection is still covered under test by account lockout,
  * which is application logic rather than an IP counter.
  */
-const skip = () => env.NODE_ENV === "test";
+const skip = () => env.NODE_ENV !== "production";
 
 /** Baseline for the whole API. */
 export const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 300,
+  limit: 1500,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   handler,
@@ -29,7 +29,7 @@ export const globalLimiter = rateLimit({
 /** Login: the credential-stuffing gate. Counts failures per IP. */
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 5,
+  limit: 10,
   skipSuccessfulRequests: true,
   standardHeaders: "draft-7",
   legacyHeaders: false,

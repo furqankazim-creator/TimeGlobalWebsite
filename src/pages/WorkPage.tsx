@@ -1,4 +1,4 @@
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { useProjects, type CmsProject } from "@/lib/cms";
 import { useEffect, useRef, useState } from "react";
@@ -11,9 +11,9 @@ import TeamSnapshot from "@/components/TeamSnapshot";
 import Awards from "@/components/Awards";
 import FAQ from "@/components/FAQ";
 import CollaborateCTA from "@/components/CollaborateCTA";
-import { HeroAnimatedIcons } from "@/components/HeroAnimatedIcons";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ProjectCard, type ProjectCardProps } from "@/components/ProjectCard";
-import { Search, Filter, Sparkles } from "lucide-react";
+import { Search, Filter, ArrowRight } from "lucide-react";
 
  
 // ─── Project image placeholders (swap for real imports once you have the files) ─
@@ -30,7 +30,7 @@ gsap.registerPlugin(ScrollTrigger);
 // ─── Stats ────────────────────────────────────────────────────────────────────
 
 const STATS = [
-  { value: "200+", label: "Projects Shipped" },
+  { value: "120+", label: "Projects Shipped" },
   { value: "40+", label: "Global Clients" },
   { value: "98%", label: "Client Retention" },
   { value: "12+", label: "Years Delivering" },
@@ -207,32 +207,8 @@ export default function WorkPage() {
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
   useEffect(() => {
     window.scrollTo(0, 0);
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-word", {
-        y: 80,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.08,
-        ease: "power4.out",
-        delay: 0.2,
-      });
-      gsap.from(".hero-sub", {
-        y: 24,
-        opacity: 0,
-        duration: 0.8,
-        delay: 0.9,
-        ease: "power3.out",
-      });
-    }, containerRef);
-    return () => ctx.revert();
   }, []);
 
   return (
@@ -243,100 +219,56 @@ export default function WorkPage() {
 
         <main id="main-content" className="flex-1" ref={containerRef}>
 
-          {/* 1. HERO */}
-          <section ref={heroRef} className="work-hero relative pt-24 pb-32 md:pt-32 md:pb-48 px-6 overflow-hidden min-h-[85svh] md:min-h-[100svh] flex items-center">
-            <div className="absolute inset-0 pointer-events-none">
+          {/* 1. HERO (Matches Services, Stories, Awards & About pages) */}
+          <section className="pt-24 pb-20 px-6 relative bg-secondary overflow-hidden">
+            <HeroBackdrop />
+            <div className="max-w-7xl mx-auto text-center relative z-10">
               <motion.div
-                className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[500px] bg-primary/12 rounded-full blur-[160px]"
-                animate={{ y: [0, 30, 0], opacity: [0.12, 0.15, 0.12] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <motion.div
-                className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[140px]"
-                animate={{ x: [0, 20, 0], opacity: [0.08, 0.12, 0.08] }}
-                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <motion.div
-                className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent/6 rounded-full blur-[150px]"
-                animate={{ x: [0, -20, 0], opacity: [0.06, 0.1, 0.06] }}
-                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              />
-            </div>
-
-            <div
-              className="work-hero-grid absolute inset-0 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-                backgroundSize: "50px 50px",
-              }}
-            />
-            <div
-              className="work-hero-vignette absolute inset-0 pointer-events-none"
-            />
-
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              {[...Array(6)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-1 h-1 bg-primary rounded-full opacity-30"
-                  style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-                  animate={{ y: [0, -30, 0], x: [0, Math.random() * 20 - 10, 0], opacity: [0.2, 0.5, 0.2] }}
-                  transition={{ duration: 4 + Math.random() * 3, repeat: Infinity, ease: "easeInOut", delay: Math.random() * 2 }}
-                />
-              ))}
-            </div>
-
-            <HeroAnimatedIcons />
-
-            <motion.div style={{ y: heroY, opacity: heroOpacity }} className="max-w-7xl mx-auto relative z-10 w-full pointer-events-none [&_a]:pointer-events-auto">
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
                 className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-8 border border-primary/20"
               >
-                {"<our work>"}
+                {"<Our Work/>"}
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-5xl md:text-8xl font-bold mb-8 leading-[1.05] tracking-tight"
+              >
+                We Build Software <br />
+                <span className="text-primary italic">That Ships.</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light mb-10"
+              >
+                Real results from real engagements — 120+ projects delivered across finance, healthcare, retail, and logistics since 2013.
               </motion.p>
 
-              <h1 className="font-sans text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight mb-8">
-                {["We", "Build", "Software"].map((w) => (
-                  <span key={w} className="inline-block mr-[0.25em] hero-word">{w}</span>
-                ))}
-                <br />
-                {["That", "Ships."].map((w) => (
-                  <span key={w} className="inline-block mr-[0.25em] hero-word text-primary italic">{w}</span>
-                ))}
-              </h1>
-
-              <p className="hero-sub text-xl md:text-2xl text-muted-foreground max-w-2xl leading-relaxed font-light">
-                Real results from real engagements — 200+ projects delivered across finance, healthcare, retail, and logistics since 2013.
-              </p>
-
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.6, duration: 0.8 }}
-                className="mt-16 flex items-center gap-4"
+                transition={{ delay: 0.3 }}
+                className="flex flex-wrap items-center justify-center gap-4"
               >
-                <a href="#selected-work" className="work-hero-explore flex items-center gap-3 rounded-full border border-border bg-card px-5 py-3 shadow-sm transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                  <div className="flex h-5 w-3.5 justify-center rounded-full border border-muted-foreground/40 p-0.5">
-                    <motion.div
-                      animate={{ y: [0, 6, 0], opacity: [1, 0.3, 1] }}
-                      transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                      className="h-1.5 w-1 rounded-full bg-muted-foreground"
-                    />
-                  </div>
-                  <span className="font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-muted-foreground select-none">
-                    Explore our work
-                  </span>
+                <a
+                  href="#selected-work"
+                  className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 inline-flex items-center gap-2"
+                >
+                  Explore Case Studies
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </motion.div>
-            </motion.div>
+            </div>
           </section>
 
           {/* 2. STATS */}
-          <section className="border-y mt-[-20px] border-border/60 bg-gradient-to-r from-secondary/30 via-secondary/20 to-secondary/30 py-16 px-6 relative overflow-hidden">
+          <section className="border-y border-border/60 bg-gradient-to-r from-secondary/30 via-secondary/20 to-secondary/30 py-16 px-6 relative overflow-hidden">
             <div className="absolute inset-0 pointer-events-none overflow-hidden">
               <div className="absolute top-1/2 left-0 w-[400px] h-[200px] bg-primary/5 rounded-full blur-[100px]" />
               <div className="absolute top-1/2 right-0 w-[400px] h-[200px] bg-primary/5 rounded-full blur-[100px]" />

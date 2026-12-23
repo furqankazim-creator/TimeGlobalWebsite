@@ -3,7 +3,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { denyReadOnly } from "../middleware/rbac.js";
 import {
   categoriesRouter, homeRouter, postsRouter, projectsRouter,
-  storiesRouter, tagsRouter, teamRouter, testimonialsRouter,
+  siteProductsRouter, storiesRouter, tagsRouter, teamRouter, testimonialsRouter,
 } from "./content/content.routes.js";
 import { jobsRouter, notificationsRouter } from "./careers.routes.js";
 import { applicationsRouter } from "./applications.routes.js";
@@ -29,6 +29,7 @@ adminRouter.use("/dashboard", dashboardRouter);
 adminRouter.use("/media", mediaRouter);
 adminRouter.use("/services", servicesRouter);
 adminRouter.use("/projects", projectsRouter);
+adminRouter.use("/products", siteProductsRouter);
 adminRouter.use("/stories", storiesRouter);
 adminRouter.use("/posts", postsRouter);
 adminRouter.use("/categories", categoriesRouter);

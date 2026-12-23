@@ -472,7 +472,7 @@ function GlobalMockup() {
         <div className="flex items-center gap-3 sm:gap-5">
           {[
             { val: "$361K", label: "Pipeline",   col: "text-white/65" },
-            { val: "200+",  label: "Projects",   col: "text-white/65" },
+            { val: "120+",  label: "Projects",   col: "text-white/65" },
             { val: "98%",   label: "Retention",  col: "text-emerald-400" },
           ].map((s) => (
             <div key={s.label} className="text-center">
@@ -527,15 +527,25 @@ export default function IndustryShowcase() {
                   <Cpu size={24} />
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">AI & Automation</h2>
-                <p className="text-base sm:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
+                <p className="text-base sm:text-xl text-muted-foreground mb-5 sm:mb-6 leading-relaxed">
                   Automate complex business processes with custom AI workflows. We integrate state-of-the-art LLMs and agentic frameworks to build self-correcting automation engines that save thousands of man-hours.
                 </p>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  <div className="p-3 rounded-xl bg-background/70 border border-border/60">
+                    <div className="text-sm font-bold text-primary">68% Faster</div>
+                    <div className="text-xs text-muted-foreground">Document &amp; Ticket Triage</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-background/70 border border-border/60">
+                    <div className="text-sm font-bold text-primary">Zero-Leakage</div>
+                    <div className="text-xs text-muted-foreground">Private VPC &amp; RBAC Guardrails</div>
+                  </div>
+                </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
-                  {["n8n Experts","LLM Fine-tuning","Autonomous Agents","Workflow Orchestration"].map(tag => (
+                  {["n8n Experts","LLM Fine-tuning","Autonomous Agents","RAG & Vector Search"].map(tag => (
                     <span key={tag} className="px-3 py-1 rounded-full bg-muted border border-border text-muted-foreground text-[10px] sm:text-xs font-mono font-bold">{tag}</span>
                   ))}
                 </div>
-                <a href="#contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/30 bg-primary/5 text-primary font-bold text-sm hover:bg-primary/10 hover:border-primary/60 transition-all group">
+                <a href="/services/ai-solutions" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/30 bg-primary/5 text-primary font-bold text-sm hover:bg-primary/10 hover:border-primary/60 transition-all group">
                   Automate your business
                   <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -544,7 +554,7 @@ export default function IndustryShowcase() {
                 <div className="absolute -right-6 sm:-right-12 -top-6 sm:-top-12 opacity-40 hidden sm:block z-0">
                   <Shape3D type="half-round" className="w-32 h-16 sm:w-48 sm:h-24" />
                 </div>
-                <div className="relative z-10">
+                <div className="relative z-10 rounded-2xl ring-1 ring-primary/20 shadow-2xl shadow-primary/10 hover:-translate-y-1 transition-transform duration-300">
                   <WorkflowMockup />
                 </div>
                 <div className="text-center mt-3 sm:mt-4 text-xs font-mono text-muted-foreground">
@@ -564,7 +574,7 @@ export default function IndustryShowcase() {
                 <div className="absolute -left-6 sm:-left-12 -top-6 sm:-top-12 opacity-40 hidden sm:block z-0">
                   <Shape3D type="cube" className="w-24 h-24 sm:w-32 sm:h-32" />
                 </div>
-                <div className="relative z-10">
+                <div className="relative z-10 rounded-2xl ring-1 ring-blue-500/20 shadow-2xl shadow-blue-500/10 hover:-translate-y-1 transition-transform duration-300">
                   <DashboardMockup />
                 </div>
                 <div className="text-center mt-3 sm:mt-4 text-xs font-mono text-muted-foreground">
@@ -576,9 +586,19 @@ export default function IndustryShowcase() {
                   <Layout size={24} />
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">Web & Software Engineering</h2>
-                <p className="text-base sm:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
+                <p className="text-base sm:text-xl text-muted-foreground mb-5 sm:mb-6 leading-relaxed">
                   Scalable, high-performance software built for the future. We deliver full-stack solutions with technical precision, from pixel-perfect interfaces to robust backend architectures.
                 </p>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  <div className="p-3 rounded-xl bg-background/70 border border-border/60">
+                    <div className="text-sm font-bold text-blue-400">99.9% SLA</div>
+                    <div className="text-xs text-muted-foreground">Zero-Downtime CI/CD Releases</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-background/70 border border-border/60">
+                    <div className="text-sm font-bold text-blue-400">4–8 Weeks</div>
+                    <div className="text-xs text-muted-foreground">Production MVP Velocity</div>
+                  </div>
+                </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
                   {["SaaS Platforms","Mobile Apps","Cloud-Native","Microservices"].map(tag => (
                     <span key={tag} className="px-3 py-1 rounded-full bg-muted border border-border text-muted-foreground text-[10px] sm:text-xs font-mono font-bold">{tag}</span>
@@ -628,7 +648,7 @@ export default function IndustryShowcase() {
                 <div className="absolute -right-6 sm:-right-12 -bottom-6 sm:-bottom-12 opacity-40 hidden sm:block z-0">
                   <Shape3D type="torus" className="w-24 h-24 sm:w-32 sm:h-32" />
                 </div>
-                <div className="relative z-10">
+                <div className="relative z-10 rounded-2xl ring-1 ring-emerald-500/20 shadow-2xl shadow-emerald-500/10 hover:-translate-y-1 transition-transform duration-300">
                   <GlobalMockup />
                 </div>
                 <div className="text-center mt-3 sm:mt-4 text-xs font-mono text-muted-foreground">

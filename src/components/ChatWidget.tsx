@@ -171,7 +171,7 @@ export function ChatWidget() {
       if (!assistantReply) {
         assistantReply =
           "At **Time Global**, we specialize in **Web & SaaS Development**, **AI & Automation**, and **Cloud Infrastructure**.\n\n" +
-          "Since 2013, our team has launched **150+ digital platforms** across **16+ countries**.\n\n" +
+          "Since 2013, our team has launched **120+ digital platforms** across **16+ countries**.\n\n" +
           "Would you like to schedule a free technical consultation with our engineering leads?";
       }
 

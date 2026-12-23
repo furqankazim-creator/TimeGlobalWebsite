@@ -10,9 +10,13 @@ import { validate } from "../../middleware/validate.js";
 import { getHomePage, HomePage } from "../../models/HomePage.js";
 import { Category, Post, Tag, type TaxonomyModel } from "../../models/Post.js";
 import { Project, PROJECT_CATEGORIES } from "../../models/Project.js";
+import { Product } from "../../models/Product.js";
 import { TeamMember } from "../../models/TeamMember.js";
 import { Testimonial } from "../../models/Testimonial.js";
 import { Story, STORY_TYPES } from "../../models/Story.js";
+import { seedAllBlogs } from "../../scripts/seed-blogs-lib.js";
+import { seedAllFlagshipProducts, seedAllProjects, seedAllWebsiteData } from "../../scripts/seed-all-lib.js";
+import { runDatabaseBackup } from "../../lib/backup.js";
 import * as S from "./content.schemas.js";
 
 /** Wires a crudFactory into a router with the standard route shape. */
@@ -51,6 +55,17 @@ export const projectsRouter = crudRouter(
   listQuerySchema.extend({ category: z.enum(PROJECT_CATEGORIES).optional() })
 );
 
+projectsRouter.post(
+  "/seed-defaults",
+  requireEditor,
+  asyncHandler(async (req, res) => {
+    const upserted = await seedAllProjects(req.user?.sub ?? null);
+    await runDatabaseBackup().catch(() => {});
+    audit(req, { action: "project.seed", model: "project", diff: { upserted } });
+    res.json({ data: { upserted } });
+  })
+);
+
 /* -------------------------------- Blog -------------------------------- */
 export const postsRouter = crudRouter(
   crudFactory({
@@ -69,6 +84,17 @@ export const postsRouter = crudRouter(
   S.createPostSchema,
   S.updatePostSchema,
   listQuerySchema.extend({ category: S.objectId.optional(), author: S.objectId.optional() })
+);
+
+postsRouter.post(
+  "/seed-defaults",
+  requireEditor,
+  asyncHandler(async (req, res) => {
+    const upserted = await seedAllBlogs(req.user?.sub ?? null);
+    await runDatabaseBackup().catch(() => {});
+    audit(req, { action: "post.seed", model: "post", diff: { upserted } });
+    res.json({ data: { upserted } });
+  })
 );
 
 /* ----------------------------- Testimonials --------------------------- */
@@ -177,6 +203,27 @@ homeRouter.put(
   })
 );
 
+homeRouter.post(
+  "/seed-all",
+  requireEditor,
+  asyncHandler(async (req, res) => {
+    const summary = await seedAllWebsiteData(req.user?.sub ?? null);
+    await runDatabaseBackup().catch(() => {});
+    audit(req, { action: "site.seed_all", model: "HomePage", diff: summary });
+    res.json({ data: summary });
+  })
+);
+
+homeRouter.post(
+  "/backup",
+  requireEditor,
+  asyncHandler(async (req, res) => {
+    const result = await runDatabaseBackup();
+    audit(req, { action: "site.backup", model: "HomePage", diff: result.counts });
+    res.json({ data: result });
+  })
+);
+
 /* -------------------------------- Story ------------------------------- */
 export const storiesRouter = crudRouter(
   crudFactory({
@@ -192,4 +239,30 @@ export const storiesRouter = crudRouter(
   S.createStorySchema,
   S.updateStorySchema,
   listQuerySchema.extend({ type: z.enum(STORY_TYPES).optional() })
+);
+
+/* ------------------------------ Products ------------------------------ */
+export const siteProductsRouter = crudRouter(
+  crudFactory({
+    name: "product",
+    model: Product,
+    slugFrom: "name",
+    urlPrefix: "products",
+    sortable: ["name", "category", "order", "status"],
+    searchable: ["name", "tagline", "category"],
+    filters: (q) => (q.category ? { category: q.category } : {}),
+  }),
+  S.createProductSchema,
+  S.updateProductSchema
+);
+
+siteProductsRouter.post(
+  "/seed-defaults",
+  requireEditor,
+  asyncHandler(async (req, res) => {
+    const upserted = await seedAllFlagshipProducts(req.user?.sub ?? null);
+    await runDatabaseBackup().catch(() => {});
+    audit(req, { action: "product.seed", model: "product", diff: { upserted } });
+    res.json({ data: { upserted } });
+  })
 );

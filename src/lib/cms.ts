@@ -8,6 +8,7 @@ import {
   STATIC_TEAM,
   STATIC_HOME,
 } from "@/data/staticContent";
+import { PRODUCTS, type ProductDef } from "@/data/productsData";
 
 import { API_BASE as BASE } from "@/lib/api-base";
 const CACHE_PREFIX = "tg_cms_cache_v5_";
@@ -302,8 +303,27 @@ export const useTestimonials = (fallback: CmsTestimonial[] = STATIC_TESTIMONIALS
 export const useProjects = (fallback: CmsProject[] = STATIC_PROJECTS) =>
   useCms<CmsProject[]>("projects", "/projects", fallback);
 
-export const usePosts = (fallback: CmsPost[] = STATIC_POSTS) =>
-  useCms<CmsPost[]>("posts", "/posts", fallback);
+export const useProducts = (fallback: ProductDef[] = PRODUCTS) => {
+  const res = useCms<ProductDef[]>("products", "/products", fallback);
+  const live = Array.isArray(res.data) ? res.data : [];
+  const seen = new Set(live.map((p) => p.slug));
+  const merged = [...live, ...fallback.filter((p) => !seen.has(p.slug))].map((p) => ({
+    ...p,
+    metrics: Array.isArray(p.metrics) ? p.metrics : [],
+    modules: Array.isArray(p.modules) ? p.modules : [],
+    highlights: Array.isArray(p.highlights) ? p.highlights : [],
+    techStack: Array.isArray(p.techStack) ? p.techStack : [],
+  }));
+  return { ...res, data: merged };
+};
+
+export const usePosts = (fallback: CmsPost[] = STATIC_POSTS) => {
+  const res = useCms<CmsPost[]>("posts", "/posts", fallback);
+  const live = Array.isArray(res.data) ? res.data : [];
+  const seen = new Set(live.map((p) => p.slug));
+  const merged = [...live, ...fallback.filter((p) => !seen.has(p.slug))];
+  return { ...res, data: merged };
+};
 
 export const useJobs = (fallback: CmsJob[] = STATIC_JOBS) =>
   useCms<CmsJob[]>("jobs", "/jobs", fallback);

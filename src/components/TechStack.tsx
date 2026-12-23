@@ -314,7 +314,7 @@ function CentralCard() {
         <div className="grid grid-cols-3 border-b border-border/70 dark:border-white/[0.06]">
           {[
             { value: "13+",  label: "Years"     },
-            { value: "150+", label: "Projects"  },
+            { value: "120+", label: "Projects"  },
             { value: "16+",  label: "Countries" },
           ].map((s, i) => (
             <div
