@@ -26,7 +26,7 @@ export default function CollaborateCTA() {
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           style={{
             backgroundImage:
-              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+              "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
             backgroundSize: "40px 40px",
           }}
         />
