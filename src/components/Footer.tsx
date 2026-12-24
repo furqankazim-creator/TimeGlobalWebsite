@@ -36,7 +36,7 @@ const SERVICES_LINKS = [
 const SOCIAL = [
   { icon: FaLinkedinIn, label: "LinkedIn", href: "https://www.linkedin.com/company/timeglobaltech" },
   { icon: FaFacebookF, label: "Facebook", href: "https://www.facebook.com/timeglobaltech/" },
-  { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/timeglobaltech/" },
+  { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/timeglobal_tech/" },
   { icon: FaYoutube, label: "YouTube", href: "https://www.youtube.com/@timeglobaltech" },
   { icon: FaTiktok, label: "TikTok", href: "https://www.tiktok.com/@time.global.tech" },
   { icon: FaGithub, label: "GitHub", href: "https://github.com/timeglobaltech" },
@@ -136,14 +136,14 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/923148455431?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect"
+                  href="https://wa.me/923148455430?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackContactClick("phone", "footer")}
                   className="flex items-start gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   <MessageCircle size={15} className="mt-0.5 shrink-0 text-primary" />
-                  +92 314 8455431
+                  +92 314 8455430
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-muted-foreground">

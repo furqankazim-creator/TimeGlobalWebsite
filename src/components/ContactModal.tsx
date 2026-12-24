@@ -406,11 +406,11 @@ export default function ContactModal() {
             <Mail size={13} /> info@timeglobaltech.com
           </a>
           <a
-            href="tel:+923148455431"
+            href="tel:+923148455430"
             onClick={() => trackContactClick("phone", "enquiry_modal")}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 font-medium text-white transition hover:border-primary/50 hover:bg-primary/20 hover:text-primary"
           >
-            <Phone size={13} /> +92 314 8455431
+            <Phone size={13} /> +92 314 8455430
           </a>
         </div>
       </div>
@@ -439,48 +439,119 @@ export default function ContactModal() {
               onKeyDownCapture={recordWelcomeActivity}
               onPointerDownCapture={recordWelcomeActivity}
               onFocusCapture={recordWelcomeActivity}
-              initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-zinc-950 p-5 text-white shadow-2xl sm:p-6"
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[440px] overflow-y-auto overscroll-contain border border-border bg-card text-foreground shadow-[0_24px_80px_rgba(0,0,0,0.45)] outline-none focus:outline-none"
             >
-              <button type="button" onClick={closeModal} aria-label="Close welcome form" className="absolute right-4 top-4 rounded-full p-2 text-white/60 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-primary"><X size={20} /></button>
-              {isSuccess ? (
-                <div role="status" className="py-8 text-center">
-                  <Check className="mx-auto mb-4 text-primary" size={36} />
-                  <h2 id="welcome-title" className="text-2xl font-bold">Thanks for saying hello!</h2>
-                  <p className="mt-3 text-sm text-white/60">We’ll get back to you by email.</p>
-                </div>
-              ) : (
-                <>
-                  <span className="mb-4 inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Welcome to Time Global</span>
-                  <h2 id="welcome-title" className="pr-6 text-3xl font-bold tracking-tight">Hi, hello! <span aria-hidden="true">👋</span></h2>
-                  <p className="mb-6 mt-2 text-sm leading-relaxed text-white/60">How are you? Tell us a little about what you need.</p>
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                    <div>
-                      <label htmlFor="welcome-name" className="mb-1.5 block text-sm text-white/80">Your name</label>
-                      <input id="welcome-name" name="firstName" autoComplete="name" value={formData.firstName} onChange={handleChange} required minLength={2} maxLength={160} placeholder="What should we call you?" className={FIELD_CLS} />
+              {/* Crisp emerald top accent bar */}
+              <div className="h-[3px] w-full bg-gradient-to-r from-primary via-emerald-400 to-teal-500" />
+
+              {/* Close button (div role=button avoids global button sheen artifact) */}
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={closeModal}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeModal(); } }}
+                aria-label="Close welcome form"
+                className="absolute right-4 top-5 z-10 w-8 h-8 flex items-center justify-center border border-border bg-secondary/70 text-muted-foreground hover:border-primary/60 hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+              >
+                <X size={16} />
+              </div>
+
+              <div className="p-6 sm:p-7">
+                {isSuccess ? (
+                  <div role="status" className="py-10 text-center">
+                    <div className="mx-auto mb-4 w-12 h-12 bg-primary/15 border border-primary/30 text-primary flex items-center justify-center">
+                      <Check size={24} />
                     </div>
-                    <div>
-                      <label htmlFor="welcome-email" className="mb-1.5 block text-sm text-white/80">Email address</label>
-                      <input id="welcome-email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} required maxLength={200} placeholder="you@example.com" className={FIELD_CLS} />
-                    </div>
-                    <div>
-                      <label htmlFor="welcome-work" className="mb-1.5 block text-sm text-white/80">What can we help you with?</label>
-                      <textarea id="welcome-work" name="message" value={formData.message} onChange={handleChange} required maxLength={5000} rows={3} placeholder="A website, an app, or something else…" className={cn(FIELD_CLS, "resize-y")} />
-                    </div>
-                    <label className="flex items-start gap-2 text-xs leading-relaxed text-white/60">
-                      <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-0.5 accent-primary" />
-                      <span>I agree to Time Global using my details to reply to this inquiry.</span>
-                    </label>
-                    {isError && <p role="alert" className="text-sm text-red-300">{errorMsg ?? "Couldn’t send your message. Please try again."}</p>}
-                    {spamBlocked && <p role="alert" className="text-sm text-amber-300">Please wait a moment before sending.</p>}
-                    <button type="submit" disabled={isLoading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-black transition hover:brightness-110 disabled:opacity-50">
-                      {isLoading ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : <>Send message <ArrowRight size={16} /></>}
-                    </button>
-                    <button type="button" onClick={closeModal} className="w-full py-1 text-sm text-white/50 transition hover:text-white">Just browsing? Maybe later</button>
-                  </form>
-                </>
-              )}
+                    <h2 id="welcome-title" className="text-2xl font-bold tracking-tight">Thanks for saying hello!</h2>
+                    <p className="mt-2.5 text-sm text-muted-foreground">We’ll get back to you by email shortly.</p>
+                  </div>
+                ) : (
+                  <>
+                    <span className="mb-4 inline-flex items-center gap-1.5 bg-primary/10 border border-primary/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                      Welcome to Time Global
+                    </span>
+                    <h2 id="welcome-title" className="pr-10 text-3xl font-bold tracking-tight leading-tight">
+                      Hi, hello! <span aria-hidden="true">👋</span>
+                    </h2>
+                    <p className="mb-6 mt-2 text-sm leading-relaxed text-muted-foreground">
+                      How are you? Tell us a little about what you need.
+                    </p>
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                      <div>
+                        <label htmlFor="welcome-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80">Your name</label>
+                        <input
+                          id="welcome-name"
+                          name="firstName"
+                          autoComplete="name"
+                          value={formData.firstName}
+                          onChange={handleChange}
+                          required
+                          minLength={2}
+                          maxLength={160}
+                          placeholder="What should we call you?"
+                          className="w-full px-3.5 py-2.5 text-sm bg-background border border-border text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="welcome-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80">Email address</label>
+                        <input
+                          id="welcome-email"
+                          name="email"
+                          type="email"
+                          autoComplete="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          required
+                          maxLength={200}
+                          placeholder="you@example.com"
+                          className="w-full px-3.5 py-2.5 text-sm bg-background border border-border text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="welcome-work" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80">What can we help you with?</label>
+                        <textarea
+                          id="welcome-work"
+                          name="message"
+                          value={formData.message}
+                          onChange={handleChange}
+                          required
+                          maxLength={5000}
+                          rows={3}
+                          placeholder="A website, an app, or something else…"
+                          className="w-full px-3.5 py-2.5 text-sm bg-background border border-border text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none transition-colors resize-none"
+                        />
+                      </div>
+                      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground cursor-pointer select-none">
+                        <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-0.5 accent-primary" />
+                        <span>I agree to Time Global using my details to reply to this inquiry.</span>
+                      </label>
+                      {isError && <p role="alert" className="text-xs font-medium text-red-500 dark:text-red-300">{errorMsg ?? "Couldn’t send your message. Please try again."}</p>}
+                      {spamBlocked && <p role="alert" className="text-xs font-medium text-amber-600 dark:text-amber-300">Please wait a moment before sending.</p>}
+                      <button
+                        type="submit"
+                        disabled={isLoading}
+                        className="flex w-full items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
+                      >
+                        {isLoading ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : <>Send message <ArrowRight size={16} /></>}
+                      </button>
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={closeModal}
+                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeModal(); } }}
+                        className="w-full py-1.5 text-center text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      >
+                        Just browsing? Maybe later
+                      </div>
+                    </form>
+                  </>
+                )}
+              </div>
             </motion.div>
           </motion.div>
         )}

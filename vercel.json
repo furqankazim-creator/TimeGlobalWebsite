@@ -6,6 +6,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.timeglobaltech.com"
+        }
+      ],
+      "destination": "https://timeglobaltech.com/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/product",
       "destination": "/work",
       "statusCode": 301

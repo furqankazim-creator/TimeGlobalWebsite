@@ -284,7 +284,7 @@ export function JsonLd({ schema }: { schema: Schema }) {
 const SAME_AS_PROFILES = [
   "https://www.linkedin.com/company/timeglobaltech",
   "https://www.facebook.com/timeglobaltech/",
-  "https://www.instagram.com/timeglobaltech/",
+  "https://www.instagram.com/timeglobal_tech/",
   "https://www.youtube.com/@timeglobaltech",
   "https://www.tiktok.com/@time.global.tech",
   "https://github.com/timeglobaltech",
@@ -300,7 +300,7 @@ export const TIME_GLOBAL_ORG: OrganizationSchema = {
   description:
     "Custom software development company in Karachi, Pakistan — building web and mobile apps, enterprise ERP platforms, and AI solutions worldwide since 2013.",
   email: "info@timeglobaltech.com",
-  telephone: "+923148455431",
+  telephone: "+923148455430",
   address: {
     streetAddress: "Bungalow Office #1/2-L, Block 6, PECHS Society, Shahrah-e-Faisal",
     addressLocality: "Karachi",

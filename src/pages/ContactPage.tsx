@@ -242,7 +242,7 @@ export default function ContactPage() {
               </button>
 
               <a
-                href="https://wa.me/923148455431?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect"
+                href="https://wa.me/923148455430?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactClick("whatsapp", "contact_page_hero")}
@@ -281,9 +281,9 @@ export default function ContactPage() {
               {
                 icon: Phone,
                 label: "Call Us Directly",
-                value: "+92 314 8455431",
+                value: "+92 314 8455430",
                 sub: "Mon–Sat · Fast Pickup",
-                href: "tel:+923148455431",
+                href: "tel:+923148455430",
                 accent: "text-sky-500 bg-sky-500/10 border-sky-500/20",
                 onClick: () => trackContactClick("phone", "contact_page_strip"),
               },
@@ -301,7 +301,7 @@ export default function ContactPage() {
                 label: "WhatsApp Chat",
                 value: "Instant Messaging",
                 sub: "Direct with our team",
-                href: "https://wa.me/923148455431?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect",
+                href: "https://wa.me/923148455430?text=I%20visited%20your%20website%20and%20would%20like%20to%20connect",
                 external: true,
                 accent: "text-green-500 bg-green-500/10 border-green-500/20",
                 onClick: () => trackContactClick("whatsapp", "contact_page_strip"),

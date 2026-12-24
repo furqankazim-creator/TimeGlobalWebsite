@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { CtaButton } from "@/components/ui/cta-button";
+import ClutchWidget from "@/components/ClutchWidget";
 
 /**
  * Badges are drawn as inline SVG medallions rather than hotlinked from the
@@ -8,12 +9,12 @@ import { CtaButton } from "@/components/ui/cta-button";
  * falling back to a plain navy box.
  */
 const AWARD_BADGES = [
-  { name: "Clutch", sub: "Top Software Dev", year: "2025", color: "#FF3D2E" },
-  { name: "TechBehemoths", sub: "Custom Software", year: "2025", color: "#7C6CE7" },
-  { name: "GoodFirms", sub: "Top App Dev", year: "2025", color: "#00B894" },
-  { name: "DesignRush", sub: "Top Web Dev", year: "2025", color: "#EC5F9B" },
-  { name: "TopDevelopers", sub: "Enterprise ERP", year: "2024", color: "#3B9AE8" },
-  { name: "Techreviewer", sub: "Top AI Solutions", year: "2025", color: "#F0985B" },
+  { name: "Clutch", sub: "Top Software Dev", year: "2025", color: "#FF3D2E", url: "https://clutch.co/profile/time-global-tech" },
+  { name: "GoodFirms", sub: "Top App Dev", year: "2025", color: "#00B894", url: "https://www.goodfirms.co/company/time-global-tech" },
+  { name: "Trustpilot", sub: "Verified Reviews", year: "2025", color: "#00B67A", url: "https://www.trustpilot.com/review/timeglobaltech.com" },
+  { name: "Techreviewer", sub: "Top AI Solutions", year: "2025", color: "#F0985B", url: "https://techreviewer.co/companies/time-global-tech" },
+  { name: "TechBehemoths", sub: "Custom Software", year: "2025", color: "#7C6CE7", url: "https://techbehemoths.com/" },
+  { name: "DesignRush", sub: "Top Web Dev", year: "2025", color: "#EC5F9B", url: "https://www.designrush.com/" },
 ];
 
 /** Official-style hexagonal/shield award seal with platform wordmark, 5 stars & year. */
@@ -127,14 +128,17 @@ export default function Awards() {
         {/* Clean Architectural Recognition Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 mb-12">
           {AWARD_BADGES.map((badge, i) => (
-            <motion.div
+            <motion.a
               key={badge.name}
+              href={badge.url}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
-              className="group relative flex flex-col items-center bg-card border border-border hover:border-primary/60 p-4 sm:p-5 transition-all duration-300 hover:shadow-xl overflow-hidden"
+              className="group relative flex flex-col items-center bg-card border border-border hover:border-primary/60 p-4 sm:p-5 transition-all duration-300 hover:shadow-xl overflow-hidden cursor-pointer"
             >
               {/* Top platform-colored sliding accent bar */}
               <span
@@ -155,21 +159,24 @@ export default function Awards() {
                   {badge.sub}
                 </p>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
 
-        {/* View All Awards button */}
+        {/* View All Awards button + Live Clutch Widget */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex justify-center"
+          className="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
           <CtaButton size="lg" arrow href="/awards" data-testid="link-view-all-awards">
             View All Awards
           </CtaButton>
+          <div className="px-4 py-2 bg-white border border-border flex items-center justify-center">
+            <ClutchWidget />
+          </div>
         </motion.div>
       </div>
     </section>

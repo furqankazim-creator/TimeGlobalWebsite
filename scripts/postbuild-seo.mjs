@@ -20,13 +20,13 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const PUBLIC = path.join(ROOT, "public");
 const SITE_ORIGIN = "https://timeglobaltech.com";
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/tg-logo.png`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-image.png`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const SAME_AS = [
   "https://www.linkedin.com/company/timeglobaltech",
   "https://www.facebook.com/timeglobaltech/",
-  "https://www.instagram.com/timeglobaltech/",
+  "https://www.instagram.com/timeglobal_tech/",
   "https://www.youtube.com/@timeglobaltech",
   "https://www.tiktok.com/@time.global.tech",
   "https://github.com/timeglobaltech",
@@ -43,7 +43,7 @@ const ORG_SCHEMA = {
   description:
     "Custom software development company in Karachi, Pakistan — building web and mobile apps, enterprise ERP platforms, and AI solutions worldwide since 2013.",
   email: "info@timeglobaltech.com",
-  telephone: "+923148455431",
+  telephone: "+923148455430",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Bungalow Office #1/2-L, Block 6, PECHS Society, Shahrah-e-Faisal",
@@ -174,7 +174,7 @@ function renderShellHtml({ h1, subtitle, bodyHtml, linksHtml = "" }) {
   </main>
   <footer style="border-top:1px solid #e5e7eb;margin-top:40px;padding-top:20px;font-size:13px;color:#4b5563">
     <p><strong>Time Global Tech</strong> — Bungalow Office #1/2-L, Block 6, PECHS Society, Shahrah-e-Faisal, PECHS, Karachi, 75350, Pakistan</p>
-    <p>Email: <a href="mailto:info@timeglobaltech.com">info@timeglobaltech.com</a> · Phone: <a href="tel:+923148455431">+92 314 8455431</a></p>
+    <p>Email: <a href="mailto:info@timeglobaltech.com">info@timeglobaltech.com</a> · Phone: <a href="tel:+923148455430">+92 314 8455430</a></p>
     <p><a href="/services">Services</a> · <a href="/work">Case Studies</a> · <a href="/contact">Contact Us</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-and-conditions">Terms</a></p>
   </footer>
 </div>`;
@@ -400,7 +400,7 @@ function main() {
         h1: "Contact Time Global Tech — Start Your Project",
         subtitle:
           "Karachi-based software development company replying within 24 hours. Reach us via form, email, phone, or WhatsApp.",
-        bodyHtml: `<p><strong>Office Address:</strong> Bungalow Office #1/2-L, Block 6, PECHS Society, Shahrah-e-Faisal, PECHS, Karachi, 75350, Pakistan.</p><p><strong>Email:</strong> <a href="mailto:info@timeglobaltech.com">info@timeglobaltech.com</a><br/><strong>Phone / WhatsApp:</strong> <a href="tel:+923148455431">+92 314 8455431</a></p>`,
+        bodyHtml: `<p><strong>Office Address:</strong> Bungalow Office #1/2-L, Block 6, PECHS Society, Shahrah-e-Faisal, PECHS, Karachi, 75350, Pakistan.</p><p><strong>Email:</strong> <a href="mailto:info@timeglobaltech.com">info@timeglobaltech.com</a><br/><strong>Phone / WhatsApp:</strong> <a href="tel:+923148455430">+92 314 8455430</a></p>`,
       }),
     },
     {

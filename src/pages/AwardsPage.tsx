@@ -8,6 +8,7 @@ import {
 import { CtaButton } from "@/components/ui/cta-button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ClutchWidget from "@/components/ClutchWidget";
 import CollaborateCTA from "@/components/CollaborateCTA";
 
 /* ------------------------------- DATA ------------------------------- */
@@ -27,7 +28,7 @@ const AWARDS = [
     color: "from-[#FF3D2E] to-[#d92b1e]",
     short: "CLUTCH",
     rating: "4.9",
-    profileUrl: "https://clutch.co/",
+    profileUrl: "https://clutch.co/profile/time-global-tech",
     desc: "Recognized on Clutch for custom software development, enterprise web portals, and AI automation built for clients across North America, Europe, the Middle East, and Pakistan.",
     badges: [
       { label: "Top Software Developers", year: "2025" },
@@ -40,11 +41,36 @@ const AWARDS = [
     color: "from-[#00B894] to-[#008f72]",
     short: "GOODFIRMS",
     rating: "4.9",
-    profileUrl: "https://www.goodfirms.co/",
+    profileUrl: "https://www.goodfirms.co/company/time-global-tech",
     desc: "Listed among top-rated software and mobile application development agencies on GoodFirms, backed by verified client delivery since 2013.",
     badges: [
       { label: "Top Software Developers", year: "2025" },
       { label: "Top Mobile App Dev", year: "2024" },
+    ],
+  },
+  {
+    name: "Trustpilot",
+    accent: "#00B67A",
+    color: "from-[#00B67A] to-[#008f5e]",
+    short: "TRUSTPILOT",
+    rating: "5.0",
+    profileUrl: "https://www.trustpilot.com/review/timeglobaltech.com",
+    desc: "Verified customer reviews on Trustpilot highlighting our transparent communication, on-time delivery, and long-term engineering support.",
+    badges: [
+      { label: "Verified Client Reviews", year: "2025" },
+    ],
+  },
+  {
+    name: "Techreviewer",
+    accent: "#F0985B",
+    color: "from-[#F0985B] to-[#d47335]",
+    short: "TECHREVIEWER",
+    rating: "4.9",
+    profileUrl: "https://techreviewer.co/companies/time-global-tech",
+    desc: "Featured on Techreviewer as a trusted engineering partner for custom software, AI solutions, and scalable web/mobile platforms.",
+    badges: [
+      { label: "Top AI Solutions", year: "2025" },
+      { label: "Top Software Company", year: "2024" },
     ],
   },
   {
@@ -315,10 +341,14 @@ export default function AwardsPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-5"
             >
               <CtaButton size="lg" variant="primary" href="#recognition" arrow>
                 Explore Our Recognition
               </CtaButton>
+              <div className="px-4 py-2 bg-white border border-border flex items-center justify-center">
+                <ClutchWidget />
+              </div>
             </motion.div>
           </div>
         </section>

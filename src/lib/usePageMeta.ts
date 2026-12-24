@@ -12,7 +12,7 @@ type Meta = {
 
 const SITE = "Time Global Tech";
 const SITE_ORIGIN = "https://timeglobaltech.com";
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/tg-logo.png`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-image.png`;
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
