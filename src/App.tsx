@@ -48,6 +48,7 @@ const ServicesPage = lazyWithRetry(() => import("@/pages/ServicesPage"));
 const ServiceDetailPage = lazyWithRetry(() => import("@/pages/ServiceDetailPage"));
 const ContactPage = lazyWithRetry(() => import("@/pages/ContactPage"));
 const StoriesPage = lazyWithRetry(() => import("@/pages/StoriesPage"));
+const StoryDetailPage = lazyWithRetry(() => import("@/pages/StoryDetailPage"));
 const CareersPage = lazyWithRetry(() => import("@/pages/CareersPage"));
 const AwardsPage = lazyWithRetry(() => import("@/pages/AwardsPage"));
 const AboutPage = lazyWithRetry(() => import("@/pages/AboutPage"));
@@ -118,6 +119,7 @@ function Router() {
       <Route path="/services/:slug">{(p) => <ServiceDetailPage slug={p.slug} />}</Route>
       <Route path="/contact" component={ContactPage} />
       <Route path="/stories" component={StoriesPage} />
+      <Route path="/stories/:slug">{(p) => <StoryDetailPage slug={p.slug} />}</Route>
       <Route path="/story" component={StoriesPage} />
       <Route path="/careers" component={CareersPage} />
       <Route path="/awards" component={AwardsPage} />

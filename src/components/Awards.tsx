@@ -89,78 +89,70 @@ function Medallion({ name, sub, color, year }: { name: string; sub: string; colo
 
 export default function Awards() {
   return (
-    <section className="bg-background py-24 sm:py-32 relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <motion.div
-          className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]"
-          animate={{ y: [0, 50, 0], opacity: [0.08, 0.12, 0.08] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-primary/6 rounded-full blur-[120px]"
-          animate={{ y: [0, -40, 0], opacity: [0.06, 0.1, 0.06] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        />
-      </div>
-
+    <section className="bg-background py-20 sm:py-28 border-t border-border/60 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-14 sm:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <div className="inline-block px-4 py-1.5 rounded-lg bg-primary/15 text-primary font-mono text-sm font-bold mb-6 border border-primary/40 backdrop-blur-sm">
-              {'<Recognition/>'}
+            <div className="inline-block px-3.5 py-1.5 bg-primary/10 text-primary font-mono text-xs font-bold uppercase tracking-[0.18em] mb-5 border border-primary/25">
+              {"<Recognition/>"}
             </div>
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-foreground"
           >
-            Awards and Recognition
+            Awards and <span className="text-primary italic">Recognition</span>
           </motion.h2>
 
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-muted-foreground"
+            transition={{ duration: 0.5, delay: 0.14 }}
+            className="font-sans text-sm sm:text-base text-muted-foreground"
           >
-            Making tangible impact
+            Independent recognition across software engineering, AI automation, and enterprise delivery.
           </motion.p>
         </div>
 
-        {/* Preview grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 mb-14">
+        {/* Clean Architectural Recognition Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 mb-12">
           {AWARD_BADGES.map((badge, i) => (
             <motion.div
               key={badge.name}
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
-              className="group flex flex-col items-center"
+              className="group relative flex flex-col items-center bg-card border border-border hover:border-primary/60 p-4 sm:p-5 transition-all duration-300 hover:shadow-xl overflow-hidden"
             >
-              <div className="w-full rounded-2xl bg-card border border-border/50 group-hover:border-primary/50 shadow-lg flex flex-col items-center p-5 pb-4 relative overflow-hidden transition-all duration-300 group-hover:shadow-xl">
-                {/* brand-coloured glow behind the medallion on hover */}
-                <div
-                  className="absolute -top-8 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full blur-2xl opacity-0 group-hover:opacity-25 transition-opacity duration-500"
-                  style={{ backgroundColor: badge.color }}
-                />
-                <div className="w-full aspect-square relative z-10">
-                  <Medallion name={badge.name} sub={badge.sub} color={badge.color} year={badge.year} />
-                </div>
-                <p className="relative z-10 font-bold text-sm text-foreground mt-3 text-center leading-tight">
+              {/* Top platform-colored sliding accent bar */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 h-[3px] w-0 group-hover:w-full transition-all duration-500 ease-out"
+                style={{ backgroundColor: badge.color }}
+              />
+
+              <div className="w-full max-w-[120px] aspect-[140/156] relative z-10 transition-transform duration-300 group-hover:scale-105">
+                <Medallion name={badge.name} sub={badge.sub} color={badge.color} year={badge.year} />
+              </div>
+
+              <div className="relative z-10 text-center mt-3 w-full pt-3 border-t border-border/60">
+                <p className="font-display font-bold text-sm text-foreground leading-tight truncate">
                   {badge.name}
+                </p>
+                <p className="font-mono text-[10px] text-muted-foreground mt-0.5 truncate">
+                  {badge.sub}
                 </p>
               </div>
             </motion.div>
@@ -169,10 +161,10 @@ export default function Awards() {
 
         {/* View All Awards button */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="flex justify-center"
         >
           <CtaButton size="lg" arrow href="/awards" data-testid="link-view-all-awards">

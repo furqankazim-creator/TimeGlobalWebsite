@@ -1,17 +1,17 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
 import { trackContactClick } from "@/lib/tracking";
-import { 
-  FaLinkedinIn, 
-  FaGithub, 
-  FaFacebookF, 
-  FaInstagram, 
-  FaPinterestP, 
-  FaTiktok, 
-  FaYoutube 
+import FooterGlobeMap from "@/components/FooterGlobeMap";
+import {
+  FaLinkedinIn,
+  FaGithub,
+  FaFacebookF,
+  FaInstagram,
+  FaPinterestP,
+  FaTiktok,
+  FaYoutube,
 } from "react-icons/fa";
 
-// Mirrors the navbar — the footer used to omit about/blog/awards entirely.
 const NAV_LINKS = [
   { label: "<about>", href: "/about" },
   { label: "<our work>", href: "/work" },
@@ -24,7 +24,6 @@ const NAV_LINKS = [
   { label: "<contact>", href: "/contact" },
 ];
 
-// Dedicated service pages (Phase 5 / Section 10.3)
 const SERVICES_LINKS = [
   { label: "Custom Software Development", href: "/services/custom-software-development" },
   { label: "Web Development", href: "/services/web-development" },
@@ -38,26 +37,38 @@ const SOCIAL = [
   { icon: FaLinkedinIn, label: "LinkedIn", href: "https://www.linkedin.com/company/timeglobaltech" },
   { icon: FaFacebookF, label: "Facebook", href: "https://www.facebook.com/timeglobaltech/" },
   { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/timeglobaltech/" },
-    { icon: FaYoutube, label: "YouTube", href: "https://www.youtube.com/@timeglobaltech" },
+  { icon: FaYoutube, label: "YouTube", href: "https://www.youtube.com/@timeglobaltech" },
   { icon: FaTiktok, label: "TikTok", href: "https://www.tiktok.com/@time.global.tech" },
   { icon: FaGithub, label: "GitHub", href: "https://github.com/timeglobaltech" },
   { icon: FaPinterestP, label: "Pinterest", href: "https://www.pinterest.com/timeglobaltech/" },
-
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-foreground">
-      {/* Main footer body */}
-      <div className="max-w-7xl mx-auto px-6 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="relative overflow-hidden bg-secondary text-foreground">
+      {/* Oversized subtle watermark wordmark — sits cleanly in the footer body above the solid legal bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-[62px] sm:bottom-[56px] flex justify-center overflow-hidden z-0"
+      >
+        <span className="font-display font-black uppercase tracking-[-0.045em] leading-[0.78] whitespace-nowrap text-[clamp(3.6rem,15vw,15rem)] bg-gradient-to-t from-slate-900/28 via-slate-800/20 to-emerald-700/10 dark:from-emerald-400/16 dark:via-white/[0.08] dark:to-white/[0.02] bg-clip-text text-transparent">
+          Time Global
+        </span>
+      </div>
+
+      {/* Main footer body (original UI + static globe artwork) */}
+      <div className="relative z-10 w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Brand column */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2.5 font-display font-bold text-xl tracking-tight mb-5 text-foreground">
+          <div className="lg:col-span-3">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 font-display font-bold text-xl tracking-tight mb-5 text-foreground"
+            >
               <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-border/60 p-1.5 shadow-sm shrink-0">
-                <img 
-                  src="/assets/tg-logo.png" 
-                  alt="Time Global Tech Logo" 
+                <img
+                  src="/assets/tg-logo.png"
+                  alt="Time Global Tech Logo"
                   width="28"
                   height="28"
                   className="w-6 h-6 object-contain"
@@ -71,12 +82,15 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-bold text-foreground text-sm uppercase tracking-widest mb-5">Navigation</h4>
             <ul className="flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="font-mono text-sm text-muted-foreground hover:text-primary transition-colors duration-200 cursor-pointer">
+                  <Link
+                    href={link.href}
+                    className="font-mono text-sm text-muted-foreground hover:text-primary transition-colors duration-200 cursor-pointer"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -85,7 +99,7 @@ export default function Footer() {
           </div>
 
           {/* Services */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-bold text-foreground text-sm uppercase tracking-widest mb-5">Services</h4>
             <ul className="flex flex-col gap-3">
               {SERVICES_LINKS.map((svc) => (
@@ -101,8 +115,13 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Static Globe (exact reference look, no spinning, no country labels) */}
+          <div className="lg:col-span-2 flex items-center justify-center">
+            <FooterGlobeMap />
+          </div>
+
           {/* Contact */}
-          <div>
+          <div className="lg:col-span-3">
             <h4 className="font-bold text-foreground text-sm uppercase tracking-widest mb-5">Contact</h4>
             <ul className="flex flex-col gap-4">
               <li>
@@ -129,20 +148,22 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5 text-sm text-muted-foreground">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-                <span>Bungalow Office #1/2-L, Block 6, PECHS Society<br />Shahrah-e-Faisal, PECHS, Karachi, 75350</span>
+                <span>
+                  Bungalow Office #1/2-L, Block 6, PECHS Society
+                  <br />
+                  Shahrah-e-Faisal, PECHS, Karachi, 75350
+                </span>
               </li>
             </ul>
-
-            
           </div>
         </div>
       </div>
 
       {/* Social links row */}
-      <div className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-center gap-8">
-          <span className="text-muted-foreground text-sm font-medium">Follow us:</span>
-          <div className="flex flex-wrap items-center justify-center gap-8">
+      <div className="relative z-10 border-t border-foreground/15 dark:border-white/15 bg-secondary/55 backdrop-blur-[2px]">
+        <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
+          <span className="text-foreground text-sm font-semibold tracking-wide">Follow us:</span>
+          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-7">
             {SOCIAL.map(({ icon: Icon, label, href }) => (
               <a
                 key={label}
@@ -150,7 +171,7 @@ export default function Footer() {
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-all duration-300"
+                className="text-foreground/85 hover:text-primary transition-all duration-200 hover:-translate-y-0.5"
               >
                 <Icon size={20} />
               </a>
@@ -160,30 +181,30 @@ export default function Footer() {
       </div>
 
       {/* Bottom strip */}
-      <div className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-muted-foreground text-xs">
+      <div className="relative z-10 border-t border-foreground/15 dark:border-white/15 bg-background/95 backdrop-blur-sm">
+        <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p className="text-foreground/80 text-xs font-medium">
             © 2013 to {new Date().getFullYear()} Time Global — AI based Software Development Agency — Pakistan Registered —{" "}
             <a
               href="https://www.pseb.org.pk/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground/60 transition-colors"
+              className="text-foreground hover:text-primary underline-offset-2 hover:underline transition-colors"
             >
               PSEB
             </a>
           </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="text-xs text-muted-foreground hover:text-foreground/60 transition-colors cursor-pointer">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link href="/privacy-policy" className="text-xs font-medium text-foreground/80 hover:text-primary transition-colors cursor-pointer">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="text-xs text-muted-foreground hover:text-foreground/60 transition-colors cursor-pointer">
+            <Link href="/terms-and-conditions" className="text-xs font-medium text-foreground/80 hover:text-primary transition-colors cursor-pointer">
               Terms
             </Link>
-            <Link href="/cookie-policy" className="text-xs text-muted-foreground hover:text-foreground/60 transition-colors cursor-pointer">
+            <Link href="/cookie-policy" className="text-xs font-medium text-foreground/80 hover:text-primary transition-colors cursor-pointer">
               Cookie Policy
             </Link>
-            <Link href="/refund-policy" className="text-xs text-muted-foreground hover:text-foreground/60 transition-colors cursor-pointer">
+            <Link href="/refund-policy" className="text-xs font-medium text-foreground/80 hover:text-primary transition-colors cursor-pointer">
               Refund Policy
             </Link>
           </div>

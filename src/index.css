@@ -1,7 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -103,8 +99,9 @@
   --destructive-foreground: 0 0% 100%;
 
   --app-font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  --app-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --app-font-mono: 'Poppins', 'Inter', sans-serif;
   --app-font-display: 'Outfit', sans-serif;
+  --app-font-serif: 'Poppins', 'Plus Jakarta Sans', sans-serif;
 
   --radius: 0.5rem;
 }
@@ -169,8 +166,8 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
-  code {
-    @apply font-mono;
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 }
 
@@ -305,5 +302,120 @@ h3 span.italic,
 h4 span.italic {
   padding-right: 0.14em;
   margin-right: 0.12em;
+}
+
+/* ==========================================================================
+   Global Architectural Button System
+   - Crisp sharp edges (0px border-radius) across the entire website
+   - Smooth directional sheen sweep + subtle lift + tactile press
+   - Opt out with [data-keep-radius] for app-tile icons / circular controls
+   ========================================================================== */
+:is(
+  button:not([data-keep-radius]):not([role="switch"]):not([role="checkbox"]):not(.rounded-full[aria-label*="Close"]):not(.chat-fab),
+  a[class*="bg-primary"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-foreground"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-card"][class*="border"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-secondary"][class*="border"][class*="px-"]:not([data-keep-radius])
+) {
+  border-radius: 0 !important;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease,
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease !important;
+}
+
+:is(
+  button:not([data-keep-radius]):not([role="switch"]):not([role="checkbox"]):not(:disabled):not(.chat-fab),
+  a[class*="bg-primary"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-foreground"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-card"][class*="border"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-secondary"][class*="border"][class*="px-"]:not([data-keep-radius])
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:is(
+  button:not([data-keep-radius]):not([role="switch"]):not([role="checkbox"]):not(:disabled):not(.chat-fab),
+  a[class*="bg-primary"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-foreground"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-card"][class*="border"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-secondary"][class*="border"][class*="px-"]:not([data-keep-radius])
+):hover {
+  transform: translateY(-1.5px);
+}
+
+:is(
+  button:not([data-keep-radius]):not([role="switch"]):not([role="checkbox"]):not(:disabled):not(.chat-fab),
+  a[class*="bg-primary"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-foreground"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-card"][class*="border"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-secondary"][class*="border"][class*="px-"]:not([data-keep-radius])
+):hover::after {
+  transform: translateX(125%);
+}
+
+:is(
+  button:not([data-keep-radius]):not([role="switch"]):not([role="checkbox"]):not(:disabled):not(.chat-fab),
+  a[class*="bg-primary"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-foreground"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-card"][class*="border"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-secondary"][class*="border"][class*="px-"]:not([data-keep-radius])
+):active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Primary solid CTA elevation */
+:is(
+  button[class*="bg-primary"]:not([data-keep-radius]):not(:disabled),
+  a[class*="bg-primary"][class*="px-"]:not([data-keep-radius])
+):hover {
+  box-shadow: 0 10px 26px -10px hsl(var(--primary) / 0.55);
+}
+
+:is(
+  button[class*="bg-foreground"]:not([data-keep-radius]):not(:disabled),
+  a[class*="bg-foreground"][class*="px-"]:not([data-keep-radius])
+):hover {
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* Sharp edges on card-level CTA links/buttons (0px border-radius) */
+:is(
+  a[class*="inline-flex"][class*="px-"][class*="py-"]:not([data-keep-radius]),
+  a[class*="flex"][class*="items-center"][class*="justify-center"][class*="px-"]:not([data-keep-radius])
+) {
+  border-radius: 0 !important;
+}
+
+/* Crisp black border on white / light-background buttons in light theme */
+:root:not(.dark) :is(
+  button[class*="bg-white"]:not([data-keep-radius]):not(:disabled),
+  button[class*="bg-card"]:not([data-keep-radius]):not(:disabled),
+  button[class*="bg-background"]:not([data-keep-radius]):not(:disabled),
+  button[class*="bg-secondary"]:not([data-keep-radius]):not(:disabled),
+  button[class*="bg-transparent"][class*="border"]:not([data-keep-radius]):not(:disabled),
+  a[class*="bg-white"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-card"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-background"][class*="px-"]:not([data-keep-radius]),
+  a[class*="bg-secondary"][class*="border"][class*="px-"]:not([data-keep-radius])
+) {
+  border: 1.5px solid #0a0a0a !important;
 }
 

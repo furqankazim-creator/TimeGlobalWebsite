@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { useProjects, type CmsProject } from "@/lib/cms";
 import { useEffect, useRef, useState } from "react";
@@ -11,9 +11,9 @@ import TeamSnapshot from "@/components/TeamSnapshot";
 import Awards from "@/components/Awards";
 import FAQ from "@/components/FAQ";
 import CollaborateCTA from "@/components/CollaborateCTA";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import WorkDropsHero from "@/components/WorkDropsHero";
 import { ProjectCard, type ProjectCardProps } from "@/components/ProjectCard";
-import { Search, Filter, ArrowRight } from "lucide-react";
+import { Search, Filter, ArrowRight, Rocket, Users, Globe, CalendarCheck } from "lucide-react";
 
  
 // ─── Project image placeholders (swap for real imports once you have the files) ─
@@ -219,127 +219,112 @@ export default function WorkPage() {
 
         <main id="main-content" className="flex-1" ref={containerRef}>
 
-          {/* 1. HERO (Matches Services, Stories, Awards & About pages) */}
-          <section className="pt-24 pb-20 px-6 relative bg-secondary overflow-hidden">
-            <HeroBackdrop />
-            <div className="max-w-7xl mx-auto text-center relative z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-8 border border-primary/20"
-              >
-                {"<Our Work/>"}
-              </motion.div>
+          {/* 1. HERO (Drops-style 7-Card Stepped Interactive Showcase) */}
+          <WorkDropsHero />
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="text-5xl md:text-8xl font-bold mb-8 leading-[1.05] tracking-tight"
-              >
-                We Build Software <br />
-                <span className="text-primary italic">That Ships.</span>
-              </motion.h1>
+          {/* 2. STATS (Matches StoriesPage Elevated Architectural KPI Cards) */}
+          <section className="py-16 sm:py-20 border-y border-border/60 bg-secondary/40 relative overflow-hidden">
+            <div className="relative z-10 max-w-7xl mx-auto px-6">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                {[
+                  { value: "120", suffix: "+", label: "Projects Delivered", icon: <Rocket size={20} /> },
+                  { value: "98", suffix: "%", label: "Client Retention Rate", icon: <Users size={20} /> },
+                  { value: "16", suffix: "+", label: "Countries Served", icon: <Globe size={20} /> },
+                  { value: "13", suffix: "+", label: "Years in Business", icon: <CalendarCheck size={20} /> },
+                ].map((stat, i) => (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    className="group relative p-6 sm:p-8 bg-card border border-border hover:border-primary/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden"
+                  >
+                    {/* Animated emerald top bar sliding in on hover */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-primary via-emerald-400 to-teal-300 group-hover:w-full transition-all duration-500 ease-out"
+                    />
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light mb-10"
-              >
-                Real results from real engagements — 120+ projects delivered across finance, healthcare, retail, and logistics since 2013.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="flex flex-wrap items-center justify-center gap-4"
-              >
-                <a
-                  href="#selected-work"
-                  className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 inline-flex items-center gap-2"
-                >
-                  Explore Case Studies
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </motion.div>
-            </div>
-          </section>
-
-          {/* 2. STATS */}
-          <section className="border-y border-border/60 bg-gradient-to-r from-secondary/30 via-secondary/20 to-secondary/30 py-16 px-6 relative overflow-hidden">
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <div className="absolute top-1/2 left-0 w-[400px] h-[200px] bg-primary/5 rounded-full blur-[100px]" />
-              <div className="absolute top-1/2 right-0 w-[400px] h-[200px] bg-primary/5 rounded-full blur-[100px]" />
-            </div>
-            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
-              {STATS.map((s, i) => (
-                <motion.div
-                  key={s.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className="text-center group cursor-pointer"
-                >
-                  <div className="relative mb-4">
-                    <div className="absolute -inset-4 bg-primary/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-lg" />
-                    <div className="relative text-4xl md:text-5xl font-black text-foreground mb-1 group-hover:text-primary transition-colors duration-300">
-                      <AnimatedCounter value={s.value} />
+                    {/* Top Row: Icon Badge + Index Number */}
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-12 h-12 bg-primary/10 border border-primary/25 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:scale-105">
+                        {stat.icon}
+                      </div>
+                      <span className="font-mono text-xs font-bold text-muted-foreground/45 group-hover:text-primary/70 transition-colors">
+                        0{i + 1}
+                      </span>
                     </div>
-                  </div>
-                  <div className="text-sm text-muted-foreground font-medium tracking-widest uppercase group-hover:text-primary/80 transition-colors duration-300">
-                    {s.label}
-                  </div>
-                  <div className="mt-4 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
-                </motion.div>
-              ))}
+
+                    {/* Animated Counter Number */}
+                    <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground flex items-baseline">
+                      <AnimatedCounter value={stat.value} />
+                      <span className="text-primary">{stat.suffix}</span>
+                    </div>
+
+                    {/* Label */}
+                    <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-muted-foreground mt-2">
+                      {stat.label}
+                    </div>
+
+                    {/* Bottom Animated Progress Line */}
+                    <div className="mt-5 h-[2px] w-full bg-border/60 overflow-hidden">
+                      <motion.div
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ duration: 0.9, delay: 0.2 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        style={{ transformOrigin: "left" }}
+                        className="h-full w-full bg-gradient-to-r from-primary to-emerald-400"
+                      />
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </section>
 
         
 
-          {/* 4. SELECTED WORK (ProjectCard grid) */}
-          <section id="selected-work" className="scroll-mt-24 py-24 px-6 border-t border-border/40">
+          {/* 4. SELECTED WORK (Modern Animated Portfolio Showcase) */}
+          <section id="selected-work" className="scroll-mt-24 py-20 sm:py-28 px-6 border-t border-border/50 bg-background">
             <div className="max-w-7xl mx-auto">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border/60 bg-background/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground backdrop-blur-md mb-4">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    Our Work
+                  <div className="inline-flex w-fit items-center gap-2 border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-primary mb-4">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                    {"<Our Work/>"}
                   </div>
-                  <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
-                    Products we've built,
+                  <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] mb-3">
+                    Products we&apos;ve built,
                     <br />
-                    <span className="bg-gradient-to-r from-primary via-foreground to-primary bg-clip-text text-transparent">
-                      loved by millions.
-                    </span>
+                    <span className="text-primary italic">loved worldwide.</span>
                   </h2>
-                  <p className="text-muted-foreground max-w-xl text-sm leading-relaxed">
-                    A curated portfolio of case studies, applications, and architectures shipped for ambitious companies worldwide.
+                  <p className="font-sans text-muted-foreground max-w-xl text-sm sm:text-base leading-relaxed">
+                    A curated portfolio of case studies, platforms, and AI architectures shipped for ambitious teams globally.
                   </p>
                 </motion.div>
 
-                {/* Search Input */}
-                <div className="relative w-full md:w-72">
-                  <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                {/* Crisp Architectural Search Input */}
+                <div className="relative w-full md:w-80">
+                  <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by client or tech..."
-                    className="w-full h-10 pl-10 pr-4 rounded-xl bg-card border border-border text-xs focus:border-primary focus:outline-none shadow-sm"
+                    className="w-full h-11 pl-10 pr-16 rounded-none bg-card border border-border hover:border-foreground/40 text-sm focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-all"
                   />
                   {searchQuery && (
                     <button
+                      type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-muted-foreground hover:text-foreground"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-2 py-1 bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
                     >
                       Clear
                     </button>
@@ -347,61 +332,111 @@ export default function WorkPage() {
                 </div>
               </div>
 
-              {/* Category Filter Tabs */}
-              <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-border/40 overflow-x-auto no-scrollbar">
-                <div className="flex items-center gap-2 shrink-0">
-                  <Filter size={14} className="text-muted-foreground mr-1" />
+              {/* Liquid-Slide Category Filter Dock (layoutId + live project counts) */}
+              <div className="mb-10">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-border/60 mb-4">
+                  <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+                    <Filter size={13} className="text-primary" />
+                    <span>Filter by Discipline</span>
+                  </div>
+                  <motion.span
+                    key={`${selectedCategory}-${filteredProjects.length}`}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-xs font-mono text-muted-foreground"
+                  >
+                    <span className="text-foreground font-bold">{filteredProjects.length}</span>{" "}
+                    {filteredProjects.length === 1 ? "project" : "projects"}
+                    {selectedCategory !== "All" && (
+                      <span className="text-primary font-semibold"> in {selectedCategory}</span>
+                    )}
+                  </motion.span>
+                </div>
+
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1.5 px-1 bg-secondary/45 border border-border/75">
                   {categories.map((cat) => {
                     const isActive = selectedCategory.toLowerCase() === cat.toLowerCase();
+                    const count =
+                      cat === "All"
+                        ? shownProjects.length
+                        : shownProjects.filter(
+                            (p) =>
+                              (p.tags ?? []).some((t) => t.toLowerCase().includes(cat.toLowerCase())) ||
+                              (p.technologies ?? []).some((tech) => tech.toLowerCase().includes(cat.toLowerCase()))
+                          ).length;
                     return (
                       <button
                         key={cat}
+                        type="button"
+                        data-keep-radius="true"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                        className={`relative shrink-0 inline-flex items-center gap-2 px-4 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap select-none ${
                           isActive
-                            ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20 scale-105"
-                            : "bg-card border border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted"
+                            ? "text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        {cat}
+                        {isActive && (
+                          <motion.span
+                            layoutId="workActiveCategory"
+                            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                            className="absolute inset-0 bg-primary shadow-[0_6px_18px_-6px_hsl(var(--primary)/0.65)]"
+                          />
+                        )}
+                        <span className="relative z-10">{cat}</span>
+                        <span
+                          className={`relative z-10 text-[10px] font-mono px-1.5 py-0.5 leading-none transition-colors ${
+                            isActive
+                              ? "bg-black/15 text-primary-foreground font-bold"
+                              : "bg-background/80 text-muted-foreground border border-border/60"
+                          }`}
+                        >
+                          {count}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-
-                <span className="text-xs text-muted-foreground font-mono shrink-0 hidden sm:block">
-                  {filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"}
-                </span>
               </div>
 
-              {/* Projects Grid */}
+              {/* Projects Grid with AnimatePresence Cross-Fade */}
               {filteredProjects.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-border p-12 text-center bg-card/40 my-8">
-                  <p className="text-sm font-semibold mb-1">No projects found</p>
-                  <p className="text-xs text-muted-foreground mb-4">
-                    No projects match "{searchQuery}" under {selectedCategory}.
+                <div className="border border-dashed border-border p-14 text-center bg-card/40 my-8">
+                  <p className="font-display text-lg font-bold mb-1">No projects found</p>
+                  <p className="text-sm text-muted-foreground mb-5">
+                    No projects match &ldquo;{searchQuery}&rdquo; under {selectedCategory}.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setSelectedCategory("All");
                       setSearchQuery("");
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold"
+                    className="px-5 py-2.5 bg-primary text-primary-foreground text-xs font-semibold cursor-pointer"
                   >
                     Reset Filter
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:grid-flow-row-dense">
-                  {filteredProjects.map((p, i) => (
-                    <ProjectCard
-                      key={p.title}
-                      index={i}
-                      {...p}
-                      wide={isWideCard(i, filteredProjects.length)}
-                    />
-                  ))}
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${selectedCategory}-${searchQuery}`}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:grid-flow-row-dense"
+                  >
+                    {filteredProjects.map((p, i) => (
+                      <ProjectCard
+                        key={p.title}
+                        index={i}
+                        {...p}
+                        wide={isWideCard(i, filteredProjects.length)}
+                      />
+                    ))}
+                  </motion.div>
+                </AnimatePresence>
               )}
             </div>
           </section>

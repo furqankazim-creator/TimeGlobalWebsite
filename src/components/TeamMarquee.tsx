@@ -80,13 +80,13 @@ export default function TeamMarquee() {
       const totalWidth = marquee.scrollWidth / 2;
       const tween = gsap.to(marquee, {
         x: `-=${totalWidth}`,
-        duration: 80,
+        duration: Math.max(28, stories.length * 7),
         ease: "none",
         repeat: -1,
       });
 
-      const slow = () => gsap.to(tween, { timeScale: 0.2, duration: 0.5 });
-      const fast = () => gsap.to(tween, { timeScale: 1, duration: 0.5 });
+      const slow = () => gsap.to(tween, { timeScale: 0.12, duration: 0.45 });
+      const fast = () => gsap.to(tween, { timeScale: 1, duration: 0.45 });
       marquee.addEventListener("mouseenter", slow);
       marquee.addEventListener("mouseleave", fast);
 
@@ -102,53 +102,68 @@ export default function TeamMarquee() {
   }, [stories.length]);
 
   return (
-    <section className="py-32 bg-secondary border-y border-border/50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 mb-24">
+    <section className="py-16 sm:py-22 bg-secondary/50 dark:bg-secondary/35 border-y border-border overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
         <div className="text-center">
-          <h2 className="text-4xl md:text-6xl font-bold mb-6 text-foreground">Life at Time Global</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Hear directly from the people building the future of global technology.
+          <div className="inline-flex items-center px-4 py-1.5 bg-primary/10 text-primary font-mono text-sm font-bold mb-5 border border-primary/25">
+            {"<Culture & People/>"}
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 text-foreground tracking-tight">
+            Life at <span className="text-primary italic">Time Global</span>
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            Hear directly from the engineers and designers building products that ship worldwide.
           </p>
         </div>
       </div>
 
-      <div className="relative">
-        {/* Gradient overlays for smooth edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-secondary to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-secondary to-transparent z-10" />
+      <div className="relative py-2">
+        {/* Smooth edge fades */}
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-background/95 to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-background/95 to-transparent z-10" />
 
-        <div ref={marqueeRef} className="flex gap-8 whitespace-nowrap" style={{ width: "max-content" }}>
+        <div ref={marqueeRef} className="flex gap-5 whitespace-nowrap" style={{ width: "max-content" }}>
           {[...stories, ...stories].map((story, i) => (
-            <div
-              key={i}
-              className="inline-flex flex-col w-[450px] h-[440px] align-top whitespace-normal group p-10 rounded-3xl bg-card dark:bg-secondary border border-border/30 hover:border-primary/50 transition-all duration-500 relative shadow-2xl"
+            <article
+              key={`${story.author}-${i}`}
+              className="inline-flex flex-col w-[300px] sm:w-[340px] h-[238px] align-top whitespace-normal group p-6 bg-card border border-border hover:border-primary/60 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
             >
-              <div className="absolute top-10 right-10 text-primary/20 group-hover:text-primary/40 transition-colors">
-                <Quote size={80} />
+              {/* Top sliding emerald accent bar */}
+              <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+
+              <div className="flex items-center justify-between mb-3.5">
+                <Quote
+                  size={22}
+                  className="text-primary/40 group-hover:text-primary transition-colors"
+                />
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground/60">
+                  {String((i % stories.length) + 1).padStart(2, "0")}
+                </span>
               </div>
 
-              <div className="relative z-10 flex flex-col h-full">
-                <p className="text-xl text-foreground/70 leading-relaxed italic font-light line-clamp-7">
-                  "{story.quote}"
-                </p>
+              <p className="text-[13.5px] sm:text-sm text-foreground/80 leading-relaxed font-normal line-clamp-4 flex-1">
+                "{story.quote}"
+              </p>
 
-                <div className="mt-auto flex items-center gap-5 pt-8 border-t border-border">
-                  <img
-                    src={story.image}
-                    alt={story.author}
-                    width="64"
-                    height="64"
-                    className="w-16 h-16 rounded-2xl object-cover border border-border group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div>
-                    <h4 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                      {story.author}
-                    </h4>
-                    <p className="text-muted-foreground font-medium">{story.role}</p>
-                  </div>
+              <div className="mt-4 pt-4 border-t border-border/70 flex items-center gap-3.5">
+                <img
+                  src={story.image}
+                  alt={story.author}
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  className="w-11 h-11 object-cover border border-border shrink-0 group-hover:border-primary/50 transition-colors"
+                />
+                <div className="min-w-0">
+                  <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                    {story.author}
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                    {story.role}
+                  </p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

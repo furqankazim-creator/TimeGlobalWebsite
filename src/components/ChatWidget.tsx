@@ -390,85 +390,92 @@ export function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* ─── Permanent Launcher & Floating Greeting Pill ─────────────────────── */}
-      <div className="flex items-center gap-3 justify-end">
-        {!isOpen && (
-          <motion.button
-            type="button"
-            onClick={() => setIsOpen(true)}
-            initial={{ opacity: 0, x: 20, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 20, scale: 0.95 }}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-card/95 dark:bg-[#10101f]/95 border border-purple-500/30 dark:border-purple-400/25 shadow-xl backdrop-blur-xl text-left cursor-pointer hover:border-primary/60 hover:shadow-2xl transition-all group"
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <div>
-              <p className="text-xs font-bold text-foreground dark:text-white leading-none group-hover:text-primary transition-colors flex items-center gap-1">
-                Chat with Time Global AI
-              </p>
-              <p className="text-[10px] text-muted-foreground mt-0.5 font-mono">
-                Online now • Ask anything
-              </p>
-            </div>
-          </motion.button>
-        )}
+      {/* ─── Unified Animated Floating AI Launcher Dock ─────────────────────── */}
+      <div className="flex items-center justify-end">
+        <AnimatePresence mode="wait">
+          {!isOpen ? (
+            <motion.button
+              key="ai-dock"
+              type="button"
+              data-keep-radius="true"
+              onClick={() => setIsOpen(true)}
+              initial={{ opacity: 0, y: 16, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.92 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              aria-label="Open Time Global AI chat"
+              className="group relative flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded-full bg-card/95 dark:bg-[#0d0e1a]/95 backdrop-blur-xl border border-border/80 dark:border-white/15 shadow-[0_14px_38px_-10px_rgba(0,0,0,0.45)] hover:border-primary/60 dark:hover:border-emerald-400/50 transition-colors cursor-pointer"
+            >
+              {/* Ambient bottom glow behind the dock */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-0.5 rounded-full bg-gradient-to-r from-emerald-500/20 via-indigo-500/20 to-purple-500/25 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              />
 
-        <motion.button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.94 }}
-          className="relative group w-14 h-14 rounded-full flex items-center justify-center text-white shadow-xl focus:outline-hidden focus:ring-4 focus:ring-purple-500/30 cursor-pointer overflow-hidden shrink-0"
-          style={{
-            background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #2563eb 100%)",
-          }}
-          aria-label={isOpen ? "Close chat" : "Open chat"}
-        >
-          {/* Ambient glow effect behind launcher */}
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
+              {/* Text & live status */}
+              <div className="relative z-10 text-left hidden sm:block pr-1">
+                <p className="text-[13px] font-semibold tracking-tight text-foreground dark:text-white leading-none flex items-center gap-1.5 group-hover:text-primary transition-colors">
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>Ask Time Global AI</span>
+                </p>
+                <p className="text-[11px] text-muted-foreground mt-1 leading-none">
+                  Online · Instant reply
+                </p>
+              </div>
 
-          {/* Inner surface */}
-          <div className="relative w-full h-full rounded-full flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              {isOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X className="w-6 h-6 text-white" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="open"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="relative flex items-center justify-center"
-                >
-                  <MessageCircle className="w-6 h-6 text-white" />
-                  <Sparkles className="w-3 h-3 text-amber-300 absolute -top-1 -right-1 animate-spin [animation-duration:6s]" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+              {/* Circular animated gradient AI orb */}
+              <div className="relative z-10 w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+                {/* Rotating soft halo ring */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-[2px] rounded-full bg-[conic-gradient(from_0deg,#00c48c,#6366f1,#a855f7,#00c48c)] animate-spin [animation-duration:5s] opacity-85"
+                />
+                {/* Inner orb surface */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-[1.5px] rounded-full"
+                  style={{
+                    background: "linear-gradient(135deg, #10b981 0%, #4f46e5 55%, #7c3aed 100%)",
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-center">
+                  <MessageCircle className="w-5 h-5 text-white transition-transform duration-300 group-hover:scale-110" />
+                  <Sparkles className="w-2.5 h-2.5 text-amber-200 absolute -top-1 -right-1.5 transition-transform duration-500 group-hover:rotate-45" />
+                </div>
 
-          {/* Unread Ping Badge */}
-          {!isOpen && hasUnread && (
-            <span className="absolute top-1 right-1 flex h-3.5 w-3.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-black" />
-            </span>
+                {/* Cleanly inset unread indicator */}
+                {hasUnread && (
+                  <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3 z-20">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 ring-2 ring-card dark:ring-[#0d0e1a]" />
+                  </span>
+                )}
+              </div>
+            </motion.button>
+          ) : (
+            <motion.button
+              key="ai-close"
+              type="button"
+              data-keep-radius="true"
+              onClick={() => setIsOpen(false)}
+              initial={{ opacity: 0, rotate: -90, scale: 0.8 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, rotate: 90, scale: 0.8 }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              aria-label="Close chat"
+              className="relative w-12 h-12 rounded-full flex items-center justify-center text-white bg-[#141524] border border-white/20 shadow-xl hover:border-primary/60 cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </motion.button>
           )}
-        </motion.button>
+        </AnimatePresence>
       </div>
     </div>
   );

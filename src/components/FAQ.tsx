@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
+import { Plus, Minus, ArrowRight, HelpCircle } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 
 const FAQS = [
@@ -34,103 +35,132 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-br from-secondary/20 via-secondary/10 to-secondary/20 relative overflow-hidden">
+    <section className="py-20 sm:py-28 px-6 bg-secondary/25 border-t border-border/60 relative overflow-hidden">
       <JsonLd
         schema={{
           type: "FAQPage",
           items: FAQS.map((f) => ({ question: f.q, answer: f.a })),
         }}
       />
-      {/* Background decoration */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <motion.div
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-primary/8 rounded-full blur-[120px]"
-          animate={{ scale: [1, 1.1, 1], opacity: [0.08, 0.12, 0.08] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
 
-      <div className="max-w-3xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Sticky Column: Header + Quick Contact Card */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-4 lg:sticky lg:top-28"
         >
-          <p className="font-mono text-xs text-primary tracking-[0.2em] uppercase mb-4">Common Questions</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Frequently asked <span className="text-primary italic">questions</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/25 text-primary font-mono text-xs font-bold uppercase tracking-[0.18em] mb-5">
+            <HelpCircle size={13} />
+            <span>Common Questions</span>
+          </div>
+
+          <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-[1.06] mb-4 text-foreground">
+            Frequently asked{" "}
+            <span className="text-primary italic">questions</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Can't find the answer you're looking for? <Link href="/contact" className="text-primary hover:underline">Contact us</Link>
+
+          <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed mb-8">
+            Clear answers about timelines, delivery process, teams, and ongoing support.
           </p>
+
+          <div className="p-6 bg-card border border-border">
+            <p className="font-display text-base font-bold text-foreground mb-1.5">
+              Still have a question?
+            </p>
+            <p className="font-sans text-xs text-muted-foreground leading-relaxed mb-4">
+              Speak directly with an engineering lead — average response under 24 hours.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition"
+            >
+              <span>Ask Our Team</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
         </motion.div>
 
-        <div className="space-y-3">
-          {FAQS.map((faq, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-            >
-              <motion.button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                whileHover={{ x: 4 }}
-                className="w-full flex items-start justify-between gap-6 p-6 rounded-xl bg-gradient-to-r from-card to-card/50 border border-border hover:border-primary/40 transition-all text-left shadow-md hover:shadow-lg"
+        {/* Right Column: Clean Architectural Accordion */}
+        <div className="lg:col-span-8 divide-y divide-border border-y border-border bg-card">
+          {FAQS.map((faq, i) => {
+            const isOpen = openIndex === i;
+            return (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: i * 0.04 }}
+                className={`relative transition-colors ${
+                  isOpen ? "bg-primary/[0.03]" : "hover:bg-secondary/35"
+                }`}
               >
-                <h3 className="font-bold text-lg leading-snug pr-4">
-                  {faq.q}
-                </h3>
-                <motion.div
-                  animate={{ rotate: openIndex === i ? 180 : 0, y: openIndex === i ? 4 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="shrink-0 text-primary text-xl leading-none mt-1 flex items-center justify-center w-6 h-6"
+                {/* Left Emerald Active Indicator Bar */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-0 inset-y-0 w-[3px] bg-primary transition-transform duration-300 origin-top ${
+                    isOpen ? "scale-y-100" : "scale-y-0"
+                  }`}
+                />
+
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : i)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setOpenIndex(isOpen ? null : i);
+                    }
+                  }}
+                  className="w-full flex items-center justify-between gap-4 sm:gap-6 px-5 sm:px-7 py-5 sm:py-6 text-left cursor-pointer focus:outline-none select-none"
                 >
-                  ↓
-                </motion.div>
-              </motion.button>
+                  <div className="flex items-start sm:items-center gap-4 min-w-0">
+                    <span className="font-mono text-xs font-bold text-primary/70 shrink-0 mt-1 sm:mt-0">
+                      0{i + 1}
+                    </span>
+                    <h3
+                      className={`font-display text-base sm:text-lg font-bold leading-snug transition-colors ${
+                        isOpen ? "text-primary" : "text-foreground"
+                      }`}
+                    >
+                      {faq.q}
+                    </h3>
+                  </div>
 
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0, y: -10 }}
-                    animate={{ opacity: 1, height: "auto", y: 0 }}
-                    exit={{ opacity: 0, height: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
+                  <span
+                    className={`w-8 h-8 shrink-0 border flex items-center justify-center transition-all duration-300 ${
+                      isOpen
+                        ? "bg-primary border-primary text-primary-foreground"
+                        : "bg-secondary border-border text-foreground"
+                    }`}
                   >
-                    <div className="px-6 py-6 text-foreground leading-relaxed bg-primary/5 border-l-2 border-primary/50 ml-3 rounded-b-lg text-sm space-y-3">
-                      {faq.a}
+                    {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                  </span>
+                </div>
 
-                      {/* Helpful feedback */}
-                      <div className="pt-4 border-t border-primary/20 mt-4">
-                        <p className="text-xs text-muted-foreground mb-3">Was this helpful?</p>
-                        <div className="flex gap-2">
-                          <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="px-3 py-1 rounded text-xs bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-                          >
-                            👍 Yes
-                          </motion.button>
-                          <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="px-3 py-1 rounded text-xs bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-                          >
-                            👎 No
-                          </motion.button>
-                        </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-7 pb-6 pl-12 sm:pl-16 font-sans text-sm text-muted-foreground leading-relaxed max-w-2xl">
+                        {faq.a}
                       </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

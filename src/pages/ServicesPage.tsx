@@ -9,12 +9,16 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import Services from "@/components/Services";
+import ServicesAccordionShowcase from "@/components/ServicesAccordionShowcase";
+import DeliveryRoadmapWave from "@/components/DeliveryRoadmapWave";
+import TechStackShowcase from "@/components/TechStackShowcase";
+import ServicesIsometricHero from "@/components/ServicesIsometricHero";
 import BlogPreview from "@/components/BlogPreview";
 import CollaborateCTA from "@/components/CollaborateCTA";
 import {
   Code2, Smartphone, Cpu, Cloud, Rocket, Clock, ShieldCheck, Zap,
   ArrowRight, CheckCircle2, HeartHandshake, Compass, Layers, Check, MessageSquare,
-  Database, FlaskConical
+  Database, FlaskConical, Plus, Minus
 } from "lucide-react";
 import { 
   SiReact, SiNextdotjs, SiNodedotjs, SiPython, SiTypescript, 
@@ -242,6 +246,7 @@ export default function ServicesPage() {
     : DETAILED_SERVICES;
 
   const [selectedCategory, setSelectedCategory] = useState<TechCategory>("all");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { openModal } = useContactModal();
 
   const filteredTech = selectedCategory === "all"
@@ -258,294 +263,239 @@ export default function ServicesPage() {
       <div className="h-[72px] shrink-0" />
 
       <main id="main-content" className="flex-1">
-        {/* Hero Section */}
-        <section className="pt-24 pb-20 px-6 relative bg-secondary overflow-hidden">
-          <HeroBackdrop />
-
-          <div className="max-w-7xl mx-auto text-center relative z-10">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-8 border border-primary/20"
-            >
-              {"<Our Expertise/>"}
-            </motion.div>
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-5xl md:text-8xl font-bold mb-8 leading-[1.05] tracking-tight"
-            >
-              Excellent Work. <br />
-              <span className="text-primary italic">Zero Time Wasted.</span>
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light mb-10"
-            >
-              Time Global combines technical mastery with a core motive to save our clients' time, delivering scalable solutions that drive sustainable growth.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-wrap items-center justify-center gap-4"
-            >
-              <button
-                onClick={() => openModal()}
-                className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
-              >
-                Schedule Strategy Session
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <a
-                href="#services-breakdown"
-                className="px-8 py-3.5 rounded-xl bg-card border border-border text-foreground font-semibold text-base hover:bg-muted transition-all"
-              >
-                Explore Offerings
-              </a>
-            </motion.div>
-          </div>
-        </section>
+        {/* Hero Section — 2-Column with Animated Isometric Tech Ecosystem */}
+        <ServicesIsometricHero onSchedule={() => openModal()} />
 
         {/* Value Props */}
-        <section className="py-16 border-y border-border/50 bg-card/30">
-          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+        <section className="py-16 border-y border-border/60 bg-card/40 overflow-x-clip">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-5">
             {VALUE_PROPS.map((prop, i) => (
-              <div key={i} className="flex gap-4">
-                <div className="shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: i === 0 ? -42 : i === 2 ? 42 : 0, y: i === 1 ? 30 : 10 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative flex gap-4 p-6 bg-card border border-border hover:border-primary/50 hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                <div className="shrink-0 w-12 h-12 bg-primary/10 flex items-center justify-center border border-primary/25 group-hover:bg-primary/20 transition-colors">
                   {prop.icon}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2">{prop.title}</h3>
+                  <h3 className="text-lg font-bold mb-1.5 tracking-tight">{prop.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{prop.desc}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
 
-        {/* Detailed Services Pillars */}
-        <section id="services-breakdown" className="py-28 px-6 bg-background">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-20">
-              <div className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-4 border border-primary/20">
+        {/* Detailed Services Pillars — Restored Original 3-Column Grid */}
+        <section id="services-breakdown" className="py-24 sm:py-28 px-4 sm:px-6 lg:px-8 bg-background border-b border-border overflow-x-clip">
+          <div className="max-w-[1400px] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.55 }}
+              className="text-center max-w-3xl mx-auto mb-16"
+            >
+              <div className="inline-flex items-center px-4 py-1.5 bg-primary/10 text-primary font-mono text-sm font-bold mb-4 border border-primary/25">
                 {"<Core Capabilities/>"}
               </div>
-              <h2 className="text-4xl md:text-6xl font-bold mb-6">Engineered for Maximum Impact</h2>
-              <p className="text-lg text-muted-foreground">
+              <h2 className="text-4xl md:text-5xl font-bold mb-5 tracking-tight">
+                Engineered for Maximum Impact
+              </h2>
+              <p className="text-base sm:text-lg text-muted-foreground">
                 We combine deep technical craft with business intuition, delivering full-lifecycle systems built to scale seamlessly.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {activeServices.map((srv, idx) => (
-                <Link key={srv.title} href={`/services/${srv.slug}`} className="block h-full group">
-                  <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.6, delay: (idx % 3) * 0.12, ease: "easeOut" }}
-                    className={`h-full rounded-2xl p-8 bg-card border transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:-translate-y-1 flex flex-col justify-between cursor-pointer ${srv.gradient}`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="w-14 h-14 rounded-xl bg-background border border-border flex items-center justify-center shadow-sm">
-                          {srv.icon}
-                        </div>
-                        <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                          {srv.badge}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">{srv.title}</h3>
-                      <p className="text-muted-foreground text-base leading-relaxed mb-6">
-                        {srv.desc}
-                      </p>
-
-                      <div className="space-y-2.5 mb-8">
-                        {srv.features.map((feat, fIdx) => (
-                          <div key={fIdx} className="flex items-center gap-2.5 text-sm font-medium">
-                            <Check className="w-4 h-4 text-primary shrink-0" />
-                            <span>{feat}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-6 border-t border-border/60 flex items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-primary group-hover:underline flex items-center gap-1.5 shrink-0">
-                        Explore Service
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </span>
-                      <div className="text-right">
-                        <div className="text-sm font-bold text-foreground leading-none">{srv.metric.value}</div>
-                        <div className="text-[11px] text-muted-foreground mt-1">{srv.metric.label}</div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 4-Step Delivery Roadmap */}
-        <section className="py-24 px-6 bg-secondary/30 border-y border-border/50">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-block px-4 py-1.5 rounded-lg bg-primary/10 text-primary font-mono text-sm font-bold mb-4 border border-primary/20">
-                {"<How We Deliver/>"}
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-5">Predictable, High-Velocity Delivery</h2>
-              <p className="text-lg text-muted-foreground">
-                From napkin architecture to enterprise deployment in transparent, agile sprints.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {DELIVERY_STEPS.map((step, idx) => {
-                const Icon = step.icon;
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {activeServices.map((srv, idx) => {
+                const col = idx % 3;
+                const xDir = col === 0 ? -40 : col === 2 ? 40 : 0;
                 return (
-                  <div
-                    key={idx}
-                    className="p-6 rounded-2xl bg-card border border-border relative overflow-hidden flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-3xl font-mono font-black text-primary/40">
-                          {step.step}
-                        </span>
-                        <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-muted text-muted-foreground border border-border">
-                          {step.timeframe}
-                        </span>
+                  <Link key={srv.title} href={`/services/${srv.slug}`} className="block h-full group">
+                    <motion.div
+                      initial={{ opacity: 0, x: xDir, y: col === 1 ? 30 : 12 }}
+                      whileInView={{ opacity: 1, x: 0, y: 0 }}
+                      viewport={{ once: false, amount: 0.14 }}
+                      transition={{ duration: 0.55, delay: col * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      whileHover={{ y: -5 }}
+                      className={`h-full p-7 sm:p-8 bg-card border transition-colors duration-300 hover:border-primary/60 flex flex-col justify-between cursor-pointer relative overflow-hidden ${srv.gradient}`}
+                    >
+                      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                      <div>
+                        <div className="flex items-center justify-between mb-6">
+                          <div className="w-13 h-13 p-3 bg-background border border-border flex items-center justify-center">
+                            {srv.icon}
+                          </div>
+                          <span className="text-[11px] font-bold uppercase tracking-[0.14em] px-3 py-1 bg-primary/10 text-primary border border-primary/25">
+                            {srv.badge}
+                          </span>
+                        </div>
+
+                        <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors tracking-tight">
+                          {srv.title}
+                        </h3>
+                        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                          {srv.desc}
+                        </p>
+
+                        <div className="space-y-2.5 mb-8">
+                          {srv.features.map((feat, fIdx) => (
+                            <div key={fIdx} className="flex items-center gap-2.5 text-sm font-medium">
+                              <Check className="w-4 h-4 text-primary shrink-0" />
+                              <span>{feat}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
-                        <Icon className="w-5 h-5" />
+                      <div className="pt-5 border-t border-border/60 flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-primary flex items-center gap-1.5 shrink-0">
+                          Explore Service
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </span>
+                        <div className="text-right">
+                          <div className="text-sm font-bold text-foreground leading-none">{srv.metric.value}</div>
+                          <div className="text-[11px] text-muted-foreground mt-1">{srv.metric.label}</div>
+                        </div>
                       </div>
-
-                      <h4 className="text-xl font-bold mb-2">{step.title}</h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {step.desc}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-border/50 flex items-center gap-1.5 text-xs text-primary font-mono">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Milestone Verified
-                    </div>
-                  </div>
+                    </motion.div>
+                  </Link>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Tech Stack Summary Section with Category Tabs */}
-        <section className="py-28 px-6 bg-secondary/10 border-b border-border/50 tech-section overflow-hidden">
-          <div className="max-w-7xl mx-auto text-center mb-12">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6">Built with the Best</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-              Our mastery of modern tools allows us to build faster and deliver more robust solutions.
-            </p>
+        {/* Tech Stack Showcase with Liquid-Slide Tabs & Brand Hover Glow */}
+        <TechStackShowcase />
 
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto">
-              {[
-                { id: "all", label: "All Technologies" },
-                { id: "frontend", label: "Frontend" },
-                { id: "backend", label: "Backend & Data" },
-                { id: "cloud", label: "Cloud & DevOps" },
-                { id: "mobile", label: "Mobile" },
-                { id: "ai", label: "AI & ML" },
-              ].map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id as TechCategory)}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                    selectedCategory === cat.id
-                      ? "bg-primary text-primary-foreground font-semibold shadow-md"
-                      : "bg-card border border-border text-muted-foreground hover:text-foreground hover:bg-muted"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          
-          <AnimatePresence mode="wait">
-            <motion.div 
-              key={selectedCategory}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2 }}
-              className="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6"
-            >
-              {filteredTech.map((tech, i) => (
-                <div key={i} className="tech-icon flex flex-col items-center gap-3 group p-4 rounded-xl bg-card border border-border hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300">
-                  <div className="w-14 h-14 rounded-xl bg-background flex items-center justify-center">
-                    <tech.icon size={32} color={tech.color} className="opacity-80 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <span className="text-xs font-mono font-medium text-muted-foreground group-hover:text-primary transition-colors">{tech.label}</span>
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </section>
+        {/* What We Offer Accordion + Roadmap placed right before <consulting insights> */}
+        <ServicesAccordionShowcase
+          services={activeServices.map((s) => ({
+            slug: s.slug,
+            title: s.title,
+            desc: s.desc,
+            badge: s.badge,
+            features: s.features,
+            metric: s.metric,
+          }))}
+        />
+        <DeliveryRoadmapWave />
 
-        {/* Existing Interactive Services Module */}
+        {/* Existing Interactive Services Module (<consulting insights>) */}
         <Services />
 
         {/* Success Metrics / Impact */}
-        <section className="py-32 px-6 relative">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <div>
-              <h2 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">Your Partner in <br /><span className="text-primary italic">Continuous Growth.</span></h2>
-              <div className="space-y-8">
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <CheckCircle2 className="w-6 h-6" />
+        <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+          <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="inline-flex items-center px-4 py-1.5 bg-primary/10 text-primary font-mono text-sm font-bold mb-5 border border-primary/25">
+                {"<Partnership/>"}
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight tracking-tight">
+                Your Partner in <br /><span className="text-primary italic">Continuous Growth.</span>
+              </h2>
+              <div className="space-y-5">
+                <div className="group flex gap-4 p-5 bg-card border border-border hover:border-primary/50 transition-colors">
+                  <div className="shrink-0 w-11 h-11 bg-primary/10 border border-primary/25 flex items-center justify-center text-primary">
+                    <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold mb-2">98% Client Satisfaction</h4>
-                    <p className="text-muted-foreground">Long-term partnerships built on trust and consistent delivery of excellent work.</p>
+                    <h4 className="text-lg font-bold mb-1">98% Client Satisfaction</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">Long-term partnerships built on trust and consistent delivery of excellent work.</p>
                   </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
-                    <HeartHandshake className="w-6 h-6" />
+                <div className="group flex gap-4 p-5 bg-card border border-border hover:border-primary/50 transition-colors">
+                  <div className="shrink-0 w-11 h-11 bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-500">
+                    <HeartHandshake className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold mb-2">Strategic Tech Alignment</h4>
-                    <p className="text-muted-foreground">We don't just build; we consult to ensure your tech stack saves time and scales with your business.</p>
+                    <h4 className="text-lg font-bold mb-1">Strategic Tech Alignment</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">We don't just build; we consult to ensure your tech stack saves time and scales with your business.</p>
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
             
-            <div className="bg-card border border-border p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 relative">
-              <div className="absolute -top-6 -right-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl" />
-              <h3 className="text-2xl font-bold mb-8">Service Delivery FAQ</h3>
-              <div className="space-y-8">
-                {FAQS.map((faq, i) => (
-                  <div key={i} className="space-y-3">
-                    <h5 className="font-bold text-primary flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      {faq.q}
-                    </h5>
-                    <p className="text-muted-foreground text-sm leading-relaxed pl-3.5 border-l border-border/50">
-                      {faq.a}
-                    </p>
-                  </div>
-                ))}
+            <motion.div
+              initial={{ opacity: 0, x: 48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-card border border-border p-7 sm:p-9 relative overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/60">
+                <h3 className="text-2xl font-bold tracking-tight">Service Delivery FAQ</h3>
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                  0{FAQS.length} Answers
+                </span>
               </div>
-            </div>
+              <div className="divide-y divide-border/70">
+                {FAQS.map((faq, i) => {
+                  const isOpen = openFaq === i;
+                  return (
+                    <div key={faq.q} className="py-4 first:pt-0 last:pb-0">
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setOpenFaq(isOpen ? null : i)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setOpenFaq(isOpen ? null : i);
+                          }
+                        }}
+                        className="flex items-center justify-between gap-4 cursor-pointer group py-1"
+                      >
+                        <h5
+                          className={`font-bold text-sm sm:text-base transition-colors ${
+                            isOpen ? "text-primary" : "text-foreground group-hover:text-primary"
+                          }`}
+                        >
+                          {faq.q}
+                        </h5>
+                        <span
+                          className={`w-7 h-7 shrink-0 border flex items-center justify-center transition-colors ${
+                            isOpen
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-secondary/60 text-muted-foreground group-hover:border-primary/50 group-hover:text-primary"
+                          }`}
+                        >
+                          {isOpen ? <Minus size={14} /> : <Plus size={14} />}
+                        </span>
+                      </div>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <p className="text-muted-foreground text-sm leading-relaxed pt-3 pr-8">
+                              {faq.a}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
           </div>
         </section>
 
