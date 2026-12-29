@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import {
   SiReact, SiNextdotjs, SiNodedotjs, SiPhp, SiLaravel,
   SiDjango, SiPython, SiTypescript, SiJavascript, SiGo,
@@ -99,28 +99,39 @@ export const COUNTRIES = [
   { flag: "qa", name: "Qatar",          revenue: "$18K",  growth: "+24%" },
 ];
 
-// ─── Pure CSS keyframes injected once ───────────────────────────────────────
+// ─── Pure CSS keyframes injected once (cross-browser Mac Safari + Windows 60fps) ───
 const GLOBAL_STYLES = `
+  @-webkit-keyframes orbit-cw  { from { -webkit-transform: rotate(0deg);   transform: rotate(0deg);   } to { -webkit-transform: rotate(360deg);  transform: rotate(360deg);  } }
+  @-webkit-keyframes orbit-ccw { from { -webkit-transform: rotate(0deg);   transform: rotate(0deg);   } to { -webkit-transform: rotate(-360deg); transform: rotate(-360deg); } }
   @keyframes orbit-cw  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
   @keyframes orbit-ccw { from { transform: rotate(0deg);   } to { transform: rotate(-360deg); } }
 
   .orbit-ring {
     position: absolute;
-    left: 50%;
-    top: 50%;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
     transform-origin: center center;
+    -webkit-transform-origin: center center;
+    will-change: transform;
+    -webkit-animation: orbit-cw var(--spd) linear infinite;
     animation: orbit-cw var(--spd) linear infinite;
   }
 
   .orbit-item {
     position: absolute;
+    pointer-events: auto;
     transform-origin: center center;
+    -webkit-transform-origin: center center;
+    will-change: transform;
+    -webkit-animation: orbit-ccw var(--spd) linear infinite;
     animation: orbit-ccw var(--spd) linear infinite;
   }
 
-  /* pause on hover of any child — keeps icons upright and readable */
-  .orbit-ring:hover,
-  .orbit-ring:hover .orbit-item {
+  /* Pause ONLY when hovering an actual icon/flag (not the whole ring's empty box) */
+  .orbit-ring:has(.orbit-item:hover),
+  .orbit-ring:has(.orbit-item:hover) .orbit-item {
+    -webkit-animation-play-state: paused;
     animation-play-state: paused;
   }
 `;
@@ -144,8 +155,6 @@ function TechOrbitRing({
         {
           width: size,
           height: size,
-          marginLeft: -radius,
-          marginTop: -radius,
           "--spd": `${speed}s`,
           zIndex: 20,
         } as React.CSSProperties
@@ -208,8 +217,6 @@ function CountryOrbitRing({
         {
           width: size,
           height: size,
-          marginLeft: -radius,
-          marginTop: -radius,
           "--spd": `${speed}s`,
           zIndex: 20,
         } as React.CSSProperties
@@ -378,6 +385,31 @@ export default function TechStack() {
   const middleIcons = useMemo(() => TECH_ICONS.filter(e => e.ring === "middle"), []);
   const outerIcons  = useMemo(() => TECH_ICONS.filter(e => e.ring === "outer"),  []);
 
+  // Dynamic ResizeObserver auto-scale so the orbit fits perfectly on every
+  // Windows DPI (100%/125%/150%), Mac Retina, tablet, and phone screen.
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [orbitScale, setOrbitScale] = useState(1);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      const next = Math.min(1, Math.max(0.26, (w - 24) / 1140));
+      setOrbitScale(next);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const scaledHeight = Math.round(1140 * orbitScale);
+
   return (
     <section
       className="overflow-hidden relative flex flex-col items-center bg-secondary/40 dark:bg-[#0A0A14] py-16 sm:py-20 md:py-24 transition-colors duration-300"
@@ -433,10 +465,20 @@ export default function TechStack() {
           </motion.p>
         </div>
 
-        {/* Orbit responsive scaling viewport — generous vertical space so top and bottom orbits are never cut off */}
-        <div className="relative w-full flex items-center justify-center overflow-hidden h-[360px] min-[390px]:h-[400px] min-[480px]:h-[480px] sm:h-[640px] md:h-[780px] lg:h-[970px] xl:h-[1190px] 2xl:h-[1210px]">
-          {/* Inner 1160px orbit system, smoothly scaled for mobile/tablet screens */}
-          <div className="relative flex items-center justify-center w-[1160px] h-[1160px] shrink-0 scale-[0.29] min-[390px]:scale-[0.32] min-[480px]:scale-[0.39] sm:scale-[0.52] md:scale-[0.64] lg:scale-[0.80] xl:scale-[0.98] 2xl:scale-100 origin-center transition-transform duration-300">
+        {/* Orbit responsive auto-scaling viewport — zero clipping on any Mac or Windows screen */}
+        <div
+          ref={wrapRef}
+          className="relative w-full flex items-center justify-center overflow-hidden"
+          style={{ height: scaledHeight }}
+        >
+          {/* Inner 1140px orbit system, smoothly scaled by ResizeObserver */}
+          <div
+            className="relative flex items-center justify-center w-[1140px] h-[1140px] shrink-0 origin-center"
+            style={{
+              transform: `scale(${orbitScale}) translateZ(0)`,
+              WebkitTransform: `scale(${orbitScale}) translateZ(0)`,
+            }}
+          >
 
             {/* Clearly visible static decorative ring guides with themed glowing paths */}
             {GUIDE_RINGS.map((ring) => (

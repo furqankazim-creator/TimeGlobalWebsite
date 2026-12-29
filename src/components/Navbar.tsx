@@ -86,20 +86,20 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop — industry pills */}
-        <div className="hidden lg:flex items-center gap-2.5">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <Link
             href="/services#services-breakdown"
-            className="h-8 px-3.5 inline-flex items-center justify-center rounded-lg bg-primary/10 hover:bg-primary/20 text-primary font-display text-xs font-semibold tracking-wide border border-primary/20 hover:border-primary/40 transition-all cursor-pointer shadow-sm hover:scale-[1.03] active:scale-[0.98]"
+            className="h-8 px-3.5 inline-flex items-center justify-center whitespace-nowrap shrink-0 bg-primary/10 hover:bg-primary/20 text-primary font-display text-xs font-semibold tracking-wide border border-primary/25 hover:border-primary/50 transition-colors cursor-pointer"
             title="Explore Web & Software Development Services"
           >
-            Web & Software
+            Web &amp; Software
           </Link>
           <Link
             href="/services#services-breakdown"
-            className="h-8 px-3.5 inline-flex items-center justify-center rounded-lg bg-primary/10 hover:bg-primary/20 text-primary font-display text-xs font-semibold tracking-wide border border-primary/20 hover:border-primary/40 transition-all cursor-pointer shadow-sm hover:scale-[1.03] active:scale-[0.98]"
+            className="h-8 px-3.5 inline-flex items-center justify-center whitespace-nowrap shrink-0 bg-primary/10 hover:bg-primary/20 text-primary font-display text-xs font-semibold tracking-wide border border-primary/25 hover:border-primary/50 transition-colors cursor-pointer"
             title="Explore AI & Automation Solutions"
           >
-            AI & Automation
+            AI &amp; Automation
           </Link>
         </div>
 
@@ -195,16 +195,19 @@ export default function Navbar() {
         </div>
 
         {/* Desktop — theme toggle + CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          <button
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div
+            role="button"
+            tabIndex={0}
             onClick={toggleTheme}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTheme(); } }}
             data-testid="button-theme-toggle"
-            className="w-11 h-11 rounded-xl border border-border/80 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/80 hover:border-primary/40 transition-all shadow-sm active:scale-95"
+            className="w-10 h-10 shrink-0 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-secondary/60 transition-colors cursor-pointer"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-          <CtaButton onClick={openModal} data-testid="button-lets-talk-nav" size="md">
+          </div>
+          <CtaButton onClick={openModal} data-testid="button-lets-talk-nav" size="md" className="whitespace-nowrap shrink-0">
             Get Free Proposal
           </CtaButton>
         </div> 
