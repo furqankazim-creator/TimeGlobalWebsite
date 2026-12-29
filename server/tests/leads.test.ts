@@ -45,8 +45,8 @@ describe("public lead submission", () => {
     await vi.waitFor(() => {
       expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({
         to: payload.email,
-        subject: "Thank you for contacting Time Global",
-        text: expect.stringContaining("We have received your inquiry"),
+        subject: "Thank you for contacting Time Global Tech — We received your inquiry",
+        text: expect.stringContaining("We have received your project inquiry"),
       }));
     });
 
