@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { usePageMeta } from "@/lib/usePageMeta";
+import { JsonLd } from "@/components/JsonLd";
 import { useContactModal } from "@/hooks/use-contact-modal";
 import { useServices } from "@/lib/cms";
 import { SERVICE_PAGES } from "@/data/servicePages";
@@ -84,17 +85,21 @@ const TECH_LIST: TechItem[] = [
 
 const FAQS = [
   {
-    q: "How does Time Global save my time?",
-    a: "We implement automated CI/CD pipelines, reusable component libraries, and AI-assisted workflows that cut repetitive development work and accelerate delivery.",
+    q: "How does Time Global Tech save time and cost on software development?",
+    a: "We implement automated CI/CD pipelines, reusable component libraries, and AI-assisted engineering workflows that cut repetitive development work and accelerate delivery — with most MVPs shipping in 4–8 weeks.",
   },
   {
-    q: "Do you offer post-launch support?",
-    a: "Absolutely. We provide dedicated maintenance teams to ensure your excellent work continues to perform perfectly as you scale."
+    q: "Do you offer post-launch support and ongoing maintenance after deployment?",
+    a: "Absolutely. Every engagement includes post-launch monitoring, performance tuning, security patching, and a dedicated support channel or retainer team as your platform scales.",
   },
   {
-    q: "Can you work with our existing internal team?",
-    a: "Yes, our engineers are trained to integrate seamlessly into your existing workflows, providing technical seniority where it's needed most."
-  }
+    q: "Can your engineers work directly with our existing internal development team?",
+    a: "Yes. Our senior engineers integrate seamlessly into your existing Jira, Slack, Git, and sprint workflows, providing full-stack, cloud, mobile, or AI expertise where it is needed most.",
+  },
+  {
+    q: "Can you integrate AI automation or LLM agents into our existing ERP or CRM?",
+    a: "Yes. We build custom AI workflows, chatbots, document intelligence pipelines, and autonomous agents that connect securely to existing ERP, CRM, database, and API systems without disrupting live operations.",
+  },
 ];
 
 const DETAILED_SERVICES = [
@@ -259,6 +264,12 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <JsonLd
+        schema={{
+          type: "FAQPage",
+          items: FAQS.map((f) => ({ question: f.q, answer: f.a })),
+        }}
+      />
       <Navbar />
       <div className="h-[72px] shrink-0" />
 

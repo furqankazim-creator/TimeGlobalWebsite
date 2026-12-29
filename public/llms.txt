@@ -1,0 +1,48 @@
+# Time Global Tech
+
+> Time Global Tech (founded 2013, headquartered in Karachi, Pakistan) is an AI and custom software engineering company serving startups and enterprises across 16+ countries. We have delivered 120+ projects with a 98% client retention rate.
+
+## Core Facts
+- **Founded:** 2013
+- **Headquarters:** Bungalow Office #1/2-L, Block 6, PECHS Society, Shahrah-e-Faisal, Karachi 75350, Pakistan
+- **Global Reach:** 16+ countries across North America, Europe, the Middle East, and Asia
+- **Projects Delivered:** 120+
+- **Client Retention:** 98%
+- **Typical Delivery Timeline:** 4–12 weeks (2–3 day discovery, weekly staging demos, agile sprints)
+- **Email:** info@timeglobaltech.com
+- **Phone / WhatsApp:** +92 314 8455430
+- **Website:** https://timeglobaltech.com
+
+## Services
+- [Custom Software Development](https://timeglobaltech.com/services/custom-software-development): Enterprise architecture, legacy modernization, API integrations, and full-stack platforms.
+- [Web Application Development](https://timeglobaltech.com/services/web-development): Scalable React, Next.js, Node.js, and cloud-native web apps and portals.
+- [Mobile App Development](https://timeglobaltech.com/services/mobile-app-development): Native iOS/Android (Swift, Kotlin) and cross-platform (Flutter, React Native) apps.
+- [AI & Automation Solutions](https://timeglobaltech.com/services/ai-solutions): LLM integrations, AI agents, predictive analytics, computer vision, and workflow automation.
+- [ERP & Enterprise Platforms](https://timeglobaltech.com/services/erp-and-enterprise-platforms): Custom ERP, CRM, HRM, cloud migrations, Kubernetes, and DevOps CI/CD pipelines.
+- [IT Consulting & QA](https://timeglobaltech.com/services/it-consulting): Technical audits, architecture reviews, automated testing, and digital transformation strategy.
+
+## Selected Case Studies
+- [Orgpyur Technologies Inc.](https://timeglobaltech.com/work): MVP governance, sprint tracking, board reporting, and operational audit platform.
+- [Toyota Indus Motors — ToyotaSure](https://timeglobaltech.com/work): Nationwide 203-point certified used-car inspection and dealership inventory portal.
+- [Ontario Tennis Association](https://timeglobaltech.com/work): Unified portal for 250+ affiliated clubs and 15,000+ players (75% reduction in manual processing).
+- [Quick Time Taxi (QTT Canada)](https://timeglobaltech.com/work): Automated fleet dispatch system (<120ms latency, 34.8% route efficiency gain).
+
+## Key Pages
+- [Home](https://timeglobaltech.com/)
+- [About Us](https://timeglobaltech.com/about)
+- [Our Work & Case Studies](https://timeglobaltech.com/work)
+- [Services](https://timeglobaltech.com/services)
+- [Stories](https://timeglobaltech.com/stories)
+- [Awards & Recognition](https://timeglobaltech.com/awards)
+- [Blog & Engineering Insights](https://timeglobaltech.com/blog)
+- [Contact Us](https://timeglobaltech.com/contact)
+- [Sitemap](https://timeglobaltech.com/sitemap.xml)
+
+## Verified Profiles & Reviews
+- Clutch: https://clutch.co/profile/time-global-tech
+- GoodFirms: https://www.goodfirms.co/company/time-global-tech
+- Trustpilot: https://www.trustpilot.com/review/timeglobaltech.com
+- Techreviewer: https://techreviewer.co/companies/time-global-tech
+- Instagram: https://www.instagram.com/timeglobal_tech/
+- TikTok: https://www.tiktok.com/@time.global.tech
+- Pinterest: https://www.pinterest.com/timeglobaltech/

@@ -354,120 +354,146 @@ export default function AwardsPage() {
         </section>
 
         {/* ---------------------------- ABOUT ----------------------------- */}
-        <section id="recognition" className="max-w-7xl mx-auto px-6 py-20 sm:py-28 space-y-16 sm:space-y-24">
-          <div className="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
-<img
-  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80"
-  alt="Server room"
-  loading="lazy"
-  decoding="async"
-  className="rounded-2xl aspect-[16/10] shadow-2xl object-cover w-full"
-/>
-            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-              Since <span className="text-foreground font-semibold">2013</span>, Time Global Tech has been helping
-              startups and enterprises ship reliable software to clients in 16+ countries. Recognition
-              from independent research directories reflects 120+ delivered projects and a 98% client retention rate.
-            </p>
+        <section id="recognition" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16 sm:space-y-24 overflow-x-clip">
+          {/* Quick Trust KPI Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-border bg-card divide-x divide-y lg:divide-y-0 divide-border">
+            {[
+              { value: "13+", label: "Years Delivering" },
+              { value: "120+", label: "Projects Shipped" },
+              { value: "98%", label: "Client Retention" },
+              { value: "4.9 / 5", label: "Avg. Directory Rating" },
+            ].map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                className="group relative p-7 text-center hover:bg-secondary/40 transition-colors"
+              >
+                <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                <div className="text-3xl sm:text-4xl font-black text-primary tracking-tight">{stat.value}</div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mt-1.5">{stat.label}</div>
+              </motion.div>
+            ))}
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
-            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed md:order-1 order-2">
-              Software product development, enterprise automation, cloud consulting, mobile app development, web design,
-              BI and Big Data, AI and Computer Vision are areas where our rich expertise has been recognized.
-            </p>
-<img
-  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80"
-  alt="Team collaboration"
-  loading="lazy"
-  decoding="async"
-  className="rounded-2xl aspect-[4/3] shadow-xl object-cover w-full md:order-2 order-1"
-/>
-          </div>
-        </section>
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative border border-border bg-card overflow-hidden"
+            >
+              <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary z-10 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80"
+                alt="Enterprise infrastructure"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] object-cover w-full group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <span className="absolute top-3 left-3 px-2.5 py-1 bg-background/90 border border-border text-[10px] font-bold uppercase tracking-[0.16em] text-foreground">
+                Verified Since 2013
+              </span>
+            </motion.div>
 
-        {/* --------------------- CUSTOMER SATISFACTION -------------------- */}
-        <section className="bg-secondary/[0.03] dark:bg-white/[0.02] border-y border-border/40">
-          <div className="max-w-7xl mx-auto px-6 py-20 sm:py-28">
-            <div className="flex flex-col md:flex-row items-center gap-12 sm:gap-16">
-              <CsiBadge />
-              <div className="flex-1 text-center md:text-left">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-5">Customer Satisfaction</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                  We utilize the <span className="text-foreground font-semibold">Customer Satisfaction Index (CSI)</span> —
-                  a key performance metric. We conduct a quarterly feedback survey to remain aligned with your business
-                  goals.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------ CERTIFICATIONS ------------------------ */}
-        <section className="max-w-7xl mx-auto px-6 py-20 sm:py-28">
-          <SectionHeading eyebrow="<Compliance & Standards/>" title="Registrations & Engineering Standards" />
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
-            {/* PSEB & Security card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm hover:border-primary/40 transition-colors">
-              <div className="flex flex-wrap gap-3 mb-6">
-                {SECURITY_STANDARDS.map((std) => (
-                  <div
-                    key={std.code}
-                    className="w-[88px] h-[88px] rounded-2xl border border-primary/30 bg-primary/5 flex flex-col items-center justify-center text-center shadow-sm px-1"
-                  >
-                    <ShieldCheck size={18} className="text-primary mb-1" />
-                    <span className="text-xs font-bold text-foreground leading-tight">{std.code}</span>
-                    <span className="text-[10px] text-muted-foreground leading-tight">{std.sub}</span>
-                  </div>
-                ))}
-              </div>
-              <h3 className="font-bold text-xl mb-3">PSEB Registered &amp; Security-First Delivery</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Registered with the Pakistan Software Export Board (PSEB). Every engagement follows strict NDA &amp; IP
-                ownership agreements, AES-256 data encryption, and OWASP application security practices.
+            <motion.div
+              initial={{ opacity: 0, x: 48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary block mb-3">
+                01 / Proven Delivery
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+                Built for Enterprise Trust
+              </h2>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                Since <span className="text-foreground font-semibold">2013</span>, Time Global Tech has been helping
+                startups and enterprises ship reliable software to clients in 16+ countries. Recognition
+                from independent research directories reflects 120+ delivered projects and a 98% client retention rate.
               </p>
-            </div>
+            </motion.div>
+          </div>
 
-            {/* Delivery SLA card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm hover:border-primary/40 transition-colors">
-              <div className="w-28 h-28 rounded-2xl border border-primary/30 bg-primary/10 flex flex-col items-center justify-center text-center mb-6">
-                <Trophy size={26} className="text-primary mb-1" />
-                <span className="font-black text-xl text-primary">120+</span>
-                <span className="text-[10px] font-mono text-muted-foreground">SHIPPED</span>
-              </div>
-              <h3 className="font-bold text-xl mb-3">Verified Track Record Since 2013</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                13+ years of continuous software engineering across fintech, automotive, healthcare, real estate, and
-                enterprise ERP — with weekly staging demos and 98% client retention.
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="md:order-1 order-2"
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary block mb-3">
+                02 / Full-Stack Craft
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+                Recognized Across Every Discipline
+              </h2>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                Software product development, enterprise automation, cloud consulting, mobile app development, web design,
+                BI and Big Data, AI and Computer Vision are areas where our rich expertise has been recognized.
               </p>
-            </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative border border-border bg-card overflow-hidden md:order-2 order-1"
+            >
+              <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary z-10 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80"
+                alt="Team collaboration"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] object-cover w-full group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </motion.div>
           </div>
         </section>
 
-        {/* ---------------------------- AWARDS ---------------------------- */}
-        <section className="bg-secondary/[0.03] dark:bg-white/[0.02] border-y border-border/40">
-          <div className="max-w-7xl mx-auto px-6 py-20 sm:py-28">
-            <SectionHeading eyebrow="<Awards/>" title="Directory Recognition & Badges" />
-            <div className="space-y-6">
-              {AWARDS.map((award) => (
-                <div
+        {/* ---------------------------- AWARDS BENTO GRID ---------------------------- */}
+        <section className="bg-secondary/35 dark:bg-white/[0.02] border-y border-border overflow-x-clip">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+            <SectionHeading eyebrow="<Awards/>" title="Directory Recognition & Verified Profiles" />
+            <div className="grid md:grid-cols-2 gap-6">
+              {AWARDS.map((award, idx) => (
+                <motion.div
                   key={award.name}
-                  className="grid lg:grid-cols-[1fr_22rem] gap-6 lg:gap-10 p-6 sm:p-8 rounded-2xl bg-card border border-border/50 shadow-sm hover:border-primary/30 transition-colors"
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -44 : 44 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.14 }}
+                  transition={{ duration: 0.55, delay: (idx % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -4 }}
+                  className="group relative flex flex-col justify-between p-7 sm:p-8 bg-card border border-border hover:border-primary/50 transition-all duration-300 overflow-hidden"
                 >
-                  {/* Badges */}
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-[3px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"
+                    style={{ backgroundColor: award.accent }}
+                  />
+
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-border/60">
                       <div className="flex items-center gap-3">
                         <span
                           className="w-3 h-3 rounded-full shrink-0"
                           style={{ backgroundColor: award.accent }}
                         />
-                        <h3 className="font-bold text-xl">{award.name}</h3>
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-secondary border border-border text-amber-400">
-                          ★ {award.rating} / 5.0
-                        </span>
+                        <h3 className="font-bold text-xl tracking-tight">{award.name}</h3>
                       </div>
+                      <span className="px-2.5 py-1 text-xs font-bold bg-secondary border border-border text-amber-500 dark:text-amber-400">
+                        ★ {award.rating} / 5.0
+                      </span>
                     </div>
-                    <div className="flex flex-wrap gap-3 pb-2">
+
+                    <div className="flex flex-wrap gap-3 mb-6">
                       {award.badges.map((b) => (
                         <AwardBadge
                           key={b.label + b.year}
@@ -478,38 +504,124 @@ export default function AwardsPage() {
                         />
                       ))}
                     </div>
+
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                      {award.desc}
+                    </p>
                   </div>
-                  {/* Description */}
-                  <div className="flex flex-col justify-center gap-4 lg:border-l border-border/50 lg:pl-10">
-                    <p className="text-muted-foreground leading-relaxed">{award.desc}</p>
+
+                  <div className="pt-4 border-t border-border/60 flex items-center justify-between gap-4">
                     <a
                       href={award.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-primary hover:underline w-fit"
+                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-primary hover:gap-3 transition-all"
                     >
-                      Verify on {award.name} <ArrowRight size={13} />
+                      <span>Verify on {award.name}</span>
+                      <ArrowRight size={14} />
                     </a>
+                    {award.name === "Clutch" && (
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                        Official Profile
+                      </span>
+                    )}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
+        {/* --------------------- CUSTOMER SATISFACTION -------------------- */}
+        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 overflow-x-clip">
+          <div className="p-8 sm:p-12 border border-border bg-card flex flex-col md:flex-row items-center gap-10 sm:gap-14 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
+            <CsiBadge />
+            <div className="flex-1 text-center md:text-left">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary block mb-2">
+                Quarterly Benchmark
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4 tracking-tight">Customer Satisfaction Index</h2>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
+                We utilize the <span className="text-foreground font-semibold">Customer Satisfaction Index (CSI)</span> —
+                a key performance metric. We conduct a quarterly feedback survey to remain aligned with your business
+                goals.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------ CERTIFICATIONS ------------------------ */}
+        <section className="bg-secondary/35 dark:bg-white/[0.02] border-y border-border overflow-x-clip">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+            <SectionHeading eyebrow="<Compliance & Standards/>" title="Registrations & Engineering Standards" />
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* PSEB & Security card */}
+              <motion.div
+                initial={{ opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.55 }}
+                className="group relative p-7 sm:p-9 bg-card border border-border hover:border-primary/50 transition-colors overflow-hidden"
+              >
+                <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                <div className="flex flex-wrap gap-2.5 mb-6">
+                  {SECURITY_STANDARDS.map((std) => (
+                    <div
+                      key={std.code}
+                      className="w-[88px] h-[84px] border border-primary/30 bg-primary/5 flex flex-col items-center justify-center text-center px-1"
+                    >
+                      <ShieldCheck size={17} className="text-primary mb-1" />
+                      <span className="text-xs font-bold text-foreground leading-tight">{std.code}</span>
+                      <span className="text-[10px] text-muted-foreground leading-tight">{std.sub}</span>
+                    </div>
+                  ))}
+                </div>
+                <h3 className="font-bold text-xl mb-3 tracking-tight">PSEB Registered &amp; Security-First Delivery</h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Registered with the Pakistan Software Export Board (PSEB). Every engagement follows strict NDA &amp; IP
+                  ownership agreements, AES-256 data encryption, and OWASP application security practices.
+                </p>
+              </motion.div>
+
+              {/* Delivery SLA card */}
+              <motion.div
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.55 }}
+                className="group relative p-7 sm:p-9 bg-card border border-border hover:border-primary/50 transition-colors overflow-hidden"
+              >
+                <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                <div className="w-28 h-24 border border-primary/30 bg-primary/10 flex flex-col items-center justify-center text-center mb-6">
+                  <Trophy size={24} className="text-primary mb-1" />
+                  <span className="font-black text-xl text-primary">120+</span>
+                  <span className="text-[10px] font-bold tracking-[0.14em] text-muted-foreground">SHIPPED</span>
+                </div>
+                <h3 className="font-bold text-xl mb-3 tracking-tight">Verified Track Record Since 2013</h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  13+ years of continuous software engineering across fintech, automotive, healthcare, real estate, and
+                  enterprise ERP — with weekly staging demos and 98% client retention.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
         {/* ------------------------ TESTIMONIALS -------------------------- */}
-        <section className="max-w-7xl mx-auto px-6 py-20 sm:py-28">
+        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
           <SectionHeading eyebrow="<Testimonials/>" title="What our clients say" />
-          <div className="rounded-2xl bg-card border border-border/50 shadow-lg p-8 sm:p-12 relative overflow-hidden">
+          <div className="bg-card border border-border p-8 sm:p-12 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary" />
             <motion.div
               key={slide}
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.35 }}
             >
-              <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-gray-700 shrink-0 flex items-center justify-center text-foreground font-bold text-xl">
-                  {active.name.split(" ").map((n) => n[0]).join("")}
+              <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center mb-6">
+                <div className="w-14 h-14 bg-primary/10 border border-primary/30 shrink-0 flex items-center justify-center text-primary font-bold text-lg">
+                  {active.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
                 </div>
                 <div className="flex-1">
                   <div className="font-bold text-lg">{active.name}</div>
@@ -517,44 +629,58 @@ export default function AwardsPage() {
                     {active.position}, {active.company}
                   </div>
                 </div>
-                <div className="px-4 py-2 rounded-lg border border-border bg-muted/40 text-sm font-semibold text-muted-foreground">
+                <div className="px-3.5 py-1.5 border border-border bg-secondary/50 text-xs font-semibold text-muted-foreground">
                   {active.company}
                 </div>
               </div>
 
               <div className="flex gap-1 mb-5">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={20} className="fill-yellow-400 text-yellow-400" />
+                  <Star key={i} size={18} className="fill-amber-400 text-amber-400" />
                 ))}
               </div>
 
-              <p className="text-xl sm:text-2xl font-light leading-relaxed mb-6">“{active.quote}”</p>
+              <p className="text-lg sm:text-2xl font-normal leading-relaxed mb-7 text-foreground/90">“{active.quote}”</p>
 
-              <a href="#" className="inline-flex items-center gap-1.5 text-primary font-semibold hover:gap-2.5 transition-all">
-                Read the case study <ArrowRight size={16} />
+              <a href="/work" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:gap-2.5 transition-all">
+                Explore Case Studies <ArrowRight size={15} />
               </a>
             </motion.div>
 
             {/* Controls */}
-            <div className="flex items-center justify-between mt-10 pt-6 border-t border-border/50">
-              <span className="font-mono text-muted-foreground text-sm">
-                {slide + 1} / {total}
-              </span>
-              <div className="flex gap-3">
-                <button
+            <div className="flex items-center justify-between mt-10 pt-6 border-t border-border/60">
+              <div className="flex items-center gap-4">
+                <span className="text-xs font-bold tracking-[0.16em] text-muted-foreground">
+                  0{slide + 1} / 0{total}
+                </span>
+                <div className="w-24 h-[2px] bg-border overflow-hidden">
+                  <div
+                    className="h-full bg-primary transition-all duration-300"
+                    style={{ width: `${((slide + 1) / total) * 100}%` }}
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={prev}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); prev(); } }}
                   aria-label="Previous testimonial"
-                  className="w-11 h-11 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
+                  className="w-10 h-10 border border-border bg-secondary/60 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors cursor-pointer"
                 >
-                  <ChevronLeft size={20} />
-                </button>
-                <button
+                  <ChevronLeft size={18} />
+                </div>
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={next}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } }}
                   aria-label="Next testimonial"
-                  className="w-11 h-11 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
+                  className="w-10 h-10 border border-border bg-secondary/60 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors cursor-pointer"
                 >
-                  <ChevronRight size={20} />
-                </button>
+                  <ChevronRight size={18} />
+                </div>
               </div>
             </div>
           </div>
