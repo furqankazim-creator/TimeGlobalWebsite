@@ -5,6 +5,41 @@ server {
     index index.html;
     client_max_body_size 12m;
 
+    # Gzip compression for fast page loads (fixes ~1.28MB uncompressed audit item)
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_types
+        text/plain
+        text/css
+        text/xml
+        text/javascript
+        application/javascript
+        application/x-javascript
+        application/json
+        application/xml
+        application/xml+rss
+        image/svg+xml;
+
+    # Security headers
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    # SEO 301 Redirects
+    rewrite ^/product(/.*)?$ /work permanent;
+    rewrite ^/privacy_and_policy/?$ /privacy-policy permanent;
+    rewrite ^/terms_and_conditions/?$ /terms-and-conditions permanent;
+
+    # Real HTTP 404 page
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+
+    # Backend API & uploaded media
     location /api/ {
         proxy_pass ${API_UPSTREAM};
         proxy_http_version 1.1;
@@ -16,10 +51,21 @@ server {
         proxy_pass ${API_UPSTREAM};
         proxy_set_header Host $host;
     }
-    location = /sitemap.xml { proxy_pass ${API_UPSTREAM}; }
-    location = /robots.txt { proxy_pass ${API_UPSTREAM}; }
     location = /health { proxy_pass ${API_UPSTREAM}; }
 
+    # Static SEO & verification files (served directly from dist/)
+    location = /sitemap.xml { try_files $uri =404; }
+    location = /robots.txt { try_files $uri =404; }
+    location = /llms.txt { try_files $uri =404; }
+    location = /googled43cb48bacd3dd91.html { try_files $uri =404; }
+
+    # Admin SPA routes
+    location /admin {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+
+    # Static assets
     location /assets/ {
         try_files $uri =404;
         # Only Vite's content-hashed bundles can be cached indefinitely.
@@ -28,8 +74,10 @@ server {
             try_files $uri =404;
         }
     }
+
+    # Prerendered public pages (returns real HTTP 404 for unknown URLs)
     location / {
         add_header Cache-Control "no-cache";
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri/index.html =404;
     }
 }
