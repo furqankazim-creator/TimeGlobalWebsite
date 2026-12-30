@@ -17,6 +17,7 @@ import { useContactModal } from "@/hooks/use-contact-modal";
 import { toast } from "@/hooks/use-toast";
 import { ProjectInteractiveShowcase } from "@/components/ProjectInteractiveShowcase";
 import { JsonLd } from "@/components/JsonLd";
+import { GlassDetailSkeleton } from "@/components/GlassCardLoader";
 import { trackViewCaseStudy } from "@/lib/tracking";
 
 type FullProject = {
@@ -271,12 +272,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
       <div className="h-[72px] shrink-0" />
 
       <main id="main-content" className="flex-1">
-        {isLoading && (
-          <div className="max-w-3xl mx-auto px-6 py-32 text-center">
-            <div className="inline-block animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mb-4" />
-            <p className="text-muted-foreground text-sm tracking-wide">Loading case study…</p>
-          </div>
-        )}
+        {isLoading && <GlassDetailSkeleton />}
 
         {error && (
           <div className="max-w-xl mx-auto px-6 py-32 text-center">

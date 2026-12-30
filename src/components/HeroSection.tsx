@@ -207,12 +207,29 @@ export default function HeroSection() {
             <ErrorBoundary fallback={<div className="mx-auto h-full aspect-square max-w-full rounded-full border border-primary/20 bg-primary/5" aria-hidden="true" />}>
             <Suspense
               fallback={
-                <div className="w-full h-full grid place-items-center">
-                  <div className="w-2/3 aspect-square rounded-full border border-primary/20 bg-primary/5 animate-pulse" />
+                <div className="w-full h-full grid place-items-center" role="status" aria-label="Loading 3D globe">
+                  <div className="relative w-2/3 max-w-[380px] aspect-square rounded-full border border-primary/30 bg-card/40 backdrop-blur-xl overflow-hidden flex items-center justify-center shadow-[0_0_60px_rgba(16,185,129,0.12)] tg-glass-shimmer">
+                    <div className="absolute inset-4 rounded-full border border-dashed border-primary/35 animate-spin [animation-duration:18s]" />
+                    <div className="absolute inset-10 rounded-full border border-primary/20 border-t-primary/70 animate-spin [animation-duration:3.5s]" />
+                    <span className="relative z-10 px-3 py-1 bg-background/80 border border-primary/30 text-[10px] font-bold uppercase tracking-[0.18em] text-primary backdrop-blur-md">
+                      Loading 3D…
+                    </span>
+                  </div>
                 </div>
               }
             >
-              {showGlobe ? <Globe /> : <div className="mx-auto h-full aspect-square max-w-full rounded-full border border-primary/20 bg-primary/5" aria-hidden="true" />}
+              {showGlobe ? (
+                <Globe />
+              ) : (
+                <div className="w-full h-full grid place-items-center" aria-hidden="true">
+                  <div className="relative w-2/3 max-w-[380px] aspect-square rounded-full border border-primary/30 bg-card/35 backdrop-blur-xl overflow-hidden flex items-center justify-center tg-glass-shimmer">
+                    <div className="absolute inset-6 rounded-full border border-dashed border-primary/30 animate-spin [animation-duration:18s]" />
+                    <span className="relative z-10 px-3 py-1 bg-background/80 border border-primary/25 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                      Initializing 3D
+                    </span>
+                  </div>
+                </div>
+              )}
             </Suspense>
             </ErrorBoundary>
           </div>

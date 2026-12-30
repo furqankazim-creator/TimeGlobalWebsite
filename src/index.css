@@ -419,3 +419,53 @@ h4 span.italic {
   border: 1.5px solid #0a0a0a !important;
 }
 
+
+/* ── Global Frosted-Glass Shimmer Skeleton Loader ────────────────────────── */
+@keyframes tg-glass-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.tg-glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.tg-glass-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(16, 185, 129, 0.14) 55%,
+    transparent 100%
+  );
+  animation: tg-glass-sweep 1.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.dark .tg-glass-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.09) 45%,
+    rgba(16, 185, 129, 0.16) 55%,
+    transparent 100%
+  );
+}
+
+@keyframes tg-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}

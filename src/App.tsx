@@ -169,8 +169,17 @@ function LiveCmsWatcher() {
 }
 
 const AdminFallback = () => (
-  <div className="min-h-[100dvh] grid place-items-center bg-background text-muted-foreground text-sm">
-    Loading admin…
+  <div className="min-h-[100dvh] bg-background p-6 sm:p-10 flex flex-col gap-6" role="status" aria-label="Loading admin panel">
+    <div className="tg-glass-shimmer h-14 border border-border/70 bg-card/55 backdrop-blur-xl px-6 flex items-center justify-between">
+      <div className="h-4 w-32 bg-primary/20" />
+      <div className="h-4 w-24 bg-foreground/10" />
+    </div>
+    <div className="grid sm:grid-cols-3 gap-5">
+      <div className="tg-glass-shimmer h-28 border border-border/70 bg-card/55 backdrop-blur-xl" />
+      <div className="tg-glass-shimmer h-28 border border-border/70 bg-card/55 backdrop-blur-xl" />
+      <div className="tg-glass-shimmer h-28 border border-border/70 bg-card/55 backdrop-blur-xl" />
+    </div>
+    <div className="tg-glass-shimmer flex-1 min-h-[260px] border border-border/70 bg-card/55 backdrop-blur-xl" />
   </div>
 );
 

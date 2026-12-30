@@ -12,6 +12,7 @@ import { CtaButton } from "@/components/ui/cta-button";
 import { JsonLd, type ArticleSchema } from "@/components/JsonLd";
 import type { CmsImage } from "@/lib/cms";
 import { usePageMeta } from "@/lib/usePageMeta";
+import { GlassDetailSkeleton } from "@/components/GlassCardLoader";
 import { usePosts, getStaticPost, type CmsPost } from "@/lib/cms";
 import { toPost } from "@/components/BlogPreview";
 import { toast } from "@/hooks/use-toast";
@@ -132,12 +133,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
       <div className="h-[72px] shrink-0" />
 
       <main id="main-content" className="flex-1">
-        {isLoading && (
-          <div className="max-w-3xl mx-auto px-6 py-32 text-center">
-            <div className="inline-block animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mb-4" />
-            <p className="text-muted-foreground text-sm font-mono">Loading technical article…</p>
-          </div>
-        )}
+        {isLoading && <GlassDetailSkeleton />}
 
         {error && (
           <div className="max-w-xl mx-auto px-6 py-32 text-center">

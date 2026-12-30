@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Sparkles,
   Code2,
   Cpu,
@@ -149,33 +151,193 @@ export default function WorkDropsHero() {
       ref={heroRef}
       className="relative pt-16 sm:pt-20 pb-0 bg-background text-foreground overflow-hidden border-b border-border/60"
     >
-      {/* Floating Subtle Engineering Icon Badges flanking headline (Wide Desktop only — zero text overlap) */}
-      <div aria-hidden="true" className="pointer-events-none hidden min-[1380px]:block absolute inset-x-0 top-10 h-[320px] max-w-[1560px] mx-auto px-6 z-10">
+      {/* Interactive Floating Service Cards + Animated Circuit Traces (Wide Desktop — zero text overlap) */}
+      <div className="pointer-events-none hidden min-[1380px]:block absolute inset-x-0 top-12 h-[338px] max-w-[1560px] mx-auto px-6 z-20">
+        {/* Subtle Architectural Circuit Traces + Traveling Pulses */}
+        <svg
+          viewBox="0 0 1560 338"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-40 dark:opacity-55"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Left side traces */}
+          <path d="M 244 42 H 310 L 348 80 H 410" stroke="url(#trace-l1)" strokeWidth="1" strokeDasharray="4 4" />
+          <path d="M 236 168 H 355" stroke="url(#trace-l2)" strokeWidth="1" strokeDasharray="4 4" />
+          <path d="M 252 290 H 320 L 352 256 H 410" stroke="url(#trace-l3)" strokeWidth="1" strokeDasharray="4 4" />
+          {/* Right side traces */}
+          <path d="M 1316 42 H 1250 L 1212 80 H 1150" stroke="url(#trace-r1)" strokeWidth="1" strokeDasharray="4 4" />
+          <path d="M 1324 168 H 1205" stroke="url(#trace-r2)" strokeWidth="1" strokeDasharray="4 4" />
+          <path d="M 1308 290 H 1240 L 1208 256 H 1150" stroke="url(#trace-r3)" strokeWidth="1" strokeDasharray="4 4" />
+          {/* Tiny terminal anchor nodes */}
+          <circle cx="410" cy="80" r="2.5" fill="#10b981" />
+          <circle cx="355" cy="168" r="2.5" fill="#0ea5e9" />
+          <circle cx="410" cy="256" r="2.5" fill="#8b5cf6" />
+          <circle cx="1150" cy="80" r="2.5" fill="#f59e0b" />
+          <circle cx="1205" cy="168" r="2.5" fill="#06b6d4" />
+          <circle cx="1150" cy="256" r="2.5" fill="#f43f5e" />
+          {/* Animated traveling signal pulses */}
+          <motion.circle r="3" fill="#10b981" animate={{ cx: [244, 410], cy: [42, 80], opacity: [0, 1, 0] }} transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }} />
+          <motion.circle r="3" fill="#0ea5e9" animate={{ cx: [236, 355], cy: [168, 168], opacity: [0, 1, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.7 }} />
+          <motion.circle r="3" fill="#8b5cf6" animate={{ cx: [252, 410], cy: [290, 256], opacity: [0, 1, 0] }} transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: 1.4 }} />
+          <motion.circle r="3" fill="#f59e0b" animate={{ cx: [1316, 1150], cy: [42, 80], opacity: [0, 1, 0] }} transition={{ duration: 3.3, repeat: Infinity, ease: "easeInOut", delay: 0.4 }} />
+          <motion.circle r="3" fill="#06b6d4" animate={{ cx: [1324, 1205], cy: [168, 168], opacity: [0, 1, 0] }} transition={{ duration: 2.9, repeat: Infinity, ease: "easeInOut", delay: 1.1 }} />
+          <motion.circle r="3" fill="#f43f5e" animate={{ cx: [1308, 1150], cy: [290, 256], opacity: [0, 1, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.8 }} />
+          <defs>
+            <linearGradient id="trace-l1" x1="244" y1="0" x2="410" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#10b981" /><stop offset="1" stopColor="#10b981" stopOpacity="0.1" /></linearGradient>
+            <linearGradient id="trace-l2" x1="236" y1="0" x2="355" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#0ea5e9" /><stop offset="1" stopColor="#0ea5e9" stopOpacity="0.1" /></linearGradient>
+            <linearGradient id="trace-l3" x1="252" y1="0" x2="410" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#8b5cf6" /><stop offset="1" stopColor="#8b5cf6" stopOpacity="0.1" /></linearGradient>
+            <linearGradient id="trace-r1" x1="1316" y1="0" x2="1150" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#f59e0b" /><stop offset="1" stopColor="#f59e0b" stopOpacity="0.1" /></linearGradient>
+            <linearGradient id="trace-r2" x1="1324" y1="0" x2="1205" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#06b6d4" /><stop offset="1" stopColor="#06b6d4" stopOpacity="0.1" /></linearGradient>
+            <linearGradient id="trace-r3" x1="1308" y1="0" x2="1150" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#f43f5e" /><stop offset="1" stopColor="#f43f5e" stopOpacity="0.1" /></linearGradient>
+          </defs>
+        </svg>
+
         {[
-          { icon: Code2, label: "Full-Stack", pos: "left-6 top-4", delay: 0.1, dur: 4.4, color: "text-emerald-500 border-emerald-500/25 bg-emerald-500/10" },
-          { icon: Cpu, label: "AI Systems", pos: "left-4 top-36", delay: 0.4, dur: 5.0, color: "text-sky-500 border-sky-500/25 bg-sky-500/10" },
-          { icon: ShieldCheck, label: "Enterprise QA", pos: "left-10 top-64", delay: 0.7, dur: 4.7, color: "text-violet-500 border-violet-500/25 bg-violet-500/10" },
-          { icon: Smartphone, label: "Mobile Apps", pos: "right-6 top-6", delay: 0.25, dur: 4.6, color: "text-amber-500 border-amber-500/25 bg-amber-500/10" },
-          { icon: Cloud, label: "Cloud & DevOps", pos: "right-4 top-36", delay: 0.55, dur: 5.2, color: "text-cyan-500 border-cyan-500/25 bg-cyan-500/10" },
-          { icon: Globe, label: "Global Scale", pos: "right-10 top-64", delay: 0.85, dur: 4.8, color: "text-rose-500 border-rose-500/25 bg-rose-500/10" },
-        ].map(({ icon: Icon, label, pos, delay, dur, color }) => (
+          {
+            idx: "01",
+            icon: Code2,
+            label: "Full-Stack",
+            sub: "Web & Custom APIs",
+            href: "/services/custom-software-development",
+            pos: "left-6 top-2",
+            delay: 0.1,
+            dur: 4.6,
+            accent: "#10b981",
+            color: "text-emerald-500 border-emerald-500/35 bg-emerald-500/10",
+            side: "left" as const,
+          },
+          {
+            idx: "02",
+            icon: Cpu,
+            label: "AI Systems",
+            sub: "LLMs & Automation",
+            href: "/services/ai-solutions",
+            pos: "left-4 top-[134px]",
+            delay: 0.35,
+            dur: 5.0,
+            accent: "#0ea5e9",
+            color: "text-sky-500 border-sky-500/35 bg-sky-500/10",
+            side: "left" as const,
+          },
+          {
+            idx: "03",
+            icon: ShieldCheck,
+            label: "Enterprise QA",
+            sub: "Security & Audits",
+            href: "/services/it-consulting",
+            pos: "left-8 top-[256px]",
+            delay: 0.6,
+            dur: 4.8,
+            accent: "#8b5cf6",
+            color: "text-violet-500 border-violet-500/35 bg-violet-500/10",
+            side: "left" as const,
+          },
+          {
+            idx: "04",
+            icon: Smartphone,
+            label: "Mobile Apps",
+            sub: "iOS, Android & Flutter",
+            href: "/services/mobile-app-development",
+            pos: "right-6 top-2",
+            delay: 0.2,
+            dur: 4.7,
+            accent: "#f59e0b",
+            color: "text-amber-500 border-amber-500/35 bg-amber-500/10",
+            side: "right" as const,
+          },
+          {
+            idx: "05",
+            icon: Cloud,
+            label: "Cloud & DevOps",
+            sub: "AWS, ERP & CI/CD",
+            href: "/services/erp-and-enterprise-platforms",
+            pos: "right-4 top-[134px]",
+            delay: 0.45,
+            dur: 5.2,
+            accent: "#06b6d4",
+            color: "text-cyan-500 border-cyan-500/35 bg-cyan-500/10",
+            side: "right" as const,
+          },
+          {
+            idx: "06",
+            icon: Globe,
+            label: "Global Scale",
+            sub: "16+ Countries Live",
+            href: "/services/web-development",
+            pos: "right-8 top-[256px]",
+            delay: 0.7,
+            dur: 4.9,
+            accent: "#f43f5e",
+            color: "text-rose-500 border-rose-500/35 bg-rose-500/10",
+            side: "right" as const,
+          },
+        ].map(({ idx, icon: Icon, label, sub, href, pos, delay, dur, accent, color, side }) => (
           <motion.div
             key={label}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
+            initial={{ opacity: 0, x: side === "left" ? -24 : 24, scale: 0.92 }}
+            animate={{ opacity: 1, x: 0, scale: 1, y: [0, -6, 0] }}
             transition={{
-              opacity: { duration: 0.5, delay },
-              scale: { duration: 0.5, delay },
+              opacity: { duration: 0.55, delay },
+              x: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 0.55, delay },
               y: { duration: dur, delay, repeat: Infinity, ease: "easeInOut" },
             }}
-            className={`absolute ${pos} inline-flex items-center gap-2.5 px-3.5 py-2 bg-card/90 backdrop-blur-md border border-border shadow-md`}
+            className={`absolute ${pos} pointer-events-auto`}
           >
-            <span className={`w-8 h-8 border flex items-center justify-center ${color}`}>
-              <Icon size={16} />
-            </span>
-            <span className="text-xs font-semibold text-foreground/90 whitespace-nowrap">
-              {label}
-            </span>
+            <Link
+              href={href}
+              className="group relative flex items-center gap-3 min-w-[222px] px-3.5 py-3 bg-card/95 hover:bg-card backdrop-blur-xl border border-border hover:border-foreground/25 shadow-[0_12px_32px_rgba(0,0,0,0.18)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer"
+            >
+              {/* Colored vertical accent edge */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2.5px] opacity-70 group-hover:opacity-100 transition-opacity"
+                style={{ backgroundColor: accent }}
+              />
+              {/* Sliding top sheen accent */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 h-[1.5px] w-0 group-hover:w-full transition-all duration-400"
+                style={{ backgroundColor: accent }}
+              />
+              {/* Subtle corner brand glow on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{
+                  background: `radial-gradient(150px circle at 20% 50%, ${accent}22, transparent 70%)`,
+                }}
+              />
+
+              <span className={`relative z-10 w-10 h-10 shrink-0 border flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ${color}`}>
+                <Icon size={18} />
+              </span>
+
+              <span className="relative z-10 min-w-0 flex-1 text-left">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[12.5px] font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
+                    {label}
+                  </span>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 animate-pulse transition-opacity"
+                    style={{ backgroundColor: accent }}
+                  />
+                </span>
+                <span className="block text-[10.5px] text-muted-foreground leading-tight mt-0.5 truncate">
+                  {sub}
+                </span>
+              </span>
+
+              <span className="relative z-10 flex flex-col items-end justify-between gap-1 shrink-0">
+                <span className="text-[9px] font-bold tracking-[0.14em] text-muted-foreground/50 group-hover:text-foreground/70 transition-colors">
+                  {idx}
+                </span>
+                <ArrowUpRight
+                  size={13}
+                  className="text-muted-foreground/45 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                />
+              </span>
+            </Link>
           </motion.div>
         ))}
       </div>
