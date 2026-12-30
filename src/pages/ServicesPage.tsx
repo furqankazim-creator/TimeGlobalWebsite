@@ -102,12 +102,75 @@ const FAQS = [
   },
 ];
 
+const CLAY_STYLES: Record<string, { bg: string; shadow: string; border: string }> = {
+  blue: {
+    bg: "linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%)",
+    shadow: "0 10px 24px -6px rgba(37, 99, 235, 0.55), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.22)",
+    border: "rgba(147,197,253,0.45)",
+  },
+  purple: {
+    bg: "linear-gradient(145deg, #c084fc 0%, #7c3aed 55%, #5b21b6 100%)",
+    shadow: "0 10px 24px -6px rgba(124, 58, 237, 0.55), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.22)",
+    border: "rgba(216,180,254,0.45)",
+  },
+  emerald: {
+    bg: "linear-gradient(145deg, #34d399 0%, #059669 55%, #047857 100%)",
+    shadow: "0 10px 24px -6px rgba(5, 150, 105, 0.55), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.22)",
+    border: "rgba(110,231,183,0.45)",
+  },
+  amber: {
+    bg: "linear-gradient(145deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%)",
+    shadow: "0 10px 24px -6px rgba(245, 158, 11, 0.55), inset 0 2px 3px rgba(255,255,255,0.5), inset 0 -4px 6px rgba(0,0,0,0.2)",
+    border: "rgba(253,230,138,0.5)",
+  },
+  cyan: {
+    bg: "linear-gradient(145deg, #22d3ee 0%, #0891b2 55%, #0e7490 100%)",
+    shadow: "0 10px 24px -6px rgba(8, 145, 178, 0.55), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.22)",
+    border: "rgba(103,232,249,0.45)",
+  },
+  rose: {
+    bg: "linear-gradient(145deg, #fb7185 0%, #e11d48 55%, #be123c 100%)",
+    shadow: "0 10px 24px -6px rgba(225, 29, 72, 0.55), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.22)",
+    border: "rgba(253,164,175,0.45)",
+  },
+};
+
+function ClayIcon3D({
+  tone,
+  children,
+}: {
+  tone: keyof typeof CLAY_STYLES;
+  children: React.ReactNode;
+}) {
+  const s = CLAY_STYLES[tone] || CLAY_STYLES.emerald;
+  return (
+    <div
+      style={{
+        background: s.bg,
+        boxShadow: s.shadow,
+        borderColor: s.border,
+      }}
+      className="relative w-14 h-14 rounded-2xl border flex items-center justify-center text-white shrink-0 group-hover:-translate-y-1 group-hover:scale-105 group-hover:rotate-3 transition-all duration-300"
+    >
+      {/* Subtle top specular gloss */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1 left-2 right-2 h-[6px] rounded-full bg-white/30 blur-[1px]"
+      />
+      <div className="relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)]">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 const DETAILED_SERVICES = [
   {
     slug: "custom-software-development",
     title: "Custom Software Development",
     desc: "We transform complex business requirements into high-performance digital solutions. Our motive is to eliminate technical friction and save your team valuable time through intelligent automation.",
-    icon: <Code2 className="w-7 h-7 text-blue-400" />,
+    icon: <Code2 className="w-7 h-7 text-white" />,
+    tone: "blue" as const,
     badge: "Core Service",
     features: ["Enterprise Architecture", "Legacy System Modernization", "API Integration & GraphQL", "Full-stack Web Applications"],
     gradient: "from-blue-500/10 via-blue-500/5 to-transparent border-blue-500/20",
@@ -117,7 +180,8 @@ const DETAILED_SERVICES = [
     slug: "mobile-app-development",
     title: "Mobile App Innovation",
     desc: "Creating seamless mobile experiences that keep your users engaged. We focus on performance and intuitive UX, ensuring your product stands out in a crowded market.",
-    icon: <Smartphone className="w-7 h-7 text-purple-400" />,
+    icon: <Smartphone className="w-7 h-7 text-white" />,
+    tone: "purple" as const,
     badge: "Cross-Platform",
     features: ["iOS & Android Native Apps", "React Native & Flutter Solutions", "Progressive Web Apps (PWA)", "App Store Optimization & CI/CD"],
     gradient: "from-purple-500/10 via-purple-500/5 to-transparent border-purple-500/20",
@@ -127,7 +191,8 @@ const DETAILED_SERVICES = [
     slug: "ai-solutions",
     title: "AI & Machine Learning",
     desc: "Harnessing the power of AI to drive smarter decision-making. We build models that automate repetitive tasks, allowing you to focus on high-level strategic goals.",
-    icon: <Cpu className="w-7 h-7 text-emerald-400" />,
+    icon: <Cpu className="w-7 h-7 text-white" />,
+    tone: "emerald" as const,
     badge: "Next-Gen",
     features: ["Predictive Analytics & Forecasting", "Natural Language Processing (LLMs)", "Autonomous Workflows & Agents", "Custom Model Fine-tuning"],
     gradient: "from-emerald-500/10 via-emerald-500/5 to-transparent border-emerald-500/20",
@@ -137,7 +202,8 @@ const DETAILED_SERVICES = [
     slug: "erp-and-enterprise-platforms",
     title: "Cloud & DevOps Excellence",
     desc: "Optimizing your infrastructure for maximum uptime and scalability. Our cloud solutions are engineered to save costs and time through automated deployment pipelines.",
-    icon: <Cloud className="w-7 h-7 text-amber-400" />,
+    icon: <Cloud className="w-7 h-7 text-white" />,
+    tone: "amber" as const,
     badge: "Infrastructure",
     features: ["AWS / Azure / GCP Cloud Migration", "Kubernetes Orchestration", "Zero-Downtime CI/CD Pipelines", "Automated Security Auditing & SOC2"],
     gradient: "from-amber-500/10 via-amber-500/5 to-transparent border-amber-500/20",
@@ -147,7 +213,8 @@ const DETAILED_SERVICES = [
     slug: "web-development",
     title: "Data Engineering & Analytics",
     desc: "Turning scattered, siloed data into a single source of truth. We design pipelines and warehouses that make reporting fast and decisions evidence-based.",
-    icon: <Database className="w-7 h-7 text-cyan-400" />,
+    icon: <Database className="w-7 h-7 text-white" />,
+    tone: "cyan" as const,
     badge: "Data Platform",
     features: ["ETL / ELT Pipeline Design", "Data Warehousing & Lakehouses", "Real-time Dashboards & BI", "Governance & Data Quality"],
     gradient: "from-cyan-500/10 via-cyan-500/5 to-transparent border-cyan-500/20",
@@ -157,7 +224,8 @@ const DETAILED_SERVICES = [
     slug: "it-consulting",
     title: "Quality Assurance & Testing",
     desc: "Shipping fast only pays off if it's also stable. Our QA practice embeds automated and manual testing into every sprint so regressions never reach production.",
-    icon: <FlaskConical className="w-7 h-7 text-rose-400" />,
+    icon: <FlaskConical className="w-7 h-7 text-white" />,
+    tone: "rose" as const,
     badge: "Reliability",
     features: ["Automated Regression Suites", "Load & Performance Testing", "Security & Penetration Testing", "Manual Exploratory QA"],
     gradient: "from-rose-500/10 via-rose-500/5 to-transparent border-rose-500/20",
@@ -242,6 +310,7 @@ export default function ServicesPage() {
           title: cs.title,
           desc: cs.shortDescription || cs.fullDescription || match.desc,
           icon: match.icon,
+          tone: match.tone,
           badge: match.badge,
           features: match.features,
           gradient: match.gradient,
@@ -387,9 +456,7 @@ export default function ServicesPage() {
                       <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                       <div>
                         <div className="flex items-center justify-between mb-6">
-                          <div className="w-13 h-13 p-3 bg-background border border-border flex items-center justify-center">
-                            {srv.icon}
-                          </div>
+                          <ClayIcon3D tone={srv.tone}>{srv.icon}</ClayIcon3D>
                           <span className="text-[11px] font-bold uppercase tracking-[0.14em] px-3 py-1 bg-primary/10 text-primary border border-primary/25">
                             {srv.badge}
                           </span>
