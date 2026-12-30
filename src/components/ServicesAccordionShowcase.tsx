@@ -187,10 +187,9 @@ export default function ServicesAccordionShowcase({
           </p>
         </motion.div>
 
-        {/* Sticky Stacking Brand-Themed Editorial Cards */}
+        {/* Sticky Stacking Sharp Architectural Cards (matches site-wide card design) */}
         <div className="relative space-y-6 sm:space-y-8 pb-8">
           {items.map((srv, idx) => {
-            const palette = CARD_PALETTES[idx % CARD_PALETTES.length];
             const meta = getEnrichedMeta(srv, idx);
             const num = String(idx + 1).padStart(2, "0");
             const topOffset = 88 + Math.min(idx, 6) * 14;
@@ -203,87 +202,67 @@ export default function ServicesAccordionShowcase({
                 viewport={{ once: false, amount: 0.12 }}
                 transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
                 style={{
-                  background: palette.bg,
-                  borderColor: palette.border,
                   top: `${topOffset}px`,
                   zIndex: 10 + idx,
                 }}
-                className="group lg:sticky w-full rounded-[22px] sm:rounded-[26px] p-6 sm:p-9 lg:p-11 text-white shadow-[0_24px_60px_rgba(0,0,0,0.34)] border overflow-hidden"
+                className="group lg:sticky w-full p-6 sm:p-9 lg:p-11 bg-card text-foreground border border-border hover:border-primary/60 shadow-[0_18px_48px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors duration-300 overflow-hidden"
               >
-                {/* Top emerald hairline accent */}
+                {/* Top sliding emerald hairline accent (matches all site cards) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] opacity-80"
-                  style={{
-                    background: `linear-gradient(90deg, ${palette.accent}, transparent 75%)`,
-                  }}
-                />
-                {/* Subtle ambient emerald corner glow */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-20 blur-3xl"
-                  style={{ backgroundColor: palette.accent }}
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary"
                 />
 
                 {/* Header Row: Badge + Bold Title + (0X) Index */}
                 <div className="relative z-10 flex items-start justify-between gap-6 mb-4 sm:mb-6">
                   <div className="max-w-3xl">
-                    <span
-                      style={{ color: palette.accent, borderColor: palette.border }}
-                      className="inline-flex items-center px-3 py-1 bg-white/[0.06] border text-[11px] font-bold uppercase tracking-[0.18em] mb-3.5"
-                    >
+                    <span className="inline-flex items-center px-3 py-1 bg-primary/10 border border-primary/25 text-primary text-[11px] font-bold uppercase tracking-[0.18em] mb-3.5">
                       {meta.badge}
                     </span>
-                    <h3 className="text-2xl sm:text-4xl lg:text-[44px] font-black leading-[1.07] tracking-tight text-white">
+                    <h3 className="text-2xl sm:text-4xl lg:text-[42px] font-bold leading-[1.08] tracking-tight text-foreground group-hover:text-primary transition-colors">
                       {srv.title}
                     </h3>
                   </div>
-                  <span
-                    style={{ color: palette.accent }}
-                    className="text-lg sm:text-2xl font-bold tabular-nums shrink-0 opacity-85"
-                  >
+                  <span className="text-lg sm:text-2xl font-black text-primary/45 group-hover:text-primary tabular-nums shrink-0 transition-colors">
                     ({num})
                   </span>
                 </div>
 
-                {/* Middle Narrative (guaranteed clean real copy!) */}
-                <p className="relative z-10 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl text-white/80 mb-7 sm:mb-8">
+                {/* Middle Narrative */}
+                <p className="relative z-10 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl text-muted-foreground mb-7 sm:mb-8">
                   {meta.desc}
                 </p>
 
-                {/* Bottom Grid: Features + Metric + Dual Visual Preview Tiles + Emerald CTA */}
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-6 border-t border-white/12">
+                {/* Bottom Grid: Features + Metric + Sharp Visual Preview Tiles + Sharp Emerald CTA */}
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-6 border-t border-border/70">
                   {/* Left: Features + Metric */}
                   <div className="lg:col-span-5 space-y-4">
                     <div className="flex flex-wrap gap-2">
                       {meta.features.map((feat) => (
                         <span
                           key={feat}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 bg-white/[0.08] border border-white/12 text-white/95"
+                          className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 bg-secondary border border-border text-foreground/90"
                         >
-                          <Check size={12} style={{ color: palette.accent }} />
+                          <Check size={12} className="text-primary" />
                           {feat}
                         </span>
                       ))}
                     </div>
 
                     <div className="flex items-baseline gap-2.5 pt-1">
-                      <span
-                        style={{ color: palette.accent }}
-                        className="text-2xl sm:text-3xl font-black leading-none"
-                      >
+                      <span className="text-2xl sm:text-3xl font-black text-primary leading-none">
                         {meta.metric.value}
                       </span>
-                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         {meta.metric.label}
                       </span>
                     </div>
                   </div>
 
-                  {/* Right: Dual Visual Preview Tiles + Brand Emerald CTA */}
+                  {/* Right: Dual Sharp Visual Preview Tiles + Sharp Emerald CTA */}
                   <div className="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-end justify-end gap-4">
                     <div className="grid grid-cols-2 gap-3 flex-1 max-w-md">
-                      <div className="aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-black/30 shadow-lg">
+                      <div className="aspect-[16/10] overflow-hidden border border-border bg-secondary">
                         <img
                           src={srv.image || meta.img1}
                           alt={srv.title}
@@ -291,7 +270,7 @@ export default function ServicesAccordionShowcase({
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
-                      <div className="aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-black/30 shadow-lg">
+                      <div className="aspect-[16/10] overflow-hidden border border-border bg-secondary">
                         <img
                           src={meta.img2}
                           alt={`${srv.title} architecture`}
@@ -303,11 +282,10 @@ export default function ServicesAccordionShowcase({
 
                     <Link
                       href={`/services/${srv.slug}`}
-                      data-keep-radius="true"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground font-bold text-xs uppercase tracking-[0.12em] shadow-lg shadow-primary/25 hover:brightness-110 hover:scale-105 transition-all shrink-0 whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-bold text-xs uppercase tracking-[0.12em] hover:opacity-90 transition-all shrink-0 whitespace-nowrap"
                     >
                       <span>Explore Service</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                   </div>
                 </div>
