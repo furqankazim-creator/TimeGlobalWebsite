@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { useContactModal } from "@/hooks/use-contact-modal";
 import { useServices } from "@/lib/cms";
 import { SERVICE_PAGES } from "@/data/servicePages";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
@@ -254,6 +254,26 @@ export default function ServicesPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { openModal } = useContactModal();
 
+  const { scrollYProgress } = useScroll();
+  const scrollBarScale = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  const CAPABILITY_TICKER = [
+    "Custom Software",
+    "AI Agents & LLMs",
+    "React & Next.js",
+    "Mobile Apps",
+    "Enterprise ERP / CRM",
+    "Cloud & Kubernetes",
+    "UI / UX Design Systems",
+    "Automated QA",
+    "Data Engineering",
+    "API & GraphQL",
+  ];
+
   const filteredTech = selectedCategory === "all"
     ? TECH_LIST
     : TECH_LIST.filter(t => t.category === selectedCategory);
@@ -272,6 +292,12 @@ export default function ServicesPage() {
       />
       <Navbar />
       <div className="h-[72px] shrink-0" />
+      {/* Live emerald scroll-progress hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: scrollBarScale }}
+        className="fixed top-[72px] left-0 right-0 h-[2.5px] bg-gradient-to-r from-primary via-emerald-400 to-teal-400 origin-left z-30 pointer-events-none"
+      />
 
       <main id="main-content" className="flex-1">
         {/* Hero Section — 2-Column with Animated Isometric Tech Ecosystem */}
@@ -301,6 +327,27 @@ export default function ServicesPage() {
             ))}
           </div>
         </section>
+
+        {/* Smooth Capability Ticker Strip */}
+        <div className="relative w-full overflow-hidden border-b border-border bg-secondary/40 dark:bg-secondary/20 py-3.5 select-none group">
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent z-10" />
+          <motion.div
+            className="flex items-center gap-8 whitespace-nowrap w-max"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+          >
+            {[...CAPABILITY_TICKER, ...CAPABILITY_TICKER].map((label, i) => (
+              <span
+                key={`${label}-${i}`}
+                className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors"
+              >
+                <span className="w-1.5 h-1.5 bg-primary shrink-0" />
+                {label}
+              </span>
+            ))}
+          </motion.div>
+        </div>
 
         {/* Detailed Services Pillars — Restored Original 3-Column Grid */}
         <section id="services-breakdown" className="py-24 sm:py-28 px-4 sm:px-6 lg:px-8 bg-background border-b border-border overflow-x-clip">
