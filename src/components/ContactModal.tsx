@@ -607,15 +607,18 @@ export default function ContactModal() {
             />
             <div className="fixed inset-0 bg-gradient-to-br from-black/95 via-zinc-950/90 to-black/95 pointer-events-none" />
 
-            {/* Luxury Floating Close Button */}
-            <button
+            {/* Luxury Floating Close Button (div role=button avoids global button sheen artifact) */}
+            <div
+              role="button"
+              tabIndex={0}
               onClick={closeModal}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeModal(); } }}
               data-testid="button-close-modal"
               aria-label="Close"
-              className="fixed right-5 top-5 z-30 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-zinc-900/80 text-white/80 backdrop-blur-xl shadow-xl transition-all duration-200 hover:scale-105 hover:border-primary/50 hover:bg-primary hover:text-black sm:right-8 sm:top-8"
+              className="fixed right-5 top-5 z-30 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-zinc-900/85 text-white/80 backdrop-blur-md shadow-xl transition-all duration-200 hover:scale-105 hover:border-primary/60 hover:bg-primary hover:text-black cursor-pointer sm:right-8 sm:top-8"
             >
               <X size={18} strokeWidth={2.5} />
-            </button>
+            </div>
 
             {/* Content Container */}
             <div className="relative z-10 mx-auto flex min-h-full w-full max-w-6xl flex-col justify-center px-4 py-16 sm:px-8 sm:py-20">
