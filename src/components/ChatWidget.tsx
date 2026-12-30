@@ -216,7 +216,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 30 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[calc(100vw-32px)] sm:w-[410px] h-[580px] max-h-[82vh] rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-border/80 dark:border-white/10 bg-card/95 dark:bg-[#0c0c16]/95 backdrop-blur-2xl mb-4 transition-colors"
+            className="w-[calc(100vw-32px)] sm:w-[410px] h-[580px] max-h-[82vh] rounded-[24px] overflow-hidden flex flex-col shadow-2xl border border-border/80 dark:border-white/10 bg-card/95 dark:bg-[#0c0c16]/95 backdrop-blur-md mb-4 transition-colors"
           >
             {/* Header */}
             <div className="px-4 py-3.5 border-b border-border/70 dark:border-white/[0.08] bg-secondary/50 dark:bg-white/[0.02] flex items-center justify-between shrink-0">

@@ -272,7 +272,7 @@ function CentralCard() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[275px] pointer-events-auto"
     >
-      <div className="rounded-[24px] overflow-hidden border border-border/80 dark:border-white/10 shadow-2xl bg-card/95 dark:bg-[#0E0E18]/95 backdrop-blur-2xl transition-colors duration-300">
+      <div className="rounded-[24px] overflow-hidden border border-border/80 dark:border-white/10 shadow-2xl bg-card/95 dark:bg-[#0E0E18]/95 backdrop-blur-md transition-colors duration-300">
         {/* gradient tint overlay */}
         <div
           className="absolute inset-0 rounded-[24px] pointer-events-none"
