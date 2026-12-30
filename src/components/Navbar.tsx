@@ -85,8 +85,8 @@ export default function Navbar() {
           Time Global
         </Link>
 
-        {/* Desktop — industry pills */}
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
+        {/* Desktop — industry pills (shown cleanly at xl+ so 1024–1279px laptops never wrap) */}
+        <div className="hidden xl:flex items-center gap-2 shrink-0">
           <Link
             href="/services#services-breakdown"
             className="h-8 px-3.5 inline-flex items-center justify-center whitespace-nowrap shrink-0 bg-primary/10 hover:bg-primary/20 text-primary font-display text-xs font-semibold tracking-wide border border-primary/25 hover:border-primary/50 transition-colors cursor-pointer"
@@ -104,7 +104,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop — nav links */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8 font-mono text-sm text-muted-foreground">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-8 font-mono text-sm text-muted-foreground shrink-0">
           {navLinks.map((link) => {
             if (link.href === "/services") {
               return (

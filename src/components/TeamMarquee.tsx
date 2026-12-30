@@ -122,11 +122,11 @@ export default function TeamMarquee() {
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-background/95 to-transparent z-10" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-background/95 to-transparent z-10" />
 
-        <div ref={marqueeRef} className="flex gap-5 whitespace-nowrap" style={{ width: "max-content" }}>
+        <div ref={marqueeRef} className="flex items-stretch gap-5 whitespace-nowrap" style={{ width: "max-content" }}>
           {[...stories, ...stories].map((story, i) => (
             <article
               key={`${story.author}-${i}`}
-              className="inline-flex flex-col w-[300px] sm:w-[340px] h-[238px] align-top whitespace-normal group p-6 bg-card border border-border hover:border-primary/60 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+              className="flex flex-col w-[320px] sm:w-[360px] min-h-[250px] shrink-0 whitespace-normal group p-6 bg-card border border-border hover:border-primary/60 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
             >
               {/* Top sliding emerald accent bar */}
               <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -141,11 +141,11 @@ export default function TeamMarquee() {
                 </span>
               </div>
 
-              <p className="text-[13.5px] sm:text-sm text-foreground/80 leading-relaxed font-normal line-clamp-4 flex-1">
+              <p className="text-[13.5px] sm:text-sm text-foreground/85 leading-[1.65] font-normal mb-5 flex-1">
                 "{story.quote}"
               </p>
 
-              <div className="mt-4 pt-4 border-t border-border/70 flex items-center gap-3.5">
+              <div className="mt-auto pt-4 border-t border-border/70 flex items-center gap-3.5">
                 <img
                   src={story.image}
                   alt={story.author}

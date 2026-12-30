@@ -341,14 +341,29 @@ export default function AwardsPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-5"
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
               <CtaButton size="lg" variant="primary" href="#recognition" arrow>
                 Explore Our Recognition
               </CtaButton>
-              <div className="px-4 py-2 bg-white border border-border flex items-center justify-center">
+
+              <a
+                href="https://clutch.co/profile/time-global-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative h-[52px] px-4 bg-white border border-border hover:border-[#FF3D2E] hover:-translate-y-0.5 transition-all duration-300 shadow-sm hover:shadow-[0_10px_28px_rgba(255,61,46,0.22)] inline-flex items-center gap-3 overflow-hidden"
+                aria-label="Review Time Global Tech on Clutch"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-0 h-[2.5px] w-0 bg-[#FF3D2E] group-hover:w-full transition-all duration-400"
+                />
                 <ClutchWidget />
-              </div>
+                <span className="h-6 w-[1px] bg-slate-200 shrink-0" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900 group-hover:text-[#FF3D2E] transition-colors whitespace-nowrap pr-0.5">
+                  Rate Us ↗
+                </span>
+              </a>
             </motion.div>
           </div>
         </section>

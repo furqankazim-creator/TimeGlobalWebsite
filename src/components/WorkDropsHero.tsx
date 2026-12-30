@@ -149,15 +149,15 @@ export default function WorkDropsHero() {
       ref={heroRef}
       className="relative pt-16 sm:pt-20 pb-0 bg-background text-foreground overflow-hidden border-b border-border/60"
     >
-      {/* Floating Subtle Engineering Icon Badges flanking headline (Desktop only) */}
-      <div aria-hidden="true" className="pointer-events-none hidden lg:block absolute inset-x-0 top-10 h-[320px] max-w-[1360px] mx-auto px-8 z-10">
+      {/* Floating Subtle Engineering Icon Badges flanking headline (Wide Desktop only — zero text overlap) */}
+      <div aria-hidden="true" className="pointer-events-none hidden min-[1380px]:block absolute inset-x-0 top-10 h-[320px] max-w-[1560px] mx-auto px-6 z-10">
         {[
-          { icon: Code2, label: "Full-Stack", pos: "left-8 top-4", delay: 0.1, dur: 4.4, color: "text-emerald-500 border-emerald-500/25 bg-emerald-500/10" },
-          { icon: Cpu, label: "AI Systems", pos: "left-24 top-36", delay: 0.4, dur: 5.0, color: "text-sky-500 border-sky-500/25 bg-sky-500/10" },
-          { icon: ShieldCheck, label: "Enterprise QA", pos: "left-12 top-64", delay: 0.7, dur: 4.7, color: "text-violet-500 border-violet-500/25 bg-violet-500/10" },
-          { icon: Smartphone, label: "Mobile Apps", pos: "right-10 top-6", delay: 0.25, dur: 4.6, color: "text-amber-500 border-amber-500/25 bg-amber-500/10" },
-          { icon: Cloud, label: "Cloud & DevOps", pos: "right-24 top-36", delay: 0.55, dur: 5.2, color: "text-cyan-500 border-cyan-500/25 bg-cyan-500/10" },
-          { icon: Globe, label: "Global Scale", pos: "right-12 top-64", delay: 0.85, dur: 4.8, color: "text-rose-500 border-rose-500/25 bg-rose-500/10" },
+          { icon: Code2, label: "Full-Stack", pos: "left-6 top-4", delay: 0.1, dur: 4.4, color: "text-emerald-500 border-emerald-500/25 bg-emerald-500/10" },
+          { icon: Cpu, label: "AI Systems", pos: "left-4 top-36", delay: 0.4, dur: 5.0, color: "text-sky-500 border-sky-500/25 bg-sky-500/10" },
+          { icon: ShieldCheck, label: "Enterprise QA", pos: "left-10 top-64", delay: 0.7, dur: 4.7, color: "text-violet-500 border-violet-500/25 bg-violet-500/10" },
+          { icon: Smartphone, label: "Mobile Apps", pos: "right-6 top-6", delay: 0.25, dur: 4.6, color: "text-amber-500 border-amber-500/25 bg-amber-500/10" },
+          { icon: Cloud, label: "Cloud & DevOps", pos: "right-4 top-36", delay: 0.55, dur: 5.2, color: "text-cyan-500 border-cyan-500/25 bg-cyan-500/10" },
+          { icon: Globe, label: "Global Scale", pos: "right-10 top-64", delay: 0.85, dur: 4.8, color: "text-rose-500 border-rose-500/25 bg-rose-500/10" },
         ].map(({ icon: Icon, label, pos, delay, dur, color }) => (
           <motion.div
             key={label}

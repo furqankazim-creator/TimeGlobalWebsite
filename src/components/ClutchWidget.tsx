@@ -53,7 +53,7 @@ export default function ClutchWidget({
 
   return (
     <div
-      className={`inline-flex items-center justify-center min-h-[40px] ${className}`}
+      className={`inline-flex items-center justify-start overflow-hidden h-[40px] w-[148px] shrink-0 ${className}`}
     >
       <div
         className="clutch-widget"
