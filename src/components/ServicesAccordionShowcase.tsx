@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Check } from "lucide-react";
 
 export interface AccordionServiceItem {
   slug: string;
@@ -14,30 +13,42 @@ export interface AccordionServiceItem {
 }
 
 const DEFAULT_IMAGES = [
-  "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=85&w=1200", // 0: Web / Code
-  "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=85&w=1200", // 1: Mobile App
-  "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=85&w=1200", // 2: AI & CV
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=85&w=1200", // 3: Cloud & DevOps
-  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=85&w=1200", // 4: Data / Analytics
-  "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=85&w=1200", // 5: Security / Backend
-  "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=85&w=1200", // 6: UI/UX Design
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=85&w=1200", // 7: ERP / CRM
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=85&w=1200", // 8: Workflow / Automation
-  "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&q=85&w=1200", // 9: Custom Software
+  "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=85&w=900", // Web / Code
+  "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&q=85&w=900", // Custom Software
+  "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=85&w=900", // Mobile App
+  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=85&w=900", // Cloud & DevOps
+  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=85&w=900", // Workflow
+  "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=85&w=900", // AI & CV
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=85&w=900", // ERP / CRM
+  "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=85&w=900", // UI/UX
+  "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=85&w=900", // Backend/Security
+  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=85&w=900", // Data
+];
+
+const CARD_PALETTES = [
+  { bg: "#2b26a8", accent: "#c7f242", sub: "rgba(255,255,255,0.78)" }, // Cobalt Indigo
+  { bg: "#f95d16", accent: "#ffffff", sub: "rgba(255,255,255,0.85)" }, // Electric Orange
+  { bg: "#059669", accent: "#fef08a", sub: "rgba(255,255,255,0.82)" }, // Emerald Green
+  { bg: "#111827", accent: "#34d399", sub: "rgba(255,255,255,0.76)" }, // Deep Slate
+  { bg: "#6d28d9", accent: "#fde68a", sub: "rgba(255,255,255,0.82)" }, // Royal Violet
+  { bg: "#e11d48", accent: "#ffffff", sub: "rgba(255,255,255,0.84)" }, // Crimson Coral
+  { bg: "#0f766e", accent: "#a7f3d0", sub: "rgba(255,255,255,0.82)" }, // Deep Teal
+  { bg: "#1d4ed8", accent: "#bfdbfe", sub: "rgba(255,255,255,0.82)" }, // Electric Blue
+  { bg: "#d97706", accent: "#ffffff", sub: "rgba(255,255,255,0.86)" }, // Warm Amber
+  { bg: "#0b221c", accent: "#10b981", sub: "rgba(255,255,255,0.78)" }, // Obsidian Emerald
 ];
 
 function getServiceImage(title: string, idx: number): string {
   const t = title.toLowerCase();
   if (t.includes("web")) return DEFAULT_IMAGES[0];
-  if (t.includes("ui/ux") || t.includes("design")) return DEFAULT_IMAGES[6];
-  if (t.includes("crm") || t.includes("erp")) return DEFAULT_IMAGES[7];
-  if (t.includes("workflow") || t.includes("automation")) return DEFAULT_IMAGES[8];
-  if (t.includes("backend") || t.includes("database") || t.includes("security") || t.includes("qa")) return DEFAULT_IMAGES[5];
+  if (t.includes("ui/ux") || t.includes("design")) return DEFAULT_IMAGES[7];
+  if (t.includes("crm") || t.includes("erp")) return DEFAULT_IMAGES[6];
+  if (t.includes("workflow") || t.includes("automation")) return DEFAULT_IMAGES[4];
+  if (t.includes("backend") || t.includes("database") || t.includes("security") || t.includes("qa")) return DEFAULT_IMAGES[8];
   if (t.includes("cloud") || t.includes("devops")) return DEFAULT_IMAGES[3];
-  if (t.includes("ai") || t.includes("vision") || t.includes("machine")) return DEFAULT_IMAGES[2];
-  if (t.includes("mobile")) return DEFAULT_IMAGES[1];
-  if (t.includes("custom") || t.includes("software")) return DEFAULT_IMAGES[9];
-  if (t.includes("data") || t.includes("analytics")) return DEFAULT_IMAGES[4];
+  if (t.includes("ai") || t.includes("vision") || t.includes("machine")) return DEFAULT_IMAGES[5];
+  if (t.includes("mobile")) return DEFAULT_IMAGES[2];
+  if (t.includes("custom") || t.includes("software")) return DEFAULT_IMAGES[1];
   return DEFAULT_IMAGES[idx % DEFAULT_IMAGES.length];
 }
 
@@ -47,261 +58,152 @@ export default function ServicesAccordionShowcase({
   services: AccordionServiceItem[];
 }) {
   const items = services.slice(0, 10);
-  const [active, setActive] = useState(0);
 
   return (
     <section
-      id="services-breakdown"
+      id="services-breakdown-stack"
       className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-background border-b border-border overflow-x-clip"
     >
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header Row matching reference layout */}
+      <div className="max-w-[1220px] mx-auto">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12"
+          transition={{ duration: 0.55 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
           <div>
-            <span className="text-sm font-bold text-primary tracking-wide block mb-1.5">
-              Services
-            </span>
+            <div className="inline-flex items-center px-4 py-1.5 bg-primary/10 text-primary font-mono text-sm font-bold mb-4 border border-primary/25">
+              {"<Services/>"}
+            </div>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground">
-              What We Offer
+              What We <span className="text-primary italic">Offer</span>
             </h2>
           </div>
           <p className="text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
-            Comprehensive tech solutions — custom software, mobile apps, AI systems, cloud engineering, and enterprise QA crafted to scale your business.
+            Scroll through our {items.length} specialized engineering capabilities — crafted to ship fast, scale safely, and deliver measurable outcomes.
           </p>
         </motion.div>
 
-        {/* Desktop Interactive Vertical Expanding Accordion (up to 10 services) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.12 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:flex items-stretch gap-2.5 h-[490px] w-full"
-        >
+        {/* Sticky Stacking Color-Blocked Editorial Cards */}
+        <div className="relative space-y-6 sm:space-y-8 pb-8">
           {items.map((srv, idx) => {
-            const isOpen = active === idx;
+            const palette = CARD_PALETTES[idx % CARD_PALETTES.length];
             const num = String(idx + 1).padStart(2, "0");
             const img = srv.image || getServiceImage(srv.title, idx);
+            const img2 = DEFAULT_IMAGES[(idx + 3) % DEFAULT_IMAGES.length];
+            const topOffset = 88 + Math.min(idx, 6) * 14;
 
             return (
-              <div
+              <motion.article
                 key={srv.title}
-                role="button"
-                tabIndex={0}
-                onClick={() => setActive(idx)}
-                onMouseEnter={() => setActive(idx)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActive(idx);
-                  }
-                }}
+                initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.12 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 style={{
-                  flexGrow: isOpen ? 6.5 : 0.65,
-                  flexBasis: isOpen ? "0%" : "58px",
-                  minWidth: isOpen ? "380px" : "52px",
+                  backgroundColor: palette.bg,
+                  top: `${topOffset}px`,
+                  zIndex: 10 + idx,
                 }}
-                className={`relative rounded-[20px] overflow-hidden cursor-pointer transition-[flex-grow,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border ${
-                  isOpen
-                    ? "bg-[#0b1017] border-primary/50 shadow-2xl shadow-primary/10"
-                    : "bg-secondary/70 dark:bg-secondary/50 border-border hover:border-primary/40 hover:bg-secondary"
-                }`}
+                className="lg:sticky w-full rounded-[22px] sm:rounded-[26px] p-6 sm:p-9 lg:p-11 text-white shadow-[0_24px_60px_rgba(0,0,0,0.32)] border border-white/15 overflow-hidden"
               >
-                {/* Active Background Photo + Vignette */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="bg"
-                      initial={{ opacity: 0, scale: 1.06 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0"
-                    >
-                      <img
-                        src={img}
-                        alt={srv.title}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#05080d]/95 via-[#070b12]/65 to-[#070b12]/35" />
-                      <div className="absolute inset-0 bg-gradient-to-r from-[#05080d]/90 via-[#05080d]/45 to-transparent" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Top subtle decorative highlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-3xl"
+                />
 
-                {/* Collapsed Vertical Strip Content */}
-                {!isOpen && (
-                  <div className="relative z-10 h-full w-full flex flex-col items-center justify-between py-6 px-1.5">
-                    <div className="flex-1 flex items-center justify-center overflow-hidden">
-                      <span
-                        className="text-[13px] font-bold text-foreground/90 whitespace-nowrap tracking-tight truncate max-h-[340px]"
-                        style={{
-                          writingMode: "vertical-rl",
-                          transform: "rotate(180deg)",
-                        }}
-                      >
-                        {srv.title}
-                      </span>
-                    </div>
-
-                    <div
-                      data-keep-radius="true"
-                      className="w-9 h-9 rounded-full bg-background/85 dark:bg-white/10 border border-border flex items-center justify-center text-[11px] font-bold text-foreground shrink-0"
+                {/* Header Row: Bold Title + (0X) Index */}
+                <div className="relative z-10 flex items-start justify-between gap-6 mb-5 sm:mb-7">
+                  <div className="max-w-3xl">
+                    <span
+                      style={{ color: palette.accent }}
+                      className="text-[11px] font-bold uppercase tracking-[0.2em] block mb-2.5"
                     >
-                      {num}
-                    </div>
+                      {srv.badge}
+                    </span>
+                    <h3 className="text-2xl sm:text-4xl lg:text-[46px] font-black leading-[1.06] tracking-tight text-white">
+                      {srv.title}
+                    </h3>
                   </div>
-                )}
+                  <span
+                    className="text-lg sm:text-2xl font-bold tabular-nums shrink-0 opacity-75"
+                  >
+                    ({num})
+                  </span>
+                </div>
 
-                {/* Expanded Rich Service Card Content */}
-                <AnimatePresence mode="wait">
-                  {isOpen && (
-                    <motion.div
-                      key={`open-${idx}`}
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      transition={{ duration: 0.38, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative z-10 h-full w-full flex flex-col justify-between p-9"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center px-3 py-1 bg-primary/20 border border-primary/40 text-emerald-300 text-xs font-bold uppercase tracking-[0.14em] backdrop-blur-sm">
-                          {srv.badge}
+                {/* Middle Narrative */}
+                <p
+                  style={{ color: palette.sub }}
+                  className="relative z-10 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-7 sm:mb-9"
+                >
+                  {srv.desc}
+                </p>
+
+                {/* Bottom Grid: Metric & Deliverables + Rounded Visual Preview Tiles + CTA */}
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-6 border-t border-white/15">
+                  {/* Left: Features + Metric */}
+                  <div className="lg:col-span-5 space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {srv.features.slice(0, 3).map((feat) => (
+                        <span
+                          key={feat}
+                          className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 bg-white/12 border border-white/15 text-white backdrop-blur-sm"
+                        >
+                          <Check size={12} style={{ color: palette.accent }} />
+                          {feat}
                         </span>
-                        <div className="text-right text-white/90">
-                          <div className="text-lg font-bold leading-none">
-                            {srv.metric.value}
-                          </div>
-                          <div className="text-[11px] text-white/65 mt-1">
-                            {srv.metric.label}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="max-w-lg my-auto">
-                        <h3 className="text-4xl xl:text-[42px] font-bold text-white leading-[1.08] tracking-tight mb-4">
-                          {srv.title}
-                        </h3>
-                        <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed mb-5 line-clamp-3">
-                          {srv.desc}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {srv.features.slice(0, 3).map((f) => (
-                            <span
-                              key={f}
-                              className="text-[11px] font-medium px-2.5 py-1 bg-white/10 border border-white/15 text-white/90 backdrop-blur-sm"
-                            >
-                              {f}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <div
-                          data-keep-radius="true"
-                          className="w-14 h-14 rounded-full bg-white text-[#0b1017] flex items-center justify-center text-sm font-black shadow-lg"
-                        >
-                          {num}
-                        </div>
-
-                        <Link
-                          href={`/services/${srv.slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          data-keep-radius="true"
-                          aria-label={`Explore ${srv.title}`}
-                          className="w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/30 hover:scale-110 transition-transform duration-300"
-                        >
-                          <ArrowUpRight size={22} />
-                        </Link>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </motion.div>
-
-        {/* Mobile / Tablet Responsive Expandable Stack */}
-        <div className="lg:hidden space-y-3">
-          {items.map((srv, idx) => {
-            const isOpen = active === idx;
-            const num = String(idx + 1).padStart(2, "0");
-            const img = srv.image || getServiceImage(srv.title, idx);
-
-            return (
-              <div
-                key={srv.title}
-                onClick={() => setActive(idx)}
-                className={`rounded-2xl overflow-hidden border transition-all duration-300 cursor-pointer ${
-                  isOpen
-                    ? "bg-[#0b1017] border-primary/50"
-                    : "bg-secondary/60 border-border"
-                }`}
-              >
-                {!isOpen ? (
-                  <div className="flex items-center justify-between p-4">
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span
-                        data-keep-radius="true"
-                        className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-xs font-bold text-foreground shrink-0"
-                      >
-                        {num}
-                      </span>
-                      <span className="font-bold text-base text-foreground truncate">
-                        {srv.title}
-                      </span>
-                    </div>
-                    <ArrowUpRight size={16} className="text-muted-foreground shrink-0" />
-                  </div>
-                ) : (
-                  <div className="relative p-6 min-h-[260px] flex flex-col justify-between">
-                    <img
-                      src={img}
-                      alt={srv.title}
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#05080d]/95 via-[#070b12]/70 to-[#070b12]/40" />
-
-                    <div className="relative z-10">
-                      <span className="inline-block px-2.5 py-0.5 bg-primary/25 border border-primary/40 text-emerald-300 text-[10px] font-bold uppercase tracking-[0.14em] mb-3">
-                        {srv.badge}
-                      </span>
-                      <h3 className="text-2xl font-bold text-white mb-2">
-                        {srv.title}
-                      </h3>
-                      <p className="text-sm text-white/80 leading-relaxed mb-5">
-                        {srv.desc}
-                      </p>
+                      ))}
                     </div>
 
-                    <div className="relative z-10 flex items-center justify-between">
+                    <div className="flex items-baseline gap-2.5 pt-1">
                       <span
-                        data-keep-radius="true"
-                        className="w-11 h-11 rounded-full bg-white text-[#0b1017] flex items-center justify-center text-xs font-black"
+                        style={{ color: palette.accent }}
+                        className="text-2xl sm:text-3xl font-black leading-none"
                       >
-                        {num}
+                        {srv.metric.value}
                       </span>
-                      <Link
-                        href={`/services/${srv.slug}`}
-                        onClick={(e) => e.stopPropagation()}
-                        data-keep-radius="true"
-                        className="w-11 h-11 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg"
-                      >
-                        <ArrowUpRight size={18} />
-                      </Link>
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-white/75">
+                        {srv.metric.label}
+                      </span>
                     </div>
                   </div>
-                )}
-              </div>
+
+                  {/* Right: Dual Visual Preview Tiles + Crisp Explore Pill Button */}
+                  <div className="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-end justify-end gap-3.5">
+                    <div className="grid grid-cols-2 gap-3 flex-1 max-w-md">
+                      <div className="aspect-[16/10] rounded-xl overflow-hidden border border-white/20 bg-black/20 shadow-lg">
+                        <img
+                          src={img}
+                          alt={srv.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="aspect-[16/10] rounded-xl overflow-hidden border border-white/20 bg-black/20 shadow-lg">
+                        <img
+                          src={img2}
+                          alt={`${srv.title} preview`}
+                          loading="lazy"
+                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/services/${srv.slug}`}
+                      data-keep-radius="true"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-slate-950 font-bold text-xs uppercase tracking-[0.12em] shadow-xl hover:scale-105 transition-transform shrink-0 whitespace-nowrap"
+                    >
+                      <span>Explore Service</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+              </motion.article>
             );
           })}
         </div>
